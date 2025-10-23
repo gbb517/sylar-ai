@@ -4,7 +4,7 @@ Logger::ptr g_logger = SYLAR_LOG_ROOT();
 IOManager::ptr worker;
 
 void run(){
-    g_logger->setLevel(LogLevel::DEBUG);
+    g_logger->setLevel(LogLevel::INFO);
     Address::ptr addr = Address::LookupAnyIPAddress("0.0.0.0:8020");
     if(!addr){
         SYLAR_LOG_ERROR(g_logger) << "get address error";

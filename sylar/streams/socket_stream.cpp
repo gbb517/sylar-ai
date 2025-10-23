@@ -8,6 +8,7 @@ SocketStream::SocketStream(Socket::ptr sock, bool owner)
 
 SocketStream::~SocketStream(){
     if(m_owner && m_socket){
+        // 在关闭前确保数据发送完毕
         m_socket->close();
     }
 }
@@ -58,6 +59,7 @@ int SocketStream::write(const ByteArray::ptr ba, size_t length){
 
 void SocketStream::close() {
     if(m_socket) {
+        // 在关闭前确保数据发送完毕
         m_socket->close();
     }
 }

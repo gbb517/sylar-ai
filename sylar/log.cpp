@@ -549,7 +549,7 @@ std::stringstream& LogEventWrap::getSS(){
 }
 
 LoggerManager::LoggerManager(){
-    m_root.reset(new Logger);
+    m_root.reset(new Logger("root"));
     m_root->addAppender(LogAppender::ptr(new StdoutLogAppender));   // 控制台输出
     m_loggers[m_root->getName()] = m_root;
     init(); 

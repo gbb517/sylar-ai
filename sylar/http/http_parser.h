@@ -34,7 +34,7 @@ public:
     /**
      * @brief 设置是否解析完成
      */
-    void serFinished(bool v) { m_finished = v;}
+    void setFinished(bool v) { m_finished = v;}
 
     /**
      * @brief 是否有错误

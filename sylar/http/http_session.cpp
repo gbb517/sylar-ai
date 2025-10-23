@@ -76,6 +76,14 @@ int HttpSession::sendResponse(HttpResponse::ptr rsp){
     std::stringstream ss;
     ss << *rsp;
     std::string data = ss.str();
+    // int rt = writeFixSize(data.c_str(), data.size());
+    // // 确保数据发送完毕
+    // if(rt > 0 && m_socket) {
+    //     // 等待数据发送完毕
+    //     m_socket->setSendTimeout(1000); // 设置发送超时
+    // }
+    // return rt;
+
     return writeFixSize(data.c_str(), data.size());
 }
 

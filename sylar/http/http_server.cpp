@@ -43,10 +43,11 @@ void HttpServer::handleClient(Socket::ptr client){
 
         if(!m_isKeepalive || req->isClose()){
             // std::cout << "connect: " << m_isKeepalive << " close: " << req->isClose() << std::endl;
+            SYLAR_LOG_DEBUG(g_logger) << "short connection, closing";
             break;
         }
 
-        // client->setRecvTimeout(60 * 1000); 
+        
     }while(true);
     session->close();
 }

@@ -338,7 +338,8 @@ std::ostream &HttpResponse::dump(std::ostream &os) const {
         os << "Content-Length: " << m_body.size() << "\r\n\r\n"
            << m_body;
     } else {
-        os << "\r\n";
+        // os << "\r\n";
+        os << "Content-Length: 0\r\n\r\n";
     }
     return os;
 }

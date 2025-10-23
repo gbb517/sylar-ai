@@ -92,7 +92,7 @@ static int on_request_header_complete_cb(http_parser *p){
 static int on_request_message_complete_cb(http_parser *p){
     SYLAR_LOG_DEBUG(g_logger) << "on_request_message_complete_cb";
     HttpRequestParser *parser = static_cast<HttpRequestParser*>(p->data);
-    parser->serFinished(true);
+    parser->setFinished(true);
     return 0;
 }
 
