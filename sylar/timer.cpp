@@ -76,6 +76,7 @@ bool Timer::reset(uint64_t ms, bool from_now){
     if(it == m_manager->m_timers.end()){
         return false;
     }
+    // 删除任务
     m_manager->m_timers.erase(it);
     uint64_t start = 0;
     if(from_now){

@@ -215,7 +215,8 @@ HttpConnection::ptr HttpConnectionPool::getConnection() {
                 invalid_conns.push_back(conn);
                 continue;
             }
-            if((conn->m_createTime + m_maxAliveTime) > now_ms) {
+            // 过期: 连接是否已超过最大存活时间
+            if((conn->m_createTime + m_maxAliveTime) < now_ms) {
                 invalid_conns.push_back(conn);
                 continue;
             }

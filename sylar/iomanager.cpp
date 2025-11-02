@@ -396,7 +396,7 @@ void IOManager::idle(){
             // 默认超时时间5秒，如果下一个定时器的超时时间大于5秒，
             // 仍以5秒来计算超时，避免定时器超时时间太大时，epoll_wait一直阻塞
             static const int MAX_TIMEOUT = 5000;
-            if(next_timeout != ~0ull){
+            if(next_timeout != ~0ull){  
                 next_timeout = std::min((int)next_timeout, MAX_TIMEOUT);
             } else{
                 next_timeout = MAX_TIMEOUT;

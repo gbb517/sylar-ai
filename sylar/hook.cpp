@@ -123,7 +123,7 @@ retry:
         IOManager* iom = IOManager::GetThis();
         Timer::ptr timer;
         std::weak_ptr<timer_info> winfo(tinfo);
-
+        // 需要加入 to != 0
         if(to != (uint64_t)-1){ // 如果设置了超时——超时后取消事件
             timer = iom->addConditionTimer(to, [winfo, fd, iom, event](){
                 auto t = winfo.lock();
@@ -258,6 +258,8 @@ int connect_with_timeout(int fd, const struct sockaddr* addr, socklen_t addrlen,
         // 其他error
         return n;
     }
+
+    // 正在进行中连接...
     // 设置超时定时器​
     IOManager* iom = IOManager::GetThis();
     Timer::ptr timer;
@@ -270,9 +272,11 @@ int connect_with_timeout(int fd, const struct sockaddr* addr, socklen_t addrlen,
         // 时间满足并且满足winfo条件，调用cb
         timer = iom->addConditionTimer(timeout_ms, [winfo, fd, iom](){
             auto t = winfo.lock();
+            // 检查任务是否已被取消——未超时就完成
             if(!t || t->cancelled){
                 return;
             }
+            // 设置超时标志
             t->cancelled = ETIMEDOUT;
             iom->cancelEvent(fd, IOManager::WRITE);
         }, winfo);
@@ -287,7 +291,7 @@ int connect_with_timeout(int fd, const struct sockaddr* addr, socklen_t addrlen,
             timer->cancel();
         }
         if(tinfo->cancelled){       
-            // 检查是否超时
+            // 超时标志，说明已经触发一次操作，返回错误标志
             errno = tinfo->cancelled;
             return -1;
         }
@@ -300,7 +304,7 @@ int connect_with_timeout(int fd, const struct sockaddr* addr, socklen_t addrlen,
 
     int error = 0;
     socklen_t len = sizeof(int);
-    // 获取套接字错误状态
+    // 检查连接结果
     if(-1 == getsockopt(fd, SOL_SOCKET, SO_ERROR, &error, &len)){
         return -1;
     }
