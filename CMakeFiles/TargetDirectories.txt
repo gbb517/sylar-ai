@@ -1,3 +1,4 @@
+/home/gbk/sylar/CMakeFiles/test_mysql.dir
 /home/gbk/sylar/CMakeFiles/test_daemon.dir
 /home/gbk/sylar/CMakeFiles/test_http_connection.dir
 /home/gbk/sylar/CMakeFiles/rebuild_cache.dir

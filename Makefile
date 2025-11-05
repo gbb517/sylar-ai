@@ -114,6 +114,19 @@ depend:
 .PHONY : depend
 
 #=============================================================================
+# Target rules for targets named test_mysql
+
+# Build rule for target.
+test_mysql: cmake_check_build_system
+	$(MAKE) -f CMakeFiles/Makefile2 test_mysql
+.PHONY : test_mysql
+
+# fast build rule for target.
+test_mysql/fast:
+	$(MAKE) -f CMakeFiles/test_mysql.dir/build.make CMakeFiles/test_mysql.dir/build
+.PHONY : test_mysql/fast
+
+#=============================================================================
 # Target rules for targets named test_daemon
 
 # Build rule for target.
@@ -559,6 +572,33 @@ sylar/daemon.s: sylar/daemon.cpp.s
 sylar/daemon.cpp.s:
 	$(MAKE) -f CMakeFiles/sylar.dir/build.make CMakeFiles/sylar.dir/sylar/daemon.cpp.s
 .PHONY : sylar/daemon.cpp.s
+
+sylar/db/mysql.o: sylar/db/mysql.cpp.o
+
+.PHONY : sylar/db/mysql.o
+
+# target to build an object file
+sylar/db/mysql.cpp.o:
+	$(MAKE) -f CMakeFiles/sylar.dir/build.make CMakeFiles/sylar.dir/sylar/db/mysql.cpp.o
+.PHONY : sylar/db/mysql.cpp.o
+
+sylar/db/mysql.i: sylar/db/mysql.cpp.i
+
+.PHONY : sylar/db/mysql.i
+
+# target to preprocess a source file
+sylar/db/mysql.cpp.i:
+	$(MAKE) -f CMakeFiles/sylar.dir/build.make CMakeFiles/sylar.dir/sylar/db/mysql.cpp.i
+.PHONY : sylar/db/mysql.cpp.i
+
+sylar/db/mysql.s: sylar/db/mysql.cpp.s
+
+.PHONY : sylar/db/mysql.s
+
+# target to generate assembly for a file
+sylar/db/mysql.cpp.s:
+	$(MAKE) -f CMakeFiles/sylar.dir/build.make CMakeFiles/sylar.dir/sylar/db/mysql.cpp.s
+.PHONY : sylar/db/mysql.cpp.s
 
 sylar/env.o: sylar/env.cpp.o
 
@@ -1559,6 +1599,33 @@ tests/test_log.cpp.s:
 	$(MAKE) -f CMakeFiles/test_log.dir/build.make CMakeFiles/test_log.dir/tests/test_log.cpp.s
 .PHONY : tests/test_log.cpp.s
 
+tests/test_mysql.o: tests/test_mysql.cc.o
+
+.PHONY : tests/test_mysql.o
+
+# target to build an object file
+tests/test_mysql.cc.o:
+	$(MAKE) -f CMakeFiles/test_mysql.dir/build.make CMakeFiles/test_mysql.dir/tests/test_mysql.cc.o
+.PHONY : tests/test_mysql.cc.o
+
+tests/test_mysql.i: tests/test_mysql.cc.i
+
+.PHONY : tests/test_mysql.i
+
+# target to preprocess a source file
+tests/test_mysql.cc.i:
+	$(MAKE) -f CMakeFiles/test_mysql.dir/build.make CMakeFiles/test_mysql.dir/tests/test_mysql.cc.i
+.PHONY : tests/test_mysql.cc.i
+
+tests/test_mysql.s: tests/test_mysql.cc.s
+
+.PHONY : tests/test_mysql.s
+
+# target to generate assembly for a file
+tests/test_mysql.cc.s:
+	$(MAKE) -f CMakeFiles/test_mysql.dir/build.make CMakeFiles/test_mysql.dir/tests/test_mysql.cc.s
+.PHONY : tests/test_mysql.cc.s
+
 tests/test_scheduler.o: tests/test_scheduler.cc.o
 
 .PHONY : tests/test_scheduler.o
@@ -1781,6 +1848,7 @@ help:
 	@echo "... all (the default if no target is provided)"
 	@echo "... clean"
 	@echo "... depend"
+	@echo "... test_mysql"
 	@echo "... test_daemon"
 	@echo "... test_http_connection"
 	@echo "... rebuild_cache"
@@ -1822,6 +1890,9 @@ help:
 	@echo "... sylar/daemon.o"
 	@echo "... sylar/daemon.i"
 	@echo "... sylar/daemon.s"
+	@echo "... sylar/db/mysql.o"
+	@echo "... sylar/db/mysql.i"
+	@echo "... sylar/db/mysql.s"
 	@echo "... sylar/env.o"
 	@echo "... sylar/env.i"
 	@echo "... sylar/env.s"
@@ -1933,6 +2004,9 @@ help:
 	@echo "... tests/test_log.o"
 	@echo "... tests/test_log.i"
 	@echo "... tests/test_log.s"
+	@echo "... tests/test_mysql.o"
+	@echo "... tests/test_mysql.i"
+	@echo "... tests/test_mysql.s"
 	@echo "... tests/test_scheduler.o"
 	@echo "... tests/test_scheduler.i"
 	@echo "... tests/test_scheduler.s"

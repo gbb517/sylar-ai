@@ -40,6 +40,16 @@ CMakeFiles/sylar.dir/sylar/daemon.cpp.o: sylar/noncopyable.h
 CMakeFiles/sylar.dir/sylar/daemon.cpp.o: sylar/singleton.h
 CMakeFiles/sylar.dir/sylar/daemon.cpp.o: sylar/util.h
 
+CMakeFiles/sylar.dir/sylar/db/mysql.cpp.o: sylar/db/db.h
+CMakeFiles/sylar.dir/sylar/db/mysql.cpp.o: sylar/db/mysql.cpp
+CMakeFiles/sylar.dir/sylar/db/mysql.cpp.o: sylar/db/mysql.h
+CMakeFiles/sylar.dir/sylar/db/mysql.cpp.o: sylar/config.h
+CMakeFiles/sylar.dir/sylar/db/mysql.cpp.o: sylar/log.h
+CMakeFiles/sylar.dir/sylar/db/mysql.cpp.o: sylar/mutex.h
+CMakeFiles/sylar.dir/sylar/db/mysql.cpp.o: sylar/noncopyable.h
+CMakeFiles/sylar.dir/sylar/db/mysql.cpp.o: sylar/singleton.h
+CMakeFiles/sylar.dir/sylar/db/mysql.cpp.o: sylar/util.h
+
 CMakeFiles/sylar.dir/sylar/env.cpp.o: sylar/config.h
 CMakeFiles/sylar.dir/sylar/env.cpp.o: sylar/env.cpp
 CMakeFiles/sylar.dir/sylar/env.cpp.o: sylar/env.h

@@ -17,12 +17,14 @@ set(CMAKE_TARGET_DEFINITIONS_C
 # The include file search paths:
 set(CMAKE_C_TARGET_INCLUDE_PATH
   "."
+  "/usr/include/mysql"
   )
 set(CMAKE_DEPENDS_CHECK_CXX
   "/home/gbk/sylar/sylar/address.cpp" "/home/gbk/sylar/CMakeFiles/sylar.dir/sylar/address.cpp.o"
   "/home/gbk/sylar/sylar/bytearray.cpp" "/home/gbk/sylar/CMakeFiles/sylar.dir/sylar/bytearray.cpp.o"
   "/home/gbk/sylar/sylar/config.cpp" "/home/gbk/sylar/CMakeFiles/sylar.dir/sylar/config.cpp.o"
   "/home/gbk/sylar/sylar/daemon.cpp" "/home/gbk/sylar/CMakeFiles/sylar.dir/sylar/daemon.cpp.o"
+  "/home/gbk/sylar/sylar/db/mysql.cpp" "/home/gbk/sylar/CMakeFiles/sylar.dir/sylar/db/mysql.cpp.o"
   "/home/gbk/sylar/sylar/env.cpp" "/home/gbk/sylar/CMakeFiles/sylar.dir/sylar/env.cpp.o"
   "/home/gbk/sylar/sylar/fd_manager.cpp" "/home/gbk/sylar/CMakeFiles/sylar.dir/sylar/fd_manager.cpp.o"
   "/home/gbk/sylar/sylar/fiber.cpp" "/home/gbk/sylar/CMakeFiles/sylar.dir/sylar/fiber.cpp.o"
@@ -56,6 +58,7 @@ set(CMAKE_TARGET_DEFINITIONS_CXX
 # The include file search paths:
 set(CMAKE_CXX_TARGET_INCLUDE_PATH
   "."
+  "/usr/include/mysql"
   )
 
 # Targets to which this target links.

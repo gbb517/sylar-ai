@@ -7,13 +7,13 @@ C_FLAGS = -fPIC
 
 C_DEFINES = -Dsylar_EXPORTS
 
-C_INCLUDES = -I/home/gbk/sylar/. 
+C_INCLUDES = -I/home/gbk/sylar/. -I/usr/include/mysql 
 
 CXX_FLAGS =  -std=c++20 -O0 -ggdb -Wall -Werror -rdynamic -fPIC -Wno-unused-function -Wno-builtin-macro-redefined -Wno-deprecated -Wno-deprecated-declarations -fPIC  
 
 CXX_DEFINES = -Dsylar_EXPORTS
 
-CXX_INCLUDES = -I/home/gbk/sylar/. 
+CXX_INCLUDES = -I/home/gbk/sylar/. -I/usr/include/mysql 
 
 # Custom defines: CMakeFiles/sylar.dir/sylar/log.cpp.o_DEFINES = __FILE__="sylar/log.cpp"
 
@@ -68,4 +68,6 @@ CXX_INCLUDES = -I/home/gbk/sylar/.
 # Custom defines: CMakeFiles/sylar.dir/sylar/http/http_connection.cpp.o_DEFINES = __FILE__="sylar/http/http_connection.cpp"
 
 # Custom defines: CMakeFiles/sylar.dir/sylar/daemon.cpp.o_DEFINES = __FILE__="sylar/daemon.cpp"
+
+# Custom defines: CMakeFiles/sylar.dir/sylar/db/mysql.cpp.o_DEFINES = __FILE__="sylar/db/mysql.cpp"
 

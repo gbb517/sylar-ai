@@ -3,6 +3,7 @@ file(REMOVE_RECURSE
   "CMakeFiles/sylar.dir/sylar/bytearray.cpp.o"
   "CMakeFiles/sylar.dir/sylar/config.cpp.o"
   "CMakeFiles/sylar.dir/sylar/daemon.cpp.o"
+  "CMakeFiles/sylar.dir/sylar/db/mysql.cpp.o"
   "CMakeFiles/sylar.dir/sylar/env.cpp.o"
   "CMakeFiles/sylar.dir/sylar/fd_manager.cpp.o"
   "CMakeFiles/sylar.dir/sylar/fiber.cpp.o"

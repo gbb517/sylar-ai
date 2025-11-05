@@ -6,7 +6,7 @@ CXX_FLAGS =  -std=c++20 -O0 -ggdb -Wall -Werror -rdynamic -fPIC -Wno-unused-func
 
 CXX_DEFINES = 
 
-CXX_INCLUDES = -I/home/gbk/sylar/. 
+CXX_INCLUDES = -I/home/gbk/sylar/. -I/usr/include/mysql 
 
 # Custom defines: CMakeFiles/test_http.dir/tests/test_http.cc.o_DEFINES = __FILE__="tests/test_http.cc"
 

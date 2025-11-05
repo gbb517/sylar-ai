@@ -1,3 +1,0 @@
-/home/gbk/sylar/build/CMakeFiles/rebuild_cache.dir
-/home/gbk/sylar/build/CMakeFiles/edit_cache.dir
-/home/gbk/sylar/build/CMakeFiles/main.dir

@@ -27,6 +27,13 @@ if(Boost_FOUND)
     include_directories(${Boost_INCLUDE_DIRS})
 endif()
 
+# find_package(MySQL REQUIRED)
+# if(MYSQL_FOUND)
+#     include_directories(${MYSQL_INCLUDE_DIR})
+# endif()
+include_directories(/usr/include/mysql)
+
+
 set(LIB_SRC
     sylar/log.cpp
     sylar/util.cpp
@@ -55,6 +62,7 @@ set(LIB_SRC
     sylar/uri.cpp 
     sylar/http/http_connection.cpp 
     sylar/daemon.cpp 
+    sylar/db/mysql.cpp
     )
 
 add_library(sylar SHARED ${LIB_SRC})
@@ -65,6 +73,7 @@ set(LIBS
     pthread
     dl
     yaml-cpp
+    mysqlclient
 )
 
 if(BUILD_TEST)
@@ -91,6 +100,7 @@ if(BUILD_TEST)
     sylar_add_executable(test_http_connection "tests/test_http_connection.cc" sylar "${LIBS}")
     sylar_add_executable(test_daemon "tests/test_daemon.cc" sylar "${LIBS}")
     sylar_add_executable(ab_http_server "sample/ab_http_server.cc" sylar "${LIBS}")
+    sylar_add_executable(test_mysql "tests/test_mysql.cc" sylar "${LIBS}")
 endif()
 
 set(EXECUTABLE_OUTPUT_PATH ${PROJECT_SOURCE_DIR}/bin)

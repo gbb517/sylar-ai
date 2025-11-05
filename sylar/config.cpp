@@ -43,7 +43,7 @@ void Config::LoadFromYaml(const YAML::Node &root){
     for(auto &it : all_nodes){
         // 根据每个key存入配置信息
         std::string key = it.first;
-        std::cout << key << '\t';
+        // std::cout << key << '\t';
         if(key.empty()){
             continue;
         }
@@ -52,17 +52,17 @@ void Config::LoadFromYaml(const YAML::Node &root){
         ConfigVarBase::ptr var = LookupBase(key);
       
         if(var){
-            std::cout << "-->" << '\t'<< std::endl;
+            // std::cout << "-->" << '\t'<< std::endl;
             // 有数据
             if(it.second.IsScalar()){   //  是否为字符串
                 // 保存配置数据
                 var->fromString(it.second.Scalar()); // 转为Scalar类型
-                std::cout << " var : " << it.second.Scalar() << std::endl;
+                // std::cout << " var : " << it.second.Scalar() << std::endl;
             }else{
                 std::stringstream ss;
                 ss << it.second;        // 转换为string
                 var->fromString(ss.str());
-                std::cout << " var : " << ss.str() << std::endl;
+                // std::cout << " var : " << ss.str() << std::endl;
             }
 
         }
