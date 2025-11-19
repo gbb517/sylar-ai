@@ -79,7 +79,9 @@ void Config::LoadFromConfDir(const std::string& path, bool force){
     std::string absolute_path =  EnvMgr::GetInstance()->getAbsolutePath(path);
     std::vector<std::string> files;
     FSUtil::ListAllFile(files, absolute_path, ".yml");   // 遍历所有yml文件
+    
     for(auto &i : files){
+        SYLAR_LOG_INFO(g_logger) << "loading file: " << i;
         {
             struct stat st;
             // 获取指定路径的文件或文件系统对象的详细信息

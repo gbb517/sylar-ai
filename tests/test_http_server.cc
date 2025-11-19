@@ -14,8 +14,8 @@ IOManager::ptr worker;
 
 void run() {
     g_logger->setLevel(LogLevel::INFO);
-    //http::HttpServer::ptr server(new http::HttpServer(true, worker.get(), IOManager::GetThis()));
-    http::HttpServer::ptr server(new http::HttpServer(true));
+    http::HttpServer::ptr server(new http::HttpServer(true, worker.get(), IOManager::GetThis()));
+    // http::HttpServer::ptr server(new http::HttpServer(true));
     Address::ptr addr = Address::LookupAnyIPAddress("0.0.0.0:8020");
     while (!server->bind(addr)) {
         sleep(2);

@@ -70,7 +70,12 @@
         "*.inc": "cpp",
         "strstream": "cpp",
         "source_location": "cpp",
-        "http.h": "c"
+        "http.h": "c",
+        "complex": "cpp",
+        "typeindex": "cpp",
+        "bitset": "cpp",
+        "regex": "cpp",
+        "shared_mutex": "cpp"
     },
     "C_Cpp.codeAnalysis.clangTidy.checks.disabled": [
         // "clang-diagnostic-error"

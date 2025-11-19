@@ -22,7 +22,8 @@ public:
      * @param[in] io_worker socket客户端工作的协程调度器
      * @param[in] accept_worker 服务器socket执行接收socket连接的协程调度器
      */
-    TcpServer(IOManager* io_worker = IOManager::GetThis(),
+    TcpServer(IOManager* worker = IOManager::GetThis(),
+              IOManager* io_worker = IOManager::GetThis(),
               IOManager* accept_worker = IOManager::GetThis());
 
     // 析构
@@ -97,7 +98,9 @@ protected:
 protected:
     /// 监听Socket数组
     std::vector<Socket::ptr> m_socks;
-    /// 新连接的Socket工作的调度器
+    /// 业务worker调度器-- 这里没有使用
+    IOManager* m_worker;
+    /// 新连接的Socket收发数据的调度器
     IOManager* m_ioWorker;
     /// 服务器Socket接收连接的调度器
     IOManager* m_acceptWorker;

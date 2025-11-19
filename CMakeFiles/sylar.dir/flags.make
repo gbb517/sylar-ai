@@ -69,5 +69,49 @@ CXX_INCLUDES = -I/home/gbk/sylar/. -I/usr/include/mysql
 
 # Custom defines: CMakeFiles/sylar.dir/sylar/daemon.cpp.o_DEFINES = __FILE__="sylar/daemon.cpp"
 
+# Custom defines: CMakeFiles/sylar.dir/sylar/chatServer.cpp.o_DEFINES = __FILE__="sylar/chatServer.cpp"
+
 # Custom defines: CMakeFiles/sylar.dir/sylar/db/mysql.cpp.o_DEFINES = __FILE__="sylar/db/mysql.cpp"
+
+# Custom defines: CMakeFiles/sylar.dir/sylar/mq/MQManager.cpp.o_DEFINES = __FILE__="sylar/mq/MQManager.cpp"
+
+# Custom defines: CMakeFiles/sylar.dir/sylar/mq/MQConsumer.cpp.o_DEFINES = __FILE__="sylar/mq/MQConsumer.cpp"
+
+# Custom defines: CMakeFiles/sylar.dir/sylar/util/json_util.cpp.o_DEFINES = __FILE__="sylar/util/json_util.cpp"
+
+# Custom defines: CMakeFiles/sylar.dir/sylar/aiutil/aiConfig.cpp.o_DEFINES = __FILE__="sylar/aiutil/aiConfig.cpp"
+
+# Custom defines: CMakeFiles/sylar.dir/sylar/aiutil/aiFactory.cpp.o_DEFINES = __FILE__="sylar/aiutil/aiFactory.cpp"
+
+# Custom defines: CMakeFiles/sylar.dir/sylar/aiutil/aiHelper.cpp.o_DEFINES = __FILE__="sylar/aiutil/aiHelper.cpp"
+
+# Custom defines: CMakeFiles/sylar.dir/sylar/aiutil/aiSessionIdGenerator.cpp.o_DEFINES = __FILE__="sylar/aiutil/aiSessionIdGenerator.cpp"
+
+# Custom defines: CMakeFiles/sylar.dir/sylar/aiutil/aiSpeechProcessor.cpp.o_DEFINES = __FILE__="sylar/aiutil/aiSpeechProcessor.cpp"
+
+# Custom defines: CMakeFiles/sylar.dir/sylar/aiutil/aiStrategy.cpp.o_DEFINES = __FILE__="sylar/aiutil/aiStrategy.cpp"
+
+# Custom defines: CMakeFiles/sylar.dir/sylar/aiutil/aiToolRegistry.cpp.o_DEFINES = __FILE__="sylar/aiutil/aiToolRegistry.cpp"
+
+# Custom defines: CMakeFiles/sylar.dir/sylar/chatServlets/aiMenuServlet.cpp.o_DEFINES = __FILE__="sylar/chatServlets/aiMenuServlet.cpp"
+
+# Custom defines: CMakeFiles/sylar.dir/sylar/chatServlets/chatCreateAndSendServlet.cpp.o_DEFINES = __FILE__="sylar/chatServlets/chatCreateAndSendServlet.cpp"
+
+# Custom defines: CMakeFiles/sylar.dir/sylar/chatServlets/chatEntryServlet.cpp.o_DEFINES = __FILE__="sylar/chatServlets/chatEntryServlet.cpp"
+
+# Custom defines: CMakeFiles/sylar.dir/sylar/chatServlets/chatHistoryServlet.cpp.o_DEFINES = __FILE__="sylar/chatServlets/chatHistoryServlet.cpp"
+
+# Custom defines: CMakeFiles/sylar.dir/sylar/chatServlets/chatLoginServlet.cpp.o_DEFINES = __FILE__="sylar/chatServlets/chatLoginServlet.cpp"
+
+# Custom defines: CMakeFiles/sylar.dir/sylar/chatServlets/chatLogoutServlet.cpp.o_DEFINES = __FILE__="sylar/chatServlets/chatLogoutServlet.cpp"
+
+# Custom defines: CMakeFiles/sylar.dir/sylar/chatServlets/chatRegisterServlet.cpp.o_DEFINES = __FILE__="sylar/chatServlets/chatRegisterServlet.cpp"
+
+# Custom defines: CMakeFiles/sylar.dir/sylar/chatServlets/chatSendServlet.cpp.o_DEFINES = __FILE__="sylar/chatServlets/chatSendServlet.cpp"
+
+# Custom defines: CMakeFiles/sylar.dir/sylar/chatServlets/chatServlet.cpp.o_DEFINES = __FILE__="sylar/chatServlets/chatServlet.cpp"
+
+# Custom defines: CMakeFiles/sylar.dir/sylar/chatServlets/chatSessionsServlet.cpp.o_DEFINES = __FILE__="sylar/chatServlets/chatSessionsServlet.cpp"
+
+# Custom defines: CMakeFiles/sylar.dir/sylar/chatServlets/chatSpeechServlet.cpp.o_DEFINES = __FILE__="sylar/chatServlets/chatSpeechServlet.cpp"
 

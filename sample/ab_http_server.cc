@@ -11,7 +11,7 @@ void run(){
         return;
     }
 
-    http::HttpServer::ptr http_server(new http::HttpServer(true, worker.get()));
+    http::HttpServer::ptr http_server(new http::HttpServer(true, IOManager::GetThis(), worker.get()));
     // http::HttpServer::ptr http_server(new http::HttpServer());
     while(!http_server->bind(addr)){
         SYLAR_LOG_ERROR(g_logger) << "bind " << *addr << " fail";

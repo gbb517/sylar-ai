@@ -173,7 +173,8 @@ ConfigVar<std::map<std::string, std::vector<Person>>>::ptr g_person_vec_map =
 
     // 从配置文件中加载配置，由于更新了配置，会触发配置项的配置变更回调函数
     EnvMgr::GetInstance()->init(argc, argv);
-    Config::LoadFromConfDir("conf");
+    Config::LoadFromConfDir(EnvMgr::GetInstance()->getConfigPath());
+    
     SYLAR_LOG_INFO(g_logger) << "after============================";
     
     test_config();

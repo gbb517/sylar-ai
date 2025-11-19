@@ -62,7 +62,31 @@ set(LIB_SRC
     sylar/uri.cpp 
     sylar/http/http_connection.cpp 
     sylar/daemon.cpp 
+    sylar/chatServer.cpp
     sylar/db/mysql.cpp
+    sylar/mq/MQManager.cpp
+    sylar/mq/MQConsumer.cpp
+    sylar/util/json_util.cpp
+    # aiutil
+    sylar/aiutil/aiConfig.cpp
+    sylar/aiutil/aiFactory.cpp
+    sylar/aiutil/aiHelper.cpp
+    sylar/aiutil/aiSessionIdGenerator.cpp
+    sylar/aiutil/aiSpeechProcessor.cpp
+    sylar/aiutil/aiStrategy.cpp
+    sylar/aiutil/aiToolRegistry.cpp
+    # chatServlets
+    sylar/chatServlets/aiMenuServlet.cpp
+    sylar/chatServlets/chatCreateAndSendServlet.cpp
+    sylar/chatServlets/chatEntryServlet.cpp
+    sylar/chatServlets/chatHistoryServlet.cpp
+    sylar/chatServlets/chatLoginServlet.cpp
+    sylar/chatServlets/chatLogoutServlet.cpp
+    sylar/chatServlets/chatRegisterServlet.cpp
+    sylar/chatServlets/chatSendServlet.cpp
+    sylar/chatServlets/chatServlet.cpp
+    sylar/chatServlets/chatSessionsServlet.cpp
+    sylar/chatServlets/chatSpeechServlet.cpp
     )
 
 add_library(sylar SHARED ${LIB_SRC})
@@ -74,6 +98,9 @@ set(LIBS
     dl
     yaml-cpp
     mysqlclient
+    rabbitmq
+    SimpleAmqpClient
+    jsoncpp
 )
 
 if(BUILD_TEST)
@@ -101,6 +128,7 @@ if(BUILD_TEST)
     sylar_add_executable(test_daemon "tests/test_daemon.cc" sylar "${LIBS}")
     sylar_add_executable(ab_http_server "sample/ab_http_server.cc" sylar "${LIBS}")
     sylar_add_executable(test_mysql "tests/test_mysql.cc" sylar "${LIBS}")
+    sylar_add_executable(aichat "sylar/main.cpp" sylar "${LIBS}")
 endif()
 
 set(EXECUTABLE_OUTPUT_PATH ${PROJECT_SOURCE_DIR}/bin)

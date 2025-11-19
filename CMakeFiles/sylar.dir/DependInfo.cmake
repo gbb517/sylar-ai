@@ -21,7 +21,26 @@ set(CMAKE_C_TARGET_INCLUDE_PATH
   )
 set(CMAKE_DEPENDS_CHECK_CXX
   "/home/gbk/sylar/sylar/address.cpp" "/home/gbk/sylar/CMakeFiles/sylar.dir/sylar/address.cpp.o"
+  "/home/gbk/sylar/sylar/aiutil/aiConfig.cpp" "/home/gbk/sylar/CMakeFiles/sylar.dir/sylar/aiutil/aiConfig.cpp.o"
+  "/home/gbk/sylar/sylar/aiutil/aiFactory.cpp" "/home/gbk/sylar/CMakeFiles/sylar.dir/sylar/aiutil/aiFactory.cpp.o"
+  "/home/gbk/sylar/sylar/aiutil/aiHelper.cpp" "/home/gbk/sylar/CMakeFiles/sylar.dir/sylar/aiutil/aiHelper.cpp.o"
+  "/home/gbk/sylar/sylar/aiutil/aiSessionIdGenerator.cpp" "/home/gbk/sylar/CMakeFiles/sylar.dir/sylar/aiutil/aiSessionIdGenerator.cpp.o"
+  "/home/gbk/sylar/sylar/aiutil/aiSpeechProcessor.cpp" "/home/gbk/sylar/CMakeFiles/sylar.dir/sylar/aiutil/aiSpeechProcessor.cpp.o"
+  "/home/gbk/sylar/sylar/aiutil/aiStrategy.cpp" "/home/gbk/sylar/CMakeFiles/sylar.dir/sylar/aiutil/aiStrategy.cpp.o"
+  "/home/gbk/sylar/sylar/aiutil/aiToolRegistry.cpp" "/home/gbk/sylar/CMakeFiles/sylar.dir/sylar/aiutil/aiToolRegistry.cpp.o"
   "/home/gbk/sylar/sylar/bytearray.cpp" "/home/gbk/sylar/CMakeFiles/sylar.dir/sylar/bytearray.cpp.o"
+  "/home/gbk/sylar/sylar/chatServer.cpp" "/home/gbk/sylar/CMakeFiles/sylar.dir/sylar/chatServer.cpp.o"
+  "/home/gbk/sylar/sylar/chatServlets/aiMenuServlet.cpp" "/home/gbk/sylar/CMakeFiles/sylar.dir/sylar/chatServlets/aiMenuServlet.cpp.o"
+  "/home/gbk/sylar/sylar/chatServlets/chatCreateAndSendServlet.cpp" "/home/gbk/sylar/CMakeFiles/sylar.dir/sylar/chatServlets/chatCreateAndSendServlet.cpp.o"
+  "/home/gbk/sylar/sylar/chatServlets/chatEntryServlet.cpp" "/home/gbk/sylar/CMakeFiles/sylar.dir/sylar/chatServlets/chatEntryServlet.cpp.o"
+  "/home/gbk/sylar/sylar/chatServlets/chatHistoryServlet.cpp" "/home/gbk/sylar/CMakeFiles/sylar.dir/sylar/chatServlets/chatHistoryServlet.cpp.o"
+  "/home/gbk/sylar/sylar/chatServlets/chatLoginServlet.cpp" "/home/gbk/sylar/CMakeFiles/sylar.dir/sylar/chatServlets/chatLoginServlet.cpp.o"
+  "/home/gbk/sylar/sylar/chatServlets/chatLogoutServlet.cpp" "/home/gbk/sylar/CMakeFiles/sylar.dir/sylar/chatServlets/chatLogoutServlet.cpp.o"
+  "/home/gbk/sylar/sylar/chatServlets/chatRegisterServlet.cpp" "/home/gbk/sylar/CMakeFiles/sylar.dir/sylar/chatServlets/chatRegisterServlet.cpp.o"
+  "/home/gbk/sylar/sylar/chatServlets/chatSendServlet.cpp" "/home/gbk/sylar/CMakeFiles/sylar.dir/sylar/chatServlets/chatSendServlet.cpp.o"
+  "/home/gbk/sylar/sylar/chatServlets/chatServlet.cpp" "/home/gbk/sylar/CMakeFiles/sylar.dir/sylar/chatServlets/chatServlet.cpp.o"
+  "/home/gbk/sylar/sylar/chatServlets/chatSessionsServlet.cpp" "/home/gbk/sylar/CMakeFiles/sylar.dir/sylar/chatServlets/chatSessionsServlet.cpp.o"
+  "/home/gbk/sylar/sylar/chatServlets/chatSpeechServlet.cpp" "/home/gbk/sylar/CMakeFiles/sylar.dir/sylar/chatServlets/chatSpeechServlet.cpp.o"
   "/home/gbk/sylar/sylar/config.cpp" "/home/gbk/sylar/CMakeFiles/sylar.dir/sylar/config.cpp.o"
   "/home/gbk/sylar/sylar/daemon.cpp" "/home/gbk/sylar/CMakeFiles/sylar.dir/sylar/daemon.cpp.o"
   "/home/gbk/sylar/sylar/db/mysql.cpp" "/home/gbk/sylar/CMakeFiles/sylar.dir/sylar/db/mysql.cpp.o"
@@ -37,6 +56,8 @@ set(CMAKE_DEPENDS_CHECK_CXX
   "/home/gbk/sylar/sylar/http/servlet.cpp" "/home/gbk/sylar/CMakeFiles/sylar.dir/sylar/http/servlet.cpp.o"
   "/home/gbk/sylar/sylar/iomanager.cpp" "/home/gbk/sylar/CMakeFiles/sylar.dir/sylar/iomanager.cpp.o"
   "/home/gbk/sylar/sylar/log.cpp" "/home/gbk/sylar/CMakeFiles/sylar.dir/sylar/log.cpp.o"
+  "/home/gbk/sylar/sylar/mq/MQConsumer.cpp" "/home/gbk/sylar/CMakeFiles/sylar.dir/sylar/mq/MQConsumer.cpp.o"
+  "/home/gbk/sylar/sylar/mq/MQManager.cpp" "/home/gbk/sylar/CMakeFiles/sylar.dir/sylar/mq/MQManager.cpp.o"
   "/home/gbk/sylar/sylar/mutex.cpp" "/home/gbk/sylar/CMakeFiles/sylar.dir/sylar/mutex.cpp.o"
   "/home/gbk/sylar/sylar/scheduler.cpp" "/home/gbk/sylar/CMakeFiles/sylar.dir/sylar/scheduler.cpp.o"
   "/home/gbk/sylar/sylar/socket.cpp" "/home/gbk/sylar/CMakeFiles/sylar.dir/sylar/socket.cpp.o"
@@ -47,6 +68,7 @@ set(CMAKE_DEPENDS_CHECK_CXX
   "/home/gbk/sylar/sylar/timer.cpp" "/home/gbk/sylar/CMakeFiles/sylar.dir/sylar/timer.cpp.o"
   "/home/gbk/sylar/sylar/uri.cpp" "/home/gbk/sylar/CMakeFiles/sylar.dir/sylar/uri.cpp.o"
   "/home/gbk/sylar/sylar/util.cpp" "/home/gbk/sylar/CMakeFiles/sylar.dir/sylar/util.cpp.o"
+  "/home/gbk/sylar/sylar/util/json_util.cpp" "/home/gbk/sylar/CMakeFiles/sylar.dir/sylar/util/json_util.cpp.o"
   )
 set(CMAKE_CXX_COMPILER_ID "GNU")
 

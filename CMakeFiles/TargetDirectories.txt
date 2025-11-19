@@ -9,6 +9,7 @@
 /home/gbk/sylar/CMakeFiles/test_tcp_server.dir
 /home/gbk/sylar/CMakeFiles/test_bytearray.dir
 /home/gbk/sylar/CMakeFiles/test_socket_tcp_server.dir
+/home/gbk/sylar/CMakeFiles/aichat.dir
 /home/gbk/sylar/CMakeFiles/test_hook.dir
 /home/gbk/sylar/CMakeFiles/test_scheduler.dir
 /home/gbk/sylar/CMakeFiles/sylar.dir

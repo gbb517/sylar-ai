@@ -231,6 +231,19 @@ test_socket_tcp_server/fast:
 .PHONY : test_socket_tcp_server/fast
 
 #=============================================================================
+# Target rules for targets named aichat
+
+# Build rule for target.
+aichat: cmake_check_build_system
+	$(MAKE) -f CMakeFiles/Makefile2 aichat
+.PHONY : aichat
+
+# fast build rule for target.
+aichat/fast:
+	$(MAKE) -f CMakeFiles/aichat.dir/build.make CMakeFiles/aichat.dir/build
+.PHONY : aichat/fast
+
+#=============================================================================
 # Target rules for targets named test_hook
 
 # Build rule for target.
@@ -492,6 +505,195 @@ sylar/address.cpp.s:
 	$(MAKE) -f CMakeFiles/sylar.dir/build.make CMakeFiles/sylar.dir/sylar/address.cpp.s
 .PHONY : sylar/address.cpp.s
 
+sylar/aiutil/aiConfig.o: sylar/aiutil/aiConfig.cpp.o
+
+.PHONY : sylar/aiutil/aiConfig.o
+
+# target to build an object file
+sylar/aiutil/aiConfig.cpp.o:
+	$(MAKE) -f CMakeFiles/sylar.dir/build.make CMakeFiles/sylar.dir/sylar/aiutil/aiConfig.cpp.o
+.PHONY : sylar/aiutil/aiConfig.cpp.o
+
+sylar/aiutil/aiConfig.i: sylar/aiutil/aiConfig.cpp.i
+
+.PHONY : sylar/aiutil/aiConfig.i
+
+# target to preprocess a source file
+sylar/aiutil/aiConfig.cpp.i:
+	$(MAKE) -f CMakeFiles/sylar.dir/build.make CMakeFiles/sylar.dir/sylar/aiutil/aiConfig.cpp.i
+.PHONY : sylar/aiutil/aiConfig.cpp.i
+
+sylar/aiutil/aiConfig.s: sylar/aiutil/aiConfig.cpp.s
+
+.PHONY : sylar/aiutil/aiConfig.s
+
+# target to generate assembly for a file
+sylar/aiutil/aiConfig.cpp.s:
+	$(MAKE) -f CMakeFiles/sylar.dir/build.make CMakeFiles/sylar.dir/sylar/aiutil/aiConfig.cpp.s
+.PHONY : sylar/aiutil/aiConfig.cpp.s
+
+sylar/aiutil/aiFactory.o: sylar/aiutil/aiFactory.cpp.o
+
+.PHONY : sylar/aiutil/aiFactory.o
+
+# target to build an object file
+sylar/aiutil/aiFactory.cpp.o:
+	$(MAKE) -f CMakeFiles/sylar.dir/build.make CMakeFiles/sylar.dir/sylar/aiutil/aiFactory.cpp.o
+.PHONY : sylar/aiutil/aiFactory.cpp.o
+
+sylar/aiutil/aiFactory.i: sylar/aiutil/aiFactory.cpp.i
+
+.PHONY : sylar/aiutil/aiFactory.i
+
+# target to preprocess a source file
+sylar/aiutil/aiFactory.cpp.i:
+	$(MAKE) -f CMakeFiles/sylar.dir/build.make CMakeFiles/sylar.dir/sylar/aiutil/aiFactory.cpp.i
+.PHONY : sylar/aiutil/aiFactory.cpp.i
+
+sylar/aiutil/aiFactory.s: sylar/aiutil/aiFactory.cpp.s
+
+.PHONY : sylar/aiutil/aiFactory.s
+
+# target to generate assembly for a file
+sylar/aiutil/aiFactory.cpp.s:
+	$(MAKE) -f CMakeFiles/sylar.dir/build.make CMakeFiles/sylar.dir/sylar/aiutil/aiFactory.cpp.s
+.PHONY : sylar/aiutil/aiFactory.cpp.s
+
+sylar/aiutil/aiHelper.o: sylar/aiutil/aiHelper.cpp.o
+
+.PHONY : sylar/aiutil/aiHelper.o
+
+# target to build an object file
+sylar/aiutil/aiHelper.cpp.o:
+	$(MAKE) -f CMakeFiles/sylar.dir/build.make CMakeFiles/sylar.dir/sylar/aiutil/aiHelper.cpp.o
+.PHONY : sylar/aiutil/aiHelper.cpp.o
+
+sylar/aiutil/aiHelper.i: sylar/aiutil/aiHelper.cpp.i
+
+.PHONY : sylar/aiutil/aiHelper.i
+
+# target to preprocess a source file
+sylar/aiutil/aiHelper.cpp.i:
+	$(MAKE) -f CMakeFiles/sylar.dir/build.make CMakeFiles/sylar.dir/sylar/aiutil/aiHelper.cpp.i
+.PHONY : sylar/aiutil/aiHelper.cpp.i
+
+sylar/aiutil/aiHelper.s: sylar/aiutil/aiHelper.cpp.s
+
+.PHONY : sylar/aiutil/aiHelper.s
+
+# target to generate assembly for a file
+sylar/aiutil/aiHelper.cpp.s:
+	$(MAKE) -f CMakeFiles/sylar.dir/build.make CMakeFiles/sylar.dir/sylar/aiutil/aiHelper.cpp.s
+.PHONY : sylar/aiutil/aiHelper.cpp.s
+
+sylar/aiutil/aiSessionIdGenerator.o: sylar/aiutil/aiSessionIdGenerator.cpp.o
+
+.PHONY : sylar/aiutil/aiSessionIdGenerator.o
+
+# target to build an object file
+sylar/aiutil/aiSessionIdGenerator.cpp.o:
+	$(MAKE) -f CMakeFiles/sylar.dir/build.make CMakeFiles/sylar.dir/sylar/aiutil/aiSessionIdGenerator.cpp.o
+.PHONY : sylar/aiutil/aiSessionIdGenerator.cpp.o
+
+sylar/aiutil/aiSessionIdGenerator.i: sylar/aiutil/aiSessionIdGenerator.cpp.i
+
+.PHONY : sylar/aiutil/aiSessionIdGenerator.i
+
+# target to preprocess a source file
+sylar/aiutil/aiSessionIdGenerator.cpp.i:
+	$(MAKE) -f CMakeFiles/sylar.dir/build.make CMakeFiles/sylar.dir/sylar/aiutil/aiSessionIdGenerator.cpp.i
+.PHONY : sylar/aiutil/aiSessionIdGenerator.cpp.i
+
+sylar/aiutil/aiSessionIdGenerator.s: sylar/aiutil/aiSessionIdGenerator.cpp.s
+
+.PHONY : sylar/aiutil/aiSessionIdGenerator.s
+
+# target to generate assembly for a file
+sylar/aiutil/aiSessionIdGenerator.cpp.s:
+	$(MAKE) -f CMakeFiles/sylar.dir/build.make CMakeFiles/sylar.dir/sylar/aiutil/aiSessionIdGenerator.cpp.s
+.PHONY : sylar/aiutil/aiSessionIdGenerator.cpp.s
+
+sylar/aiutil/aiSpeechProcessor.o: sylar/aiutil/aiSpeechProcessor.cpp.o
+
+.PHONY : sylar/aiutil/aiSpeechProcessor.o
+
+# target to build an object file
+sylar/aiutil/aiSpeechProcessor.cpp.o:
+	$(MAKE) -f CMakeFiles/sylar.dir/build.make CMakeFiles/sylar.dir/sylar/aiutil/aiSpeechProcessor.cpp.o
+.PHONY : sylar/aiutil/aiSpeechProcessor.cpp.o
+
+sylar/aiutil/aiSpeechProcessor.i: sylar/aiutil/aiSpeechProcessor.cpp.i
+
+.PHONY : sylar/aiutil/aiSpeechProcessor.i
+
+# target to preprocess a source file
+sylar/aiutil/aiSpeechProcessor.cpp.i:
+	$(MAKE) -f CMakeFiles/sylar.dir/build.make CMakeFiles/sylar.dir/sylar/aiutil/aiSpeechProcessor.cpp.i
+.PHONY : sylar/aiutil/aiSpeechProcessor.cpp.i
+
+sylar/aiutil/aiSpeechProcessor.s: sylar/aiutil/aiSpeechProcessor.cpp.s
+
+.PHONY : sylar/aiutil/aiSpeechProcessor.s
+
+# target to generate assembly for a file
+sylar/aiutil/aiSpeechProcessor.cpp.s:
+	$(MAKE) -f CMakeFiles/sylar.dir/build.make CMakeFiles/sylar.dir/sylar/aiutil/aiSpeechProcessor.cpp.s
+.PHONY : sylar/aiutil/aiSpeechProcessor.cpp.s
+
+sylar/aiutil/aiStrategy.o: sylar/aiutil/aiStrategy.cpp.o
+
+.PHONY : sylar/aiutil/aiStrategy.o
+
+# target to build an object file
+sylar/aiutil/aiStrategy.cpp.o:
+	$(MAKE) -f CMakeFiles/sylar.dir/build.make CMakeFiles/sylar.dir/sylar/aiutil/aiStrategy.cpp.o
+.PHONY : sylar/aiutil/aiStrategy.cpp.o
+
+sylar/aiutil/aiStrategy.i: sylar/aiutil/aiStrategy.cpp.i
+
+.PHONY : sylar/aiutil/aiStrategy.i
+
+# target to preprocess a source file
+sylar/aiutil/aiStrategy.cpp.i:
+	$(MAKE) -f CMakeFiles/sylar.dir/build.make CMakeFiles/sylar.dir/sylar/aiutil/aiStrategy.cpp.i
+.PHONY : sylar/aiutil/aiStrategy.cpp.i
+
+sylar/aiutil/aiStrategy.s: sylar/aiutil/aiStrategy.cpp.s
+
+.PHONY : sylar/aiutil/aiStrategy.s
+
+# target to generate assembly for a file
+sylar/aiutil/aiStrategy.cpp.s:
+	$(MAKE) -f CMakeFiles/sylar.dir/build.make CMakeFiles/sylar.dir/sylar/aiutil/aiStrategy.cpp.s
+.PHONY : sylar/aiutil/aiStrategy.cpp.s
+
+sylar/aiutil/aiToolRegistry.o: sylar/aiutil/aiToolRegistry.cpp.o
+
+.PHONY : sylar/aiutil/aiToolRegistry.o
+
+# target to build an object file
+sylar/aiutil/aiToolRegistry.cpp.o:
+	$(MAKE) -f CMakeFiles/sylar.dir/build.make CMakeFiles/sylar.dir/sylar/aiutil/aiToolRegistry.cpp.o
+.PHONY : sylar/aiutil/aiToolRegistry.cpp.o
+
+sylar/aiutil/aiToolRegistry.i: sylar/aiutil/aiToolRegistry.cpp.i
+
+.PHONY : sylar/aiutil/aiToolRegistry.i
+
+# target to preprocess a source file
+sylar/aiutil/aiToolRegistry.cpp.i:
+	$(MAKE) -f CMakeFiles/sylar.dir/build.make CMakeFiles/sylar.dir/sylar/aiutil/aiToolRegistry.cpp.i
+.PHONY : sylar/aiutil/aiToolRegistry.cpp.i
+
+sylar/aiutil/aiToolRegistry.s: sylar/aiutil/aiToolRegistry.cpp.s
+
+.PHONY : sylar/aiutil/aiToolRegistry.s
+
+# target to generate assembly for a file
+sylar/aiutil/aiToolRegistry.cpp.s:
+	$(MAKE) -f CMakeFiles/sylar.dir/build.make CMakeFiles/sylar.dir/sylar/aiutil/aiToolRegistry.cpp.s
+.PHONY : sylar/aiutil/aiToolRegistry.cpp.s
+
 sylar/bytearray.o: sylar/bytearray.cpp.o
 
 .PHONY : sylar/bytearray.o
@@ -518,6 +720,330 @@ sylar/bytearray.s: sylar/bytearray.cpp.s
 sylar/bytearray.cpp.s:
 	$(MAKE) -f CMakeFiles/sylar.dir/build.make CMakeFiles/sylar.dir/sylar/bytearray.cpp.s
 .PHONY : sylar/bytearray.cpp.s
+
+sylar/chatServer.o: sylar/chatServer.cpp.o
+
+.PHONY : sylar/chatServer.o
+
+# target to build an object file
+sylar/chatServer.cpp.o:
+	$(MAKE) -f CMakeFiles/sylar.dir/build.make CMakeFiles/sylar.dir/sylar/chatServer.cpp.o
+.PHONY : sylar/chatServer.cpp.o
+
+sylar/chatServer.i: sylar/chatServer.cpp.i
+
+.PHONY : sylar/chatServer.i
+
+# target to preprocess a source file
+sylar/chatServer.cpp.i:
+	$(MAKE) -f CMakeFiles/sylar.dir/build.make CMakeFiles/sylar.dir/sylar/chatServer.cpp.i
+.PHONY : sylar/chatServer.cpp.i
+
+sylar/chatServer.s: sylar/chatServer.cpp.s
+
+.PHONY : sylar/chatServer.s
+
+# target to generate assembly for a file
+sylar/chatServer.cpp.s:
+	$(MAKE) -f CMakeFiles/sylar.dir/build.make CMakeFiles/sylar.dir/sylar/chatServer.cpp.s
+.PHONY : sylar/chatServer.cpp.s
+
+sylar/chatServlets/aiMenuServlet.o: sylar/chatServlets/aiMenuServlet.cpp.o
+
+.PHONY : sylar/chatServlets/aiMenuServlet.o
+
+# target to build an object file
+sylar/chatServlets/aiMenuServlet.cpp.o:
+	$(MAKE) -f CMakeFiles/sylar.dir/build.make CMakeFiles/sylar.dir/sylar/chatServlets/aiMenuServlet.cpp.o
+.PHONY : sylar/chatServlets/aiMenuServlet.cpp.o
+
+sylar/chatServlets/aiMenuServlet.i: sylar/chatServlets/aiMenuServlet.cpp.i
+
+.PHONY : sylar/chatServlets/aiMenuServlet.i
+
+# target to preprocess a source file
+sylar/chatServlets/aiMenuServlet.cpp.i:
+	$(MAKE) -f CMakeFiles/sylar.dir/build.make CMakeFiles/sylar.dir/sylar/chatServlets/aiMenuServlet.cpp.i
+.PHONY : sylar/chatServlets/aiMenuServlet.cpp.i
+
+sylar/chatServlets/aiMenuServlet.s: sylar/chatServlets/aiMenuServlet.cpp.s
+
+.PHONY : sylar/chatServlets/aiMenuServlet.s
+
+# target to generate assembly for a file
+sylar/chatServlets/aiMenuServlet.cpp.s:
+	$(MAKE) -f CMakeFiles/sylar.dir/build.make CMakeFiles/sylar.dir/sylar/chatServlets/aiMenuServlet.cpp.s
+.PHONY : sylar/chatServlets/aiMenuServlet.cpp.s
+
+sylar/chatServlets/chatCreateAndSendServlet.o: sylar/chatServlets/chatCreateAndSendServlet.cpp.o
+
+.PHONY : sylar/chatServlets/chatCreateAndSendServlet.o
+
+# target to build an object file
+sylar/chatServlets/chatCreateAndSendServlet.cpp.o:
+	$(MAKE) -f CMakeFiles/sylar.dir/build.make CMakeFiles/sylar.dir/sylar/chatServlets/chatCreateAndSendServlet.cpp.o
+.PHONY : sylar/chatServlets/chatCreateAndSendServlet.cpp.o
+
+sylar/chatServlets/chatCreateAndSendServlet.i: sylar/chatServlets/chatCreateAndSendServlet.cpp.i
+
+.PHONY : sylar/chatServlets/chatCreateAndSendServlet.i
+
+# target to preprocess a source file
+sylar/chatServlets/chatCreateAndSendServlet.cpp.i:
+	$(MAKE) -f CMakeFiles/sylar.dir/build.make CMakeFiles/sylar.dir/sylar/chatServlets/chatCreateAndSendServlet.cpp.i
+.PHONY : sylar/chatServlets/chatCreateAndSendServlet.cpp.i
+
+sylar/chatServlets/chatCreateAndSendServlet.s: sylar/chatServlets/chatCreateAndSendServlet.cpp.s
+
+.PHONY : sylar/chatServlets/chatCreateAndSendServlet.s
+
+# target to generate assembly for a file
+sylar/chatServlets/chatCreateAndSendServlet.cpp.s:
+	$(MAKE) -f CMakeFiles/sylar.dir/build.make CMakeFiles/sylar.dir/sylar/chatServlets/chatCreateAndSendServlet.cpp.s
+.PHONY : sylar/chatServlets/chatCreateAndSendServlet.cpp.s
+
+sylar/chatServlets/chatEntryServlet.o: sylar/chatServlets/chatEntryServlet.cpp.o
+
+.PHONY : sylar/chatServlets/chatEntryServlet.o
+
+# target to build an object file
+sylar/chatServlets/chatEntryServlet.cpp.o:
+	$(MAKE) -f CMakeFiles/sylar.dir/build.make CMakeFiles/sylar.dir/sylar/chatServlets/chatEntryServlet.cpp.o
+.PHONY : sylar/chatServlets/chatEntryServlet.cpp.o
+
+sylar/chatServlets/chatEntryServlet.i: sylar/chatServlets/chatEntryServlet.cpp.i
+
+.PHONY : sylar/chatServlets/chatEntryServlet.i
+
+# target to preprocess a source file
+sylar/chatServlets/chatEntryServlet.cpp.i:
+	$(MAKE) -f CMakeFiles/sylar.dir/build.make CMakeFiles/sylar.dir/sylar/chatServlets/chatEntryServlet.cpp.i
+.PHONY : sylar/chatServlets/chatEntryServlet.cpp.i
+
+sylar/chatServlets/chatEntryServlet.s: sylar/chatServlets/chatEntryServlet.cpp.s
+
+.PHONY : sylar/chatServlets/chatEntryServlet.s
+
+# target to generate assembly for a file
+sylar/chatServlets/chatEntryServlet.cpp.s:
+	$(MAKE) -f CMakeFiles/sylar.dir/build.make CMakeFiles/sylar.dir/sylar/chatServlets/chatEntryServlet.cpp.s
+.PHONY : sylar/chatServlets/chatEntryServlet.cpp.s
+
+sylar/chatServlets/chatHistoryServlet.o: sylar/chatServlets/chatHistoryServlet.cpp.o
+
+.PHONY : sylar/chatServlets/chatHistoryServlet.o
+
+# target to build an object file
+sylar/chatServlets/chatHistoryServlet.cpp.o:
+	$(MAKE) -f CMakeFiles/sylar.dir/build.make CMakeFiles/sylar.dir/sylar/chatServlets/chatHistoryServlet.cpp.o
+.PHONY : sylar/chatServlets/chatHistoryServlet.cpp.o
+
+sylar/chatServlets/chatHistoryServlet.i: sylar/chatServlets/chatHistoryServlet.cpp.i
+
+.PHONY : sylar/chatServlets/chatHistoryServlet.i
+
+# target to preprocess a source file
+sylar/chatServlets/chatHistoryServlet.cpp.i:
+	$(MAKE) -f CMakeFiles/sylar.dir/build.make CMakeFiles/sylar.dir/sylar/chatServlets/chatHistoryServlet.cpp.i
+.PHONY : sylar/chatServlets/chatHistoryServlet.cpp.i
+
+sylar/chatServlets/chatHistoryServlet.s: sylar/chatServlets/chatHistoryServlet.cpp.s
+
+.PHONY : sylar/chatServlets/chatHistoryServlet.s
+
+# target to generate assembly for a file
+sylar/chatServlets/chatHistoryServlet.cpp.s:
+	$(MAKE) -f CMakeFiles/sylar.dir/build.make CMakeFiles/sylar.dir/sylar/chatServlets/chatHistoryServlet.cpp.s
+.PHONY : sylar/chatServlets/chatHistoryServlet.cpp.s
+
+sylar/chatServlets/chatLoginServlet.o: sylar/chatServlets/chatLoginServlet.cpp.o
+
+.PHONY : sylar/chatServlets/chatLoginServlet.o
+
+# target to build an object file
+sylar/chatServlets/chatLoginServlet.cpp.o:
+	$(MAKE) -f CMakeFiles/sylar.dir/build.make CMakeFiles/sylar.dir/sylar/chatServlets/chatLoginServlet.cpp.o
+.PHONY : sylar/chatServlets/chatLoginServlet.cpp.o
+
+sylar/chatServlets/chatLoginServlet.i: sylar/chatServlets/chatLoginServlet.cpp.i
+
+.PHONY : sylar/chatServlets/chatLoginServlet.i
+
+# target to preprocess a source file
+sylar/chatServlets/chatLoginServlet.cpp.i:
+	$(MAKE) -f CMakeFiles/sylar.dir/build.make CMakeFiles/sylar.dir/sylar/chatServlets/chatLoginServlet.cpp.i
+.PHONY : sylar/chatServlets/chatLoginServlet.cpp.i
+
+sylar/chatServlets/chatLoginServlet.s: sylar/chatServlets/chatLoginServlet.cpp.s
+
+.PHONY : sylar/chatServlets/chatLoginServlet.s
+
+# target to generate assembly for a file
+sylar/chatServlets/chatLoginServlet.cpp.s:
+	$(MAKE) -f CMakeFiles/sylar.dir/build.make CMakeFiles/sylar.dir/sylar/chatServlets/chatLoginServlet.cpp.s
+.PHONY : sylar/chatServlets/chatLoginServlet.cpp.s
+
+sylar/chatServlets/chatLogoutServlet.o: sylar/chatServlets/chatLogoutServlet.cpp.o
+
+.PHONY : sylar/chatServlets/chatLogoutServlet.o
+
+# target to build an object file
+sylar/chatServlets/chatLogoutServlet.cpp.o:
+	$(MAKE) -f CMakeFiles/sylar.dir/build.make CMakeFiles/sylar.dir/sylar/chatServlets/chatLogoutServlet.cpp.o
+.PHONY : sylar/chatServlets/chatLogoutServlet.cpp.o
+
+sylar/chatServlets/chatLogoutServlet.i: sylar/chatServlets/chatLogoutServlet.cpp.i
+
+.PHONY : sylar/chatServlets/chatLogoutServlet.i
+
+# target to preprocess a source file
+sylar/chatServlets/chatLogoutServlet.cpp.i:
+	$(MAKE) -f CMakeFiles/sylar.dir/build.make CMakeFiles/sylar.dir/sylar/chatServlets/chatLogoutServlet.cpp.i
+.PHONY : sylar/chatServlets/chatLogoutServlet.cpp.i
+
+sylar/chatServlets/chatLogoutServlet.s: sylar/chatServlets/chatLogoutServlet.cpp.s
+
+.PHONY : sylar/chatServlets/chatLogoutServlet.s
+
+# target to generate assembly for a file
+sylar/chatServlets/chatLogoutServlet.cpp.s:
+	$(MAKE) -f CMakeFiles/sylar.dir/build.make CMakeFiles/sylar.dir/sylar/chatServlets/chatLogoutServlet.cpp.s
+.PHONY : sylar/chatServlets/chatLogoutServlet.cpp.s
+
+sylar/chatServlets/chatRegisterServlet.o: sylar/chatServlets/chatRegisterServlet.cpp.o
+
+.PHONY : sylar/chatServlets/chatRegisterServlet.o
+
+# target to build an object file
+sylar/chatServlets/chatRegisterServlet.cpp.o:
+	$(MAKE) -f CMakeFiles/sylar.dir/build.make CMakeFiles/sylar.dir/sylar/chatServlets/chatRegisterServlet.cpp.o
+.PHONY : sylar/chatServlets/chatRegisterServlet.cpp.o
+
+sylar/chatServlets/chatRegisterServlet.i: sylar/chatServlets/chatRegisterServlet.cpp.i
+
+.PHONY : sylar/chatServlets/chatRegisterServlet.i
+
+# target to preprocess a source file
+sylar/chatServlets/chatRegisterServlet.cpp.i:
+	$(MAKE) -f CMakeFiles/sylar.dir/build.make CMakeFiles/sylar.dir/sylar/chatServlets/chatRegisterServlet.cpp.i
+.PHONY : sylar/chatServlets/chatRegisterServlet.cpp.i
+
+sylar/chatServlets/chatRegisterServlet.s: sylar/chatServlets/chatRegisterServlet.cpp.s
+
+.PHONY : sylar/chatServlets/chatRegisterServlet.s
+
+# target to generate assembly for a file
+sylar/chatServlets/chatRegisterServlet.cpp.s:
+	$(MAKE) -f CMakeFiles/sylar.dir/build.make CMakeFiles/sylar.dir/sylar/chatServlets/chatRegisterServlet.cpp.s
+.PHONY : sylar/chatServlets/chatRegisterServlet.cpp.s
+
+sylar/chatServlets/chatSendServlet.o: sylar/chatServlets/chatSendServlet.cpp.o
+
+.PHONY : sylar/chatServlets/chatSendServlet.o
+
+# target to build an object file
+sylar/chatServlets/chatSendServlet.cpp.o:
+	$(MAKE) -f CMakeFiles/sylar.dir/build.make CMakeFiles/sylar.dir/sylar/chatServlets/chatSendServlet.cpp.o
+.PHONY : sylar/chatServlets/chatSendServlet.cpp.o
+
+sylar/chatServlets/chatSendServlet.i: sylar/chatServlets/chatSendServlet.cpp.i
+
+.PHONY : sylar/chatServlets/chatSendServlet.i
+
+# target to preprocess a source file
+sylar/chatServlets/chatSendServlet.cpp.i:
+	$(MAKE) -f CMakeFiles/sylar.dir/build.make CMakeFiles/sylar.dir/sylar/chatServlets/chatSendServlet.cpp.i
+.PHONY : sylar/chatServlets/chatSendServlet.cpp.i
+
+sylar/chatServlets/chatSendServlet.s: sylar/chatServlets/chatSendServlet.cpp.s
+
+.PHONY : sylar/chatServlets/chatSendServlet.s
+
+# target to generate assembly for a file
+sylar/chatServlets/chatSendServlet.cpp.s:
+	$(MAKE) -f CMakeFiles/sylar.dir/build.make CMakeFiles/sylar.dir/sylar/chatServlets/chatSendServlet.cpp.s
+.PHONY : sylar/chatServlets/chatSendServlet.cpp.s
+
+sylar/chatServlets/chatServlet.o: sylar/chatServlets/chatServlet.cpp.o
+
+.PHONY : sylar/chatServlets/chatServlet.o
+
+# target to build an object file
+sylar/chatServlets/chatServlet.cpp.o:
+	$(MAKE) -f CMakeFiles/sylar.dir/build.make CMakeFiles/sylar.dir/sylar/chatServlets/chatServlet.cpp.o
+.PHONY : sylar/chatServlets/chatServlet.cpp.o
+
+sylar/chatServlets/chatServlet.i: sylar/chatServlets/chatServlet.cpp.i
+
+.PHONY : sylar/chatServlets/chatServlet.i
+
+# target to preprocess a source file
+sylar/chatServlets/chatServlet.cpp.i:
+	$(MAKE) -f CMakeFiles/sylar.dir/build.make CMakeFiles/sylar.dir/sylar/chatServlets/chatServlet.cpp.i
+.PHONY : sylar/chatServlets/chatServlet.cpp.i
+
+sylar/chatServlets/chatServlet.s: sylar/chatServlets/chatServlet.cpp.s
+
+.PHONY : sylar/chatServlets/chatServlet.s
+
+# target to generate assembly for a file
+sylar/chatServlets/chatServlet.cpp.s:
+	$(MAKE) -f CMakeFiles/sylar.dir/build.make CMakeFiles/sylar.dir/sylar/chatServlets/chatServlet.cpp.s
+.PHONY : sylar/chatServlets/chatServlet.cpp.s
+
+sylar/chatServlets/chatSessionsServlet.o: sylar/chatServlets/chatSessionsServlet.cpp.o
+
+.PHONY : sylar/chatServlets/chatSessionsServlet.o
+
+# target to build an object file
+sylar/chatServlets/chatSessionsServlet.cpp.o:
+	$(MAKE) -f CMakeFiles/sylar.dir/build.make CMakeFiles/sylar.dir/sylar/chatServlets/chatSessionsServlet.cpp.o
+.PHONY : sylar/chatServlets/chatSessionsServlet.cpp.o
+
+sylar/chatServlets/chatSessionsServlet.i: sylar/chatServlets/chatSessionsServlet.cpp.i
+
+.PHONY : sylar/chatServlets/chatSessionsServlet.i
+
+# target to preprocess a source file
+sylar/chatServlets/chatSessionsServlet.cpp.i:
+	$(MAKE) -f CMakeFiles/sylar.dir/build.make CMakeFiles/sylar.dir/sylar/chatServlets/chatSessionsServlet.cpp.i
+.PHONY : sylar/chatServlets/chatSessionsServlet.cpp.i
+
+sylar/chatServlets/chatSessionsServlet.s: sylar/chatServlets/chatSessionsServlet.cpp.s
+
+.PHONY : sylar/chatServlets/chatSessionsServlet.s
+
+# target to generate assembly for a file
+sylar/chatServlets/chatSessionsServlet.cpp.s:
+	$(MAKE) -f CMakeFiles/sylar.dir/build.make CMakeFiles/sylar.dir/sylar/chatServlets/chatSessionsServlet.cpp.s
+.PHONY : sylar/chatServlets/chatSessionsServlet.cpp.s
+
+sylar/chatServlets/chatSpeechServlet.o: sylar/chatServlets/chatSpeechServlet.cpp.o
+
+.PHONY : sylar/chatServlets/chatSpeechServlet.o
+
+# target to build an object file
+sylar/chatServlets/chatSpeechServlet.cpp.o:
+	$(MAKE) -f CMakeFiles/sylar.dir/build.make CMakeFiles/sylar.dir/sylar/chatServlets/chatSpeechServlet.cpp.o
+.PHONY : sylar/chatServlets/chatSpeechServlet.cpp.o
+
+sylar/chatServlets/chatSpeechServlet.i: sylar/chatServlets/chatSpeechServlet.cpp.i
+
+.PHONY : sylar/chatServlets/chatSpeechServlet.i
+
+# target to preprocess a source file
+sylar/chatServlets/chatSpeechServlet.cpp.i:
+	$(MAKE) -f CMakeFiles/sylar.dir/build.make CMakeFiles/sylar.dir/sylar/chatServlets/chatSpeechServlet.cpp.i
+.PHONY : sylar/chatServlets/chatSpeechServlet.cpp.i
+
+sylar/chatServlets/chatSpeechServlet.s: sylar/chatServlets/chatSpeechServlet.cpp.s
+
+.PHONY : sylar/chatServlets/chatSpeechServlet.s
+
+# target to generate assembly for a file
+sylar/chatServlets/chatSpeechServlet.cpp.s:
+	$(MAKE) -f CMakeFiles/sylar.dir/build.make CMakeFiles/sylar.dir/sylar/chatServlets/chatSpeechServlet.cpp.s
+.PHONY : sylar/chatServlets/chatSpeechServlet.cpp.s
 
 sylar/config.o: sylar/config.cpp.o
 
@@ -951,6 +1477,87 @@ sylar/log.cpp.s:
 	$(MAKE) -f CMakeFiles/sylar.dir/build.make CMakeFiles/sylar.dir/sylar/log.cpp.s
 .PHONY : sylar/log.cpp.s
 
+sylar/main.o: sylar/main.cpp.o
+
+.PHONY : sylar/main.o
+
+# target to build an object file
+sylar/main.cpp.o:
+	$(MAKE) -f CMakeFiles/aichat.dir/build.make CMakeFiles/aichat.dir/sylar/main.cpp.o
+.PHONY : sylar/main.cpp.o
+
+sylar/main.i: sylar/main.cpp.i
+
+.PHONY : sylar/main.i
+
+# target to preprocess a source file
+sylar/main.cpp.i:
+	$(MAKE) -f CMakeFiles/aichat.dir/build.make CMakeFiles/aichat.dir/sylar/main.cpp.i
+.PHONY : sylar/main.cpp.i
+
+sylar/main.s: sylar/main.cpp.s
+
+.PHONY : sylar/main.s
+
+# target to generate assembly for a file
+sylar/main.cpp.s:
+	$(MAKE) -f CMakeFiles/aichat.dir/build.make CMakeFiles/aichat.dir/sylar/main.cpp.s
+.PHONY : sylar/main.cpp.s
+
+sylar/mq/MQConsumer.o: sylar/mq/MQConsumer.cpp.o
+
+.PHONY : sylar/mq/MQConsumer.o
+
+# target to build an object file
+sylar/mq/MQConsumer.cpp.o:
+	$(MAKE) -f CMakeFiles/sylar.dir/build.make CMakeFiles/sylar.dir/sylar/mq/MQConsumer.cpp.o
+.PHONY : sylar/mq/MQConsumer.cpp.o
+
+sylar/mq/MQConsumer.i: sylar/mq/MQConsumer.cpp.i
+
+.PHONY : sylar/mq/MQConsumer.i
+
+# target to preprocess a source file
+sylar/mq/MQConsumer.cpp.i:
+	$(MAKE) -f CMakeFiles/sylar.dir/build.make CMakeFiles/sylar.dir/sylar/mq/MQConsumer.cpp.i
+.PHONY : sylar/mq/MQConsumer.cpp.i
+
+sylar/mq/MQConsumer.s: sylar/mq/MQConsumer.cpp.s
+
+.PHONY : sylar/mq/MQConsumer.s
+
+# target to generate assembly for a file
+sylar/mq/MQConsumer.cpp.s:
+	$(MAKE) -f CMakeFiles/sylar.dir/build.make CMakeFiles/sylar.dir/sylar/mq/MQConsumer.cpp.s
+.PHONY : sylar/mq/MQConsumer.cpp.s
+
+sylar/mq/MQManager.o: sylar/mq/MQManager.cpp.o
+
+.PHONY : sylar/mq/MQManager.o
+
+# target to build an object file
+sylar/mq/MQManager.cpp.o:
+	$(MAKE) -f CMakeFiles/sylar.dir/build.make CMakeFiles/sylar.dir/sylar/mq/MQManager.cpp.o
+.PHONY : sylar/mq/MQManager.cpp.o
+
+sylar/mq/MQManager.i: sylar/mq/MQManager.cpp.i
+
+.PHONY : sylar/mq/MQManager.i
+
+# target to preprocess a source file
+sylar/mq/MQManager.cpp.i:
+	$(MAKE) -f CMakeFiles/sylar.dir/build.make CMakeFiles/sylar.dir/sylar/mq/MQManager.cpp.i
+.PHONY : sylar/mq/MQManager.cpp.i
+
+sylar/mq/MQManager.s: sylar/mq/MQManager.cpp.s
+
+.PHONY : sylar/mq/MQManager.s
+
+# target to generate assembly for a file
+sylar/mq/MQManager.cpp.s:
+	$(MAKE) -f CMakeFiles/sylar.dir/build.make CMakeFiles/sylar.dir/sylar/mq/MQManager.cpp.s
+.PHONY : sylar/mq/MQManager.cpp.s
+
 sylar/mutex.o: sylar/mutex.cpp.o
 
 .PHONY : sylar/mutex.o
@@ -1220,6 +1827,33 @@ sylar/util.s: sylar/util.cpp.s
 sylar/util.cpp.s:
 	$(MAKE) -f CMakeFiles/sylar.dir/build.make CMakeFiles/sylar.dir/sylar/util.cpp.s
 .PHONY : sylar/util.cpp.s
+
+sylar/util/json_util.o: sylar/util/json_util.cpp.o
+
+.PHONY : sylar/util/json_util.o
+
+# target to build an object file
+sylar/util/json_util.cpp.o:
+	$(MAKE) -f CMakeFiles/sylar.dir/build.make CMakeFiles/sylar.dir/sylar/util/json_util.cpp.o
+.PHONY : sylar/util/json_util.cpp.o
+
+sylar/util/json_util.i: sylar/util/json_util.cpp.i
+
+.PHONY : sylar/util/json_util.i
+
+# target to preprocess a source file
+sylar/util/json_util.cpp.i:
+	$(MAKE) -f CMakeFiles/sylar.dir/build.make CMakeFiles/sylar.dir/sylar/util/json_util.cpp.i
+.PHONY : sylar/util/json_util.cpp.i
+
+sylar/util/json_util.s: sylar/util/json_util.cpp.s
+
+.PHONY : sylar/util/json_util.s
+
+# target to generate assembly for a file
+sylar/util/json_util.cpp.s:
+	$(MAKE) -f CMakeFiles/sylar.dir/build.make CMakeFiles/sylar.dir/sylar/util/json_util.cpp.s
+.PHONY : sylar/util/json_util.cpp.s
 
 tests/test_address.o: tests/test_address.cc.o
 
@@ -1859,6 +2493,7 @@ help:
 	@echo "... test_tcp_server"
 	@echo "... test_bytearray"
 	@echo "... test_socket_tcp_server"
+	@echo "... aichat"
 	@echo "... test_hook"
 	@echo "... test_scheduler"
 	@echo "... sylar"
@@ -1881,9 +2516,66 @@ help:
 	@echo "... sylar/address.o"
 	@echo "... sylar/address.i"
 	@echo "... sylar/address.s"
+	@echo "... sylar/aiutil/aiConfig.o"
+	@echo "... sylar/aiutil/aiConfig.i"
+	@echo "... sylar/aiutil/aiConfig.s"
+	@echo "... sylar/aiutil/aiFactory.o"
+	@echo "... sylar/aiutil/aiFactory.i"
+	@echo "... sylar/aiutil/aiFactory.s"
+	@echo "... sylar/aiutil/aiHelper.o"
+	@echo "... sylar/aiutil/aiHelper.i"
+	@echo "... sylar/aiutil/aiHelper.s"
+	@echo "... sylar/aiutil/aiSessionIdGenerator.o"
+	@echo "... sylar/aiutil/aiSessionIdGenerator.i"
+	@echo "... sylar/aiutil/aiSessionIdGenerator.s"
+	@echo "... sylar/aiutil/aiSpeechProcessor.o"
+	@echo "... sylar/aiutil/aiSpeechProcessor.i"
+	@echo "... sylar/aiutil/aiSpeechProcessor.s"
+	@echo "... sylar/aiutil/aiStrategy.o"
+	@echo "... sylar/aiutil/aiStrategy.i"
+	@echo "... sylar/aiutil/aiStrategy.s"
+	@echo "... sylar/aiutil/aiToolRegistry.o"
+	@echo "... sylar/aiutil/aiToolRegistry.i"
+	@echo "... sylar/aiutil/aiToolRegistry.s"
 	@echo "... sylar/bytearray.o"
 	@echo "... sylar/bytearray.i"
 	@echo "... sylar/bytearray.s"
+	@echo "... sylar/chatServer.o"
+	@echo "... sylar/chatServer.i"
+	@echo "... sylar/chatServer.s"
+	@echo "... sylar/chatServlets/aiMenuServlet.o"
+	@echo "... sylar/chatServlets/aiMenuServlet.i"
+	@echo "... sylar/chatServlets/aiMenuServlet.s"
+	@echo "... sylar/chatServlets/chatCreateAndSendServlet.o"
+	@echo "... sylar/chatServlets/chatCreateAndSendServlet.i"
+	@echo "... sylar/chatServlets/chatCreateAndSendServlet.s"
+	@echo "... sylar/chatServlets/chatEntryServlet.o"
+	@echo "... sylar/chatServlets/chatEntryServlet.i"
+	@echo "... sylar/chatServlets/chatEntryServlet.s"
+	@echo "... sylar/chatServlets/chatHistoryServlet.o"
+	@echo "... sylar/chatServlets/chatHistoryServlet.i"
+	@echo "... sylar/chatServlets/chatHistoryServlet.s"
+	@echo "... sylar/chatServlets/chatLoginServlet.o"
+	@echo "... sylar/chatServlets/chatLoginServlet.i"
+	@echo "... sylar/chatServlets/chatLoginServlet.s"
+	@echo "... sylar/chatServlets/chatLogoutServlet.o"
+	@echo "... sylar/chatServlets/chatLogoutServlet.i"
+	@echo "... sylar/chatServlets/chatLogoutServlet.s"
+	@echo "... sylar/chatServlets/chatRegisterServlet.o"
+	@echo "... sylar/chatServlets/chatRegisterServlet.i"
+	@echo "... sylar/chatServlets/chatRegisterServlet.s"
+	@echo "... sylar/chatServlets/chatSendServlet.o"
+	@echo "... sylar/chatServlets/chatSendServlet.i"
+	@echo "... sylar/chatServlets/chatSendServlet.s"
+	@echo "... sylar/chatServlets/chatServlet.o"
+	@echo "... sylar/chatServlets/chatServlet.i"
+	@echo "... sylar/chatServlets/chatServlet.s"
+	@echo "... sylar/chatServlets/chatSessionsServlet.o"
+	@echo "... sylar/chatServlets/chatSessionsServlet.i"
+	@echo "... sylar/chatServlets/chatSessionsServlet.s"
+	@echo "... sylar/chatServlets/chatSpeechServlet.o"
+	@echo "... sylar/chatServlets/chatSpeechServlet.i"
+	@echo "... sylar/chatServlets/chatSpeechServlet.s"
 	@echo "... sylar/config.o"
 	@echo "... sylar/config.i"
 	@echo "... sylar/config.s"
@@ -1932,6 +2624,15 @@ help:
 	@echo "... sylar/log.o"
 	@echo "... sylar/log.i"
 	@echo "... sylar/log.s"
+	@echo "... sylar/main.o"
+	@echo "... sylar/main.i"
+	@echo "... sylar/main.s"
+	@echo "... sylar/mq/MQConsumer.o"
+	@echo "... sylar/mq/MQConsumer.i"
+	@echo "... sylar/mq/MQConsumer.s"
+	@echo "... sylar/mq/MQManager.o"
+	@echo "... sylar/mq/MQManager.i"
+	@echo "... sylar/mq/MQManager.s"
 	@echo "... sylar/mutex.o"
 	@echo "... sylar/mutex.i"
 	@echo "... sylar/mutex.s"
@@ -1962,6 +2663,9 @@ help:
 	@echo "... sylar/util.o"
 	@echo "... sylar/util.i"
 	@echo "... sylar/util.s"
+	@echo "... sylar/util/json_util.o"
+	@echo "... sylar/util/json_util.i"
+	@echo "... sylar/util/json_util.s"
 	@echo "... tests/test_address.o"
 	@echo "... tests/test_address.i"
 	@echo "... tests/test_address.s"

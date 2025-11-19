@@ -9,7 +9,7 @@ HttpServer::HttpServer(bool keepalive
                 , IOManager* worker 
                 , IOManager* io_worker 
                 , IOManager* accept_worker )
-    : TcpServer(io_worker, accept_worker)
+    : TcpServer(worker, io_worker, accept_worker)
     , m_isKeepalive(keepalive){
 
     m_dispatch.reset(new ServletDispatch);

@@ -7,8 +7,9 @@ static Logger::ptr g_logger = SYLAR_LOG_NAME("system");
 static ConfigVar<uint64_t>::ptr g_tcp_server_read_timeout = 
     Config::Lookup("tcp_server.read_timeout", (uint64_t)(60 * 1000 * 2), "tcp server read timeout");
 
-TcpServer::TcpServer(IOManager* io_worker, IOManager* accept_worker)
-    : m_ioWorker(io_worker)
+TcpServer::TcpServer(IOManager* worker, IOManager* io_worker, IOManager* accept_worker)
+    : m_worker(worker)
+    , m_ioWorker(io_worker)
     , m_acceptWorker(accept_worker)
     , m_recvTimeout(g_tcp_server_read_timeout->getValue())
     , m_name("sylar/1.0.0")

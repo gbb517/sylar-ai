@@ -1,0 +1,57 @@
+global:
+    int: 8888
+    float: 3.14
+    string: brand new name
+    int_vec: [4, 5, 6]
+    int_list: [4, 5, 6]
+    int_set: [4, 5, 6]
+    int_unordered_set: [4, 5, 6]
+    map_string2int:
+        key1: 3
+        key2: 4
+    unordered_map_string2int:
+        key1: 3
+        key2: 4
+class:
+    person:
+        name: name1
+        age: 10
+        sex: true
+    map:
+        name2:
+            name: name2
+            age: 20
+            sex: true
+        name3:
+            name: name3
+            age: 30
+            sex: false
+    vec_map:
+        name4:
+            - name: name4
+              age: 40
+              sex: true
+        name5:
+            - name: name5
+              age: 50
+              sex: false
+            
+mysql:
+    dbs:
+        db1:
+            host: 127.0.0.1       # 1. 确认主机地址是否正确。如果是Docker，可能是容器名或IP。
+            port: 3306             # 2. 确认端口号是否正确。
+            user: gbk    # 3. 确认用户名是否正确。
+            passwd: gbk  # 4. 确认密码是否正确。
+            dbname: db1 # 5. 确认数据库名是否存在且拼写正确。
+
+
+baidu:
+    ai:
+        client_id: Yq4p9b5emezQn0xj9PORxQul
+        client_secret: 7nKdjzONYBTqFg2QYB5vlGMN1pRsTtGe
+
+api_keys:
+    aliyun: sk-0459b6701a44426c819847d09750c0f9
+    aliyun_rag: 25110a585a924de497dcbc8376570af5
+    doubao: b1ad95fd-5e70-4db9-9fb3-28323b69e971
