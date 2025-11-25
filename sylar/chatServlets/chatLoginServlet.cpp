@@ -56,6 +56,8 @@ int32_t http::ChatLoginServlet::handle(http::HttpRequest::ptr request,
                 Json::Value failureResp;
                 failureResp["success"] = false;
                 failureResp["error"] = "User already logged in."; // 乱码已修正
+
+                SYLAR_LOG_INFO(g_logger) << "[ "<< userId << "] Login unsuccess error: User already logged in.";
                 
                 response->setStatus(http::HttpStatus::FORBIDDEN); // 403
                 response->setHeader("Content-Type", "application/json");
@@ -84,7 +86,10 @@ int32_t http::ChatLoginServlet::handle(http::HttpRequest::ptr request,
             successResp["userId"] = userId;
             successResp["authorid"] = authorid;
             response->setStatus(HttpStatus::OK);
+            response->setHeader("Content-Type", "application/json"); 
             response->setBody(JsonUtil::ToString(successResp));
+
+            SYLAR_LOG_INFO(g_logger) << "Login success [ " << userId << " ]-[ " << authorid <<"]";
             return 0;
         }else{
             // 未知用户名

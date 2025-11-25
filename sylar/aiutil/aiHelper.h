@@ -6,6 +6,7 @@
 #include <iostream>
 #include <sstream>
 #include <memory>
+#include <functional>
 
 #include "sylar/util/json_util.h"
 #include "sylar/db/mysql.h"
@@ -34,6 +35,9 @@ public:
     // messages: [{"role":"system","content":"..."}, {"role":"user","content":"..."}]
     std::string chat(int userid, const std::string& username, const std::string& sessionid, const std::string& userquestion, const std::string& modeltype);
 
+    // 返回流式输出 SSE 内容
+    std::string chatStream(int userid, const std::string& username, const std::string& sessionid, const std::string& userquestion, const std::string& modeltype, std::function<bool(const std::string&)> clientSender);
+
     // 发送自定义请求
     Json::Value request(const Json::Value& payload);
 
@@ -49,9 +53,10 @@ private:
     // 执行curl请求，返回原始JSON
     Json::Value executeCurl(const Json::Value& payload);
 
-    // curl 回调函数，把返回的数据写到 string buffer
-    // static size_t WriteCallback(void* contents, size_t size, size_t nmemb, void* userp);
+    // 流式 HTTP 请求，streamCallback 数据回调，每收到一段 body 数据调用一次。
+    void executeCurlStream(const Json::Value& payload, std::function<bool(const std::string&)> streamCallback);
 
+private:
     /// 模型
     AIStrategy::ptr strategy;
 

@@ -77,9 +77,9 @@ void ChatServer::loadChatHistoryFromDB(){
         int64_t userid = res->getInt64(0);
         std::string username = res->getString(1);
         std::string sessionid = res->getString(2);
-        std::string content = res->getString(3);
-        int64_t ts = res->getInt64(4);
-
+        std::string content = res->getString(4);
+        int64_t ts = res->getInt64(5);
+        SYLAR_LOG_INFO(g_logger) << count << "th [" << userid << "]-[ " << sessionid << "]: " << content;
         // 写入chat消息
         MutexType::Lock lock(m_mutexForChatInfomation);
 
@@ -89,7 +89,8 @@ void ChatServer::loadChatHistoryFromDB(){
         AIHelper::ptr helper;
         auto itsession = usersessions.find(sessionid);
         if(itsession == usersessions.end()){
-            usersessions[sessionid] = std::make_shared<AIHelper>();
+            helper = std::make_shared<AIHelper>();
+            usersessions[sessionid] = helper;
         }else{
             helper = itsession->second;
         }

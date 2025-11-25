@@ -24,16 +24,21 @@ TcpServer::~TcpServer(){
     m_socks.clear();
 }
 
-bool TcpServer::bind(Address::ptr addr){
+void TcpServer::setConf(const TcpServerConf& v) {
+    m_conf.reset(new TcpServerConf(v));
+}
+
+bool TcpServer::bind(Address::ptr addr, bool ssl){
     std::vector<Address::ptr> addrs;
     std::vector<Address::ptr> fails;
     addrs.push_back(addr);
-    return bind(addrs, fails);
+    return bind(addrs, fails, ssl);
 }
 
-bool TcpServer::bind(std::vector<Address::ptr>& addrs, std::vector<Address::ptr>& fails){
+bool TcpServer::bind(std::vector<Address::ptr>& addrs, std::vector<Address::ptr>& fails, bool ssl){
+    m_ssl = ssl;
     for(auto &addr : addrs){
-        Socket::ptr sock = Socket::CreateTCP(addr);
+        Socket::ptr sock = ssl ? SSLSocket::CreateTCP(addr) : Socket::CreateTCP(addr);
         if(!sock->bind(addr)){
             // 绑定失败
             SYLAR_LOG_ERROR(g_logger) << "bind fail errno="
@@ -61,6 +66,7 @@ bool TcpServer::bind(std::vector<Address::ptr>& addrs, std::vector<Address::ptr>
         // 打印信息
         SYLAR_LOG_INFO(g_logger) << "type=" << m_type
             << " name=" << m_name
+            << " ssl=" << m_ssl
             << " server bind success: " << *sock;
     }
     return true;
@@ -112,10 +118,27 @@ void TcpServer::handleClient(Socket::ptr client){
     SYLAR_LOG_INFO(g_logger) << "handleClient: " << *client;
 }
 
+/**
+ * @brief 加载 SSL 证书
+ * @details 遍历所有 SSLSocket 并加载证书
+ */
+bool TcpServer::loadCertificates(const std::string& cert_file, const std::string& key_file){
+    for(auto& i : m_socks){
+        // 尝试转换为 SSLSocket
+        auto ssl_socket = std::dynamic_pointer_cast<SSLSocket>(i);
+        if(ssl_socket){
+            if(!ssl_socket->loadCertificates(cert_file, key_file)){
+                return false;
+            }
+        }
+    }
+    return true;
+}
+
 std::string TcpServer::toString(const std::string& prefix){
     std::stringstream ss;
     ss << prefix << "[typr = " << m_type 
-       << " name = " << m_name
+       << " name = " << m_name << " ssl=" << m_ssl
        << " io_worker = " << (m_ioWorker ? m_ioWorker->getName() : "")
        << " accept = " << (m_acceptWorker ? m_acceptWorker->getName() : "")
        << " recv_timeout = " << m_recvTimeout << " ]" << std::endl;

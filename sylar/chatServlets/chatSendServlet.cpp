@@ -67,11 +67,15 @@ int32_t http::ChatSendServlet::handle(http::HttpRequest::ptr request,
         auto body = request->getBody();
         Json::Value body_json;
         if(!body.empty()){
+            if (!JsonUtil::FromString(body_json, body)) {
+                throw std::runtime_error("Failed to parse request body as JSON");
+            }
             userQuestion = JsonUtil::GetString(body_json, "question");
             modelType = JsonUtil::GetString(body_json, "modelType", "1");
             // 对话记录id
             sessionId = JsonUtil::GetString(body_json, "sessionId");
         }
+        SYLAR_LOG_INFO(g_logger) << "[ " << sessionId << "] send message: " << userQuestion ;
 
         // 5. 获取或创建与用户会话绑定的 AIHelper 实例
         AIHelper::ptr aiHelperPtr;
@@ -100,6 +104,7 @@ int32_t http::ChatSendServlet::handle(http::HttpRequest::ptr request,
         response->setStatus(http::HttpStatus::OK); // 200
         response->setHeader("Content-Type", "application/json");
         response->setBody(JsonUtil::ToString(successResp));
+
 
         return 0;
     }catch(const std::exception& e){

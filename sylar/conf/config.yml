@@ -1,6 +1,9 @@
 chatserver:
     port : 8881
 
+tcp_server:
+    read_timeout : 120000
+
 mysql:
     dbs:
         aichat:

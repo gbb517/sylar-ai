@@ -1,12 +1,15 @@
 #include "aiConfig.h"
 #include "sylar/log.h"
+#include "sylar/env.h"
+
 
 static Logger::ptr g_logger = SYLAR_LOG_NAME("system");
 
 bool AIConfig::loadFromFile(const std::string& path){
-    std::ifstream file(path);
+
+    std::ifstream file(EnvMgr::GetInstance()->getConfigPath() + path);
     if(!file.is_open()){
-        SYLAR_LOG_ERROR(g_logger) << "[AIConfig] Unable to open configuration file: " << path;
+        SYLAR_LOG_ERROR(g_logger) << "[AIConfig] Unable to open configuration file: " << EnvMgr::GetInstance()->getConfigPath() + path;
         return false;
     }
     Json::Value j;

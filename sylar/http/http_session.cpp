@@ -87,4 +87,49 @@ int HttpSession::sendResponse(HttpResponse::ptr rsp){
     return writeFixSize(data.c_str(), data.size());
 }
 
+// 发送响应头，不包含 Body，且强制设置 Transfer-Encoding: chunked
+int HttpSession::sendResponseHeaders(HttpResponse::ptr rsp){
+    std::stringstream ss;
+    ss << "HTTP/"
+       << ((uint32_t)(rsp->getVersion() >> 4))
+       << "."
+       << ((uint32_t)(rsp->getVersion() & 0x0F))
+       << " "
+       << (uint32_t)rsp->getStatus()
+       << " "
+       << (rsp->getReason().empty() ? HttpStatusToString(rsp->getStatus()) : rsp->getReason())
+       << "\r\n";
+    // 强制使用 chunked，且移除 Content-Length
+    rsp->setHeader("Transfer-Encoding", "chunked");
+    rsp->delHeader("Content-Length");
+    rsp->setHeader("Content-Type", "text/event-stream");
+    rsp->setHeader("Cache-Control", "no-cache");
+    rsp->setHeader("Connection", "keep-alive");
+
+    for (auto &i : rsp->getHeaders()) {
+        if (strcasecmp(i.first.c_str(), "Connection") == 0) continue;
+        ss << i.first << ": " << i.second << "\r\n";
+    }
+
+    ss << "Connection: keep-alive\r\n"; // 保持连接
+    ss << "\r\n"; // 头部结束
+
+    std::string data = ss.str();
+    return writeFixSize(data.c_str(), data.size());
+}
+
+// 发送 Chunk 数据： <16进制长度>\r\n<数据>\r\n
+int HttpSession::sendChunk(const std::string& data){
+    if (data.empty()) return 0;
+    std::stringstream ss;
+    ss << std::hex << data.size() << "\r\n" << data << "\r\n";
+    std::string chunk = ss.str();
+    return writeFixSize(chunk.c_str(), chunk.size());
+}
+
+// 发送结束块： 0\r\n\r\n
+int HttpSession::sendChunkEnd(){
+    return writeFixSize("0\r\n\r\n", 5);
+}
+
 }

@@ -111,7 +111,7 @@ public:
      * @param[in] chunck 是否在解析chunck
      * @return 返回实际解析的长度,并且移除已解析的数据
      */
-    size_t execute(char *data, size_t len);
+    size_t execute(char *data, size_t len, bool chunck = false); 
 
     /**
      * @brief 是否解析完成
@@ -164,6 +164,16 @@ public:
      */
     static uint64_t GetHttpResponseMaxBodySize();
 
+    /**
+     * @brief 返回解析响应头状态
+     */
+    bool isHeadersFinished() const { return m_headersFinished; }
+
+    /**
+     * @brief 设置解析响应头状态
+     */
+    void setHeadersFinished(bool v) { m_headersFinished = v; }
+
 private:
     /// HTTP响应解析器
     http_parser m_parser;
@@ -173,6 +183,8 @@ private:
     int m_error;
     /// 是否解析结束
     bool m_finished;
+    /// 是否解析结束响应头
+    bool m_headersFinished;
     /// 当前的HTTP头部field
     std::string m_field;
 };

@@ -16,6 +16,7 @@ CMakeFiles/sylar.dir/sylar/address.cpp.o
 CMakeFiles/sylar.dir/sylar/aiutil/aiConfig.cpp.o
  /home/gbk/sylar/sylar/aiutil/aiConfig.cpp
  /home/gbk/sylar/sylar/aiutil/aiConfig.h
+ sylar/env.h
  sylar/log.h
  sylar/mutex.h
  sylar/noncopyable.h
@@ -782,10 +783,13 @@ CMakeFiles/sylar.dir/sylar/mq/MQConsumer.cpp.o
 CMakeFiles/sylar.dir/sylar/mq/MQManager.cpp.o
  /home/gbk/sylar/sylar/mq/MQManager.cpp
  /home/gbk/sylar/sylar/mq/MQManager.h
+ sylar/config.h
+ sylar/log.h
  sylar/mutex.h
  sylar/noncopyable.h
  sylar/singleton.h
  sylar/thread.h
+ sylar/util.h
 CMakeFiles/sylar.dir/sylar/mutex.cpp.o
  /home/gbk/sylar/sylar/mutex.cpp
  /home/gbk/sylar/sylar/mutex.h

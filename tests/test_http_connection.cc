@@ -11,7 +11,7 @@ static Logger::ptr g_logger = SYLAR_LOG_ROOT();
 
 void test_pool() {
     http::HttpConnectionPool::ptr pool(new http::HttpConnectionPool(
-        "www.midlane.top", "", 80, 10, 1000 * 30, 5));
+        "www.midlane.top", "", 80, false, 10, 1000 * 30, 5));
 
     IOManager::GetThis()->addTimer(
         1000, [pool]() {

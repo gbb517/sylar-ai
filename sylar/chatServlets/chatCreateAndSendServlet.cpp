@@ -12,7 +12,9 @@ http::ChatCreateAndSendServlet::ChatCreateAndSendServlet(ChatServer* server)
 
 int32_t http::ChatCreateAndSendServlet::handle(HttpRequest::ptr request,
                                         HttpResponse::ptr response,
-                                        HttpSession::ptr session){
+                                        HttpSession::ptr session){                                      
+
+
     response->setHeader("Content-Type", "application/json");
     try{
         // 1. 用户状态认证 (通过 Cookie)
@@ -36,7 +38,7 @@ int32_t http::ChatCreateAndSendServlet::handle(HttpRequest::ptr request,
             Json::Value body_json;
             if (JsonUtil::FromString(body_json, body)) {
                 userquestion = JsonUtil::GetString(body_json, "question");
-                modelType = JsonUtil::GetString(body_json, "modeltype", "1");
+                modelType = JsonUtil::GetString(body_json, "modelType", "1");
             }
         }
         if (userquestion.empty()) {
@@ -47,11 +49,12 @@ int32_t http::ChatCreateAndSendServlet::handle(HttpRequest::ptr request,
         // 3a. 生成该模型下唯一对话 sessionId
         AISessionIdGenerator generator;
         std::string newSessionid = generator.generate();
-        SYLAR_LOG_INFO(g_logger) << "Creating new chat session. userId=" << userid
-                                 << ", new sessionId=" << newSessionid;
+        SYLAR_LOG_INFO(g_logger) << "Creating new chat session: userId=" << userid
+                                 << ", new sessionId=" << newSessionid << ", question= " << userquestion;
 
         // 3b. 创建一个新的 AIHelper 实例并存入缓存
         auto aiHelper = std::make_shared<AIHelper>();
+
         {
             MutexType::Lock lock(m_server->m_mutexForChatInfomation);
             // 直接插入，无需检查是否存在，因为ID是新生成的
@@ -71,6 +74,8 @@ int32_t http::ChatCreateAndSendServlet::handle(HttpRequest::ptr request,
 
         response->setStatus(HttpStatus::OK);
         response->setBody(JsonUtil::ToString(successResp));
+
+        SYLAR_LOG_INFO(g_logger) << "Sending response: " << JsonUtil::ToString(successResp); 
     }                                        
     catch (const std::exception& e) {
         // 统一异常处理 
@@ -87,7 +92,6 @@ int32_t http::ChatCreateAndSendServlet::handle(HttpRequest::ptr request,
         } else {
             response->setStatus(HttpStatus::INTERNAL_SERVER_ERROR);
         }
-        
         response->setBody(JsonUtil::ToString(failureResp));
         response->setClose(true);
     }

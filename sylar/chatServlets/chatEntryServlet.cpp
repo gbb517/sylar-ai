@@ -7,7 +7,7 @@ static Logger::ptr g_logger = SYLAR_LOG_NAME("system");
 http::ChatEntryServlet::ChatEntryServlet(const std::string& static_path)
     : Servlet("ChatEntryServlet"){
     // 构造完整的文件路径
-    // ../sylar/resource/entry.html
+    // ../sylar/conf/entry.html
     m_filePath = static_path + "/entry.html";    
 }
 

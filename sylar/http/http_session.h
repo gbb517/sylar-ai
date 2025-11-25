@@ -32,6 +32,25 @@ public:
      *         <0 Socket异常
      */
     int sendResponse(HttpResponse::ptr rsp);
+
+    /**
+     * @brief 发送HTTP响应头 (流式传输)
+     * @param[in] rsp 响应对象
+     * @return >0 发送成功
+     */
+    int sendResponseHeaders(HttpResponse::ptr rsp);
+
+    /**
+     * @brief 发送一个数据块 (Chunk)
+     * @param[in] data 数据内容
+     * @return >0 发送成功
+     */
+    int sendChunk(const std::string& data);
+
+    /**
+     * @brief 发送流式传输结束标记
+     */
+    int sendChunkEnd();
 };
 
 };

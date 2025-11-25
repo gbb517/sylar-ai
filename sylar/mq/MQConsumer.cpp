@@ -1,10 +1,9 @@
 #include "MQConsumer.h"
 #include "sylar/db/mysql.h"
 #include "sylar/util/json_util.h"
-#include <amqp.h>
-#include <amqp_tcp_socket.h>
+#include "sylar/log.h"
 
-static Logger::ptr g_logger = SYLAR_LOG_NAME("mq_consumer");
+static Logger::ptr g_logger = SYLAR_LOG_NAME("system");
 
 MQConsumer::MQConsumer(const std::string& host, const std::string& queue, int concurrency)
     : m_queue(queue), m_concurrency(concurrency), m_host(host){
@@ -77,6 +76,7 @@ void MQConsumer::worker_coroutine(){
 }
 
 void MQConsumer::executeMysql(const std::string& message_body){
+    SYLAR_LOG_INFO(g_logger) << "MQConsumer executeMysql: " << message_body;
     Json::Value task_payload;
     if(!JsonUtil::FromString(task_payload, message_body)){
         throw std::runtime_error("Failed to parse message body as JSON");

@@ -5,6 +5,7 @@
 #include "../thread.h"
 
 #include <list>
+#include <functional>
  
 
 namespace http {
@@ -73,6 +74,8 @@ friend class HttpConnectionPool;
 public:
     /// HTTP客户端类智能指针
     typedef std::shared_ptr<HttpConnection> ptr;
+    /// 数据块回调：返回收到的数据片段，返回false中断
+    typedef std::function<bool(const std::string& chunk)> ChunkCallback;
 
     /**
      * @brief 发送HTTP的GET请求
@@ -168,6 +171,19 @@ public:
                             , uint64_t timeout_ms);
 
     /**
+     * @brief 发送流式请求
+     * @param[in] req 请求结构体
+     * @param[in] uri URI结构体
+     * @param[in] timeout_ms 超时时间(毫秒)
+     * @param[in] cb 数据块回调
+     * @return 返回HTTP结果结构体
+     */                        
+    static HttpResult::ptr DoRequestStream(HttpRequest::ptr req
+                                        , Uri::ptr uri 
+                                        , uint64_t timeout_ms
+                                        , ChunkCallback cb);
+
+    /**
      * @brief 构造函数
      * @param[in] sock Socket类
      * @param[in] owner 是否掌握所有权
@@ -202,6 +218,12 @@ public:
     typedef std::shared_ptr<HttpConnectionPool> ptr;
     typedef Mutex MutexType;
 
+    static HttpConnectionPool::ptr Create(const std::string& uri
+                                        ,const std::string& vhost
+                                        ,uint32_t max_size
+                                        ,uint32_t max_alive_time
+                                        ,uint32_t max_request);
+
     /**
      * @brief 构建HTTP请求池
      * @param[in] host 请求头中的Host字段默认值
@@ -214,6 +236,7 @@ public:
     HttpConnectionPool(const std::string& host
                     ,const std::string& vhost
                     ,uint32_t port
+                    ,bool is_https
                     ,uint32_t max_size
                     ,uint32_t max_alive_time
                     ,uint32_t max_request);
@@ -331,6 +354,8 @@ private:
     uint32_t m_maxAliveTime;
     /// 单个连接的最大复用次数
     uint32_t m_maxRequest;
+    /// 是否https
+    bool m_isHttps;
     /// 互斥锁
     MutexType m_mutex;
     /// 连接池，链表形式存储

@@ -150,17 +150,28 @@ HttpResult::ptr HttpConnection::DoRequest(HttpMethod method
 HttpResult::ptr HttpConnection::DoRequest(HttpRequest::ptr req
                             , Uri::ptr uri
                             , uint64_t timeout_ms) {
+    bool is_ssl = (strcasecmp(uri->getScheme().c_str(), "https") == 0);                            
     Address::ptr addr = uri->createAddress();
     if(!addr) {
         return std::make_shared<HttpResult>((int)HttpResult::Error::INVALID_HOST
                 , nullptr, "invalid host: " + uri->getHost());
     }
-    Socket::ptr sock = Socket::CreateTCP(addr);
+    Socket::ptr sock = is_ssl ? SSLSocket::CreateTCP(addr) : Socket::CreateTCP(addr);
     if(!sock) {
         return std::make_shared<HttpResult>((int)HttpResult::Error::CREATE_SOCKET_ERROR
                 , nullptr, "create socket fail: " + addr->toString()
                         + " errno=" + std::to_string(errno)
                         + " errstr=" + std::string(strerror(errno)));
+    }
+    // 设置 SNI 用于模型连接
+    if(is_ssl){
+        auto ssl_sock = std::dynamic_pointer_cast<SSLSocket>(sock);
+        if (ssl_sock) {
+            // 例如：dashscope.aliyuncs.com
+            if (!ssl_sock->setTLSExtensionServerName(uri->getHost())) {
+                SYLAR_LOG_WARN(g_logger) << "Failed to set SNI host name: " << uri->getHost();
+            }
+        }
     }
     if(!sock->connect(addr)) {
         return std::make_shared<HttpResult>((int)HttpResult::Error::CONNECT_FAIL
@@ -187,18 +198,150 @@ HttpResult::ptr HttpConnection::DoRequest(HttpRequest::ptr req
     return std::make_shared<HttpResult>((int)HttpResult::Error::OK, rsp, "ok");
 }
 
+HttpResult::ptr HttpConnection::DoRequestStream(HttpRequest::ptr req
+                                            , Uri::ptr uri 
+                                            , uint64_t timeout_ms
+                                            , ChunkCallback cb){
+    bool is_ssl = (strcasecmp(uri->getScheme().c_str(), "https") == 0);                            
+    Address::ptr addr = uri->createAddress();
+    if(!addr) {
+        return std::make_shared<HttpResult>((int)HttpResult::Error::INVALID_HOST
+                , nullptr, "invalid host: " + uri->getHost());
+    }
+    Socket::ptr sock = is_ssl ? SSLSocket::CreateTCP(addr) : Socket::CreateTCP(addr);
+    if(!sock) {
+        return std::make_shared<HttpResult>((int)HttpResult::Error::CREATE_SOCKET_ERROR
+                , nullptr, "create socket fail: " + addr->toString()
+                        + " errno=" + std::to_string(errno)
+                        + " errstr=" + std::string(strerror(errno)));
+    }
+    // 设置 SNI 用于模型连接
+    if(is_ssl){
+        auto ssl_sock = std::dynamic_pointer_cast<SSLSocket>(sock);
+        if (ssl_sock) {
+            // 例如：dashscope.aliyuncs.com
+            if (!ssl_sock->setTLSExtensionServerName(uri->getHost())) {
+                SYLAR_LOG_WARN(g_logger) << "Failed to set SNI host name: " << uri->getHost();
+            }
+        }
+    }
+    if(!sock->connect(addr)) {
+        return std::make_shared<HttpResult>((int)HttpResult::Error::CONNECT_FAIL
+                , nullptr, "connect fail: " + addr->toString());
+    }
+    sock->setRecvTimeout(timeout_ms);      
+    HttpConnection::ptr conn = std::make_shared<HttpConnection>(sock);
+    // 发送请求
+    int rt = conn->sendRequest(req);
+    if(rt == 0) {
+        return std::make_shared<HttpResult>((int)HttpResult::Error::SEND_CLOSE_BY_PEER
+                , nullptr, "send request closed by peer: " + addr->toString());
+    }
+    if(rt < 0) {
+        return std::make_shared<HttpResult>((int)HttpResult::Error::SEND_SOCKET_ERROR
+                    , nullptr, "send request socket error errno=" + std::to_string(errno)
+                    + " errstr=" + std::string(strerror(errno)));
+    }
+
+    // 解析响应头 (Header)
+    HttpResponseParser::ptr parser(new HttpResponseParser);
+    uint64_t buff_size = HttpRequestParser::GetHttpRequestBufferSize();
+    std::shared_ptr<char> buffer(new char[buff_size + 1], [](char* ptr){ delete[] ptr; });
+    char* data = buffer.get();
+    int offset = 0;
+    // 循环读取解析 Header
+    while(!parser->isHeadersFinished()){
+        int len = conn->read(data + offset, buff_size - offset);
+        if (len <= 0) {
+            conn->close();
+            return std::make_shared<HttpResult>((int)HttpResult::Error::SEND_CLOSE_BY_PEER, nullptr, "closed when read header");
+        }
+        len += offset;
+        data[len] = '\0';
+        // execute 返回已解析字节数
+        size_t nparse = parser->execute(data, len); 
+        if (parser->hasError()) {
+            conn->close();
+            return std::make_shared<HttpResult>((int)HttpResult::Error::SEND_SOCKET_ERROR, nullptr, "parser error");
+        }
+        offset = len - nparse;
+        if (offset == (int)buff_size) { 
+            conn->close();
+            return nullptr;
+        }
+
+        // 持续读取 Body
+        while (true) {
+            int len = conn->read(data, buff_size);
+            if (len <= 0) {
+                break; // 对端关闭或超时，视为传输结束
+            }
+            // 回调数据
+            if (!cb(std::string(data, len))) {
+                break; // 业务层要求停止（例如客户端断开了）
+            }
+        }
+
+        return std::make_shared<HttpResult>((int)HttpResult::Error::OK, parser->getData(), "ok");
+    }
+
+    // 检查状态码 200ok
+    if (parser->getData()->getStatus() != HttpStatus::OK) {
+        // 如果不是 200，可能 API 报错了，读取剩余 body 返回错误信息
+        return std::make_shared<HttpResult>((int)HttpResult::Error::OK, parser->getData(), "non-200 status");
+    }
+
+    // 流式 Body 读取循环(剩余offset)
+    if (offset > 0) {
+        if (!cb(std::string(data, offset))) {
+            conn->close();
+            return std::make_shared<HttpResult>((int)HttpResult::Error::OK, parser->getData(), "callback stopped");
+        }
+    }
+
+    // 持续读取 Body
+    while (true) {
+        int len = conn->read(data, buff_size);
+        if (len <= 0) {
+            break; // 对端关闭或超时，视为传输结束
+        }
+        // 回调数据
+        if (!cb(std::string(data, len))) {
+            break; // 业务层要求停止（例如客户端断开了）
+        }
+    }
+
+    return std::make_shared<HttpResult>((int)HttpResult::Error::OK, parser->getData(), "ok");
+}
+
 HttpConnectionPool::HttpConnectionPool(const std::string& host
                                         ,const std::string& vhost
                                         ,uint32_t port
+                                        ,bool is_https
                                         ,uint32_t max_size
                                         ,uint32_t max_alive_time
                                         ,uint32_t max_request)
     :m_host(host)
     ,m_vhost(vhost)
-    ,m_port(port)
+    ,m_port(port ? port : (is_https ? 443 : 80))
     ,m_maxSize(max_size)
     ,m_maxAliveTime(max_alive_time)
-    ,m_maxRequest(max_request) {
+    ,m_maxRequest(max_request)
+    ,m_isHttps(is_https) {
+}
+
+HttpConnectionPool::ptr HttpConnectionPool::Create(const std::string& uri
+                                                   ,const std::string& vhost
+                                                   ,uint32_t max_size
+                                                   ,uint32_t max_alive_time
+                                                   ,uint32_t max_request) {
+    Uri::ptr turi = Uri::Create(uri);
+    if(!turi) {
+        SYLAR_LOG_ERROR(g_logger) << "invalid uri=" << uri;
+    }
+    return std::make_shared<HttpConnectionPool>(turi->getHost()
+            , vhost, turi->getPort(), turi->getScheme() == "https"
+            , max_size, max_alive_time, max_request);
 }
 
 HttpConnection::ptr HttpConnectionPool::getConnection() {
@@ -237,7 +380,7 @@ HttpConnection::ptr HttpConnectionPool::getConnection() {
             return nullptr;
         }
         addr->setPort(m_port);
-        Socket::ptr sock = Socket::CreateTCP(addr);
+        Socket::ptr sock = m_isHttps ? SSLSocket::CreateTCP(addr) : Socket::CreateTCP(addr);
         if(!sock) {
             SYLAR_LOG_ERROR(g_logger) << "create sock fail: " << *addr;
             return nullptr;

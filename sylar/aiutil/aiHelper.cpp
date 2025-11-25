@@ -15,12 +15,14 @@ AIHelper::AIHelper(){
 
 void AIHelper::setStrategy(AIStrategy::ptr strat){
     strategy = strat;
+    SYLAR_LOG_INFO(g_logger) << "Strategy switched to: " << strategy->getModel();
 }
 
 void AIHelper::addMessage(int userid, const std::string& username, bool is_user, const std::string& userinput, const std::string& sessionid){
     auto now = std::chrono::system_clock::now();
     auto duration = now.time_since_epoch();
     auto ms = std::chrono::duration_cast<std::chrono::milliseconds>(duration).count();
+    // SYLAR_LOG_INFO(g_logger) << "[" + username + "] addMessage " + (is_user ? "question: " : "ai answer: ") + userinput;
     // 消息, 时间戳
     messages.push_back({userinput, ms});
     // 消息队列异步入库
@@ -32,7 +34,8 @@ void AIHelper::restoreMessage(const std::string& userinput, long long ms){
 }
 
 // 发送聊天消息，返回AI的响应内容
-std::string AIHelper::chat(int userid, const std::string& username, const std::string& sessionid, const std::string& userquestion, const std::string& modeltype){
+std::string AIHelper::chat(int userid, const std::string& username, const std::string& sessionid, 
+                        const std::string& userquestion, const std::string& modeltype){
     // 设置策略
     setStrategy(StrategyFactoryMgr::GetInstance()->create(modeltype));
 
@@ -40,21 +43,23 @@ std::string AIHelper::chat(int userid, const std::string& username, const std::s
         // 添加用户问题
         addMessage(userid, username, true, userquestion, sessionid);
         Json::Value payload = strategy->buildRequest(messages);
-
+        
         // 执行请求
         Json::Value response = executeCurl(payload);
         // 返回内容
         std::string answer = strategy->parserResponse(response);
+        // SYLAR_LOG_INFO(g_logger) << "AI chat answer: " << answer;
+
         // 添加模型回答
         addMessage(userid, username, false, answer, sessionid);
         return answer.empty() ? "[Error] 无法解析响应" : answer;
     }
     // 说明支持MCP
     AIConfig config;
-    config.loadFromFile("../resourse/config.json");
+    config.loadFromFile("/config.json");
     // 构建MCP提示词
     std::string tempUserQuestion = config.buildPrompt(userquestion);
-    std::cout << "tempUserQuestion is " << tempUserQuestion << std::endl;
+    SYLAR_LOG_INFO(g_logger) <<  "tempUserQuestion is " << tempUserQuestion;
     messages.push_back({tempUserQuestion, 0});
 
     // 根据 messages 创建请求
@@ -66,7 +71,7 @@ std::string AIHelper::chat(int userid, const std::string& username, const std::s
     // 用完立即移除MCP提示词
     messages.pop_back();
 
-    std::cout << "aiResult is " << aiResult << std::endl;
+    SYLAR_LOG_INFO(g_logger) <<  "aiResult is " << aiResult;
     // 解析AI响应（是否工具调用）
     AIToolCall call = config.parseAIResponse(aiResult);
 
@@ -76,7 +81,7 @@ std::string AIHelper::chat(int userid, const std::string& username, const std::s
         addMessage(userid, username, true, userquestion, sessionid);
         addMessage(userid, username, false, aiResult, sessionid);
 
-        std::cout << "No tools required" << std::endl;
+        SYLAR_LOG_INFO(g_logger) << "No tools required" ;
         return aiResult;
     }
 
@@ -86,7 +91,7 @@ std::string AIHelper::chat(int userid, const std::string& username, const std::s
     try{
         // 调用工具函数返回结果
         toolResult = registry.invoke(call.toolName, call.args);
-        std::cout << "Tool call success" << std::endl;
+        SYLAR_LOG_INFO(g_logger) << "Tool call success";
     }
     catch(const std::exception& e){
         // 报错
@@ -94,14 +99,14 @@ std::string AIHelper::chat(int userid, const std::string& username, const std::s
         addMessage(userid, username, true, userquestion, sessionid);
         addMessage(userid, username, false, err, sessionid);
 
-        std::cout << "Tool call failed" << std::endl << std::string(e.what());
+        SYLAR_LOG_INFO(g_logger) <<"Tool call failed: " << std::string(e.what());
         return err;
     }
     
     // 第二次调用 用同样的 prompt_template，但说明工具执行过
     std::string secondPrompt = config.buildToolResultPrompt(userquestion, call.toolName, call.args, toolResult);
 
-    std::cout << "secondPrompt is " << secondPrompt << std::endl;
+    SYLAR_LOG_INFO(g_logger) << "secondPrompt is " << secondPrompt;
     messages.push_back({secondPrompt, 0});
 
     // 根据 messages 创建请求
@@ -113,11 +118,21 @@ std::string AIHelper::chat(int userid, const std::string& username, const std::s
     // 删除包含提示词的信息
     messages.pop_back();
 
-    std::cout << "finalAnswer is " << finalAnswer << std::endl;
+    SYLAR_LOG_INFO(g_logger) << "finalAnswer is " << finalAnswer;
 
     addMessage(userid, username, true, userquestion, sessionid);
     addMessage(userid, username, false, finalAnswer, sessionid);
     return finalAnswer;
+}
+
+// 流式输出
+std::string AIHelper::chatStream(int userid, const std::string& username, const std::string& sessionid, 
+                    const std::string& userquestion, const std::string& modeltype, 
+                    std::function<bool(const std::string&)> clientSender){
+    // 设置策略
+    setStrategy(StrategyFactoryMgr::GetInstance()->create(modeltype));
+    
+
 }
 
 Json::Value AIHelper::request(const Json::Value& payload){
@@ -125,6 +140,10 @@ Json::Value AIHelper::request(const Json::Value& payload){
 }
 
 std::vector<std::pair<std::string, long long>> AIHelper::getMessages(){
+    // int i = 0;
+    // for(auto message : messages){
+    //     SYLAR_LOG_INFO(g_logger) << "getMessages[" << (i++ % 2 == 0 ? "user" : "AI") << "]" << message.first;
+    // }
     return messages;
 }
 
@@ -194,7 +213,7 @@ void AIHelper::pushMessageToMysql(int userid, const std::string& username, bool 
 
     // 3. 将 Json::Value 对象序列化为字符串
     std::string message_body = JsonUtil::ToString(task_payload);
-
+    SYLAR_LOG_INFO(g_logger) << "[" + username + "] pushMessage :" + message_body;
     // 4. 将序列化后的 JSON 字符串发布到消息队列 -- 消费者来拼接sql
     MQMgr::GetInstance()->publish("sql_queue", message_body);
 }

@@ -431,7 +431,7 @@ public:
                 auto tmp = std::dynamic_pointer_cast<ConfigVar<T>>(it->second);
                 if(tmp){
                     // 找到
-                    SYLAR_LOG_INFO(SYLAR_LOG_ROOT()) << "Lookup name=" << name << " exists";
+                    // SYLAR_LOG_INFO(SYLAR_LOG_ROOT()) << "Lookup name=" << name << " exists";
                     return tmp;
                 }else{
                     SYLAR_LOG_ERROR(SYLAR_LOG_ROOT())   << "Lookup name=" << name << " exists but type not "

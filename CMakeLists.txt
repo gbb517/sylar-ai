@@ -101,6 +101,8 @@ set(LIBS
     rabbitmq
     SimpleAmqpClient
     jsoncpp
+    ssl
+    crypto
 )
 
 if(BUILD_TEST)

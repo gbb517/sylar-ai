@@ -86,6 +86,7 @@ std::string DouBaoStrategy::getModel() const{
 }
 
 Json::Value DouBaoStrategy::buildRequest(const std::vector<std::pair<std::string, long long>>& messages) const{
+    SYLAR_LOG_INFO(g_logger) << "Building request for DouBaoStrategy, model=" << getModel();
     Json::Value payload;
     payload["model"] = getModel();
     // 创建message对话数组

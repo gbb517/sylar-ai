@@ -13,6 +13,8 @@
 
 class MQManager{
 public:
+    typedef Mutex MutexType;
+    
     void publish(const std::string& queue, const std::string& msg);
 
     MQManager(size_t poolSize = 5);

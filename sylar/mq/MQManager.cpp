@@ -1,13 +1,22 @@
 #include "MQManager.h"
+#include "sylar/config.h"
+#include "sylar/log.h"
+
+static Logger::ptr g_logger = SYLAR_LOG_NAME("system");
 
 MQManager::MQManager(size_t poolSize)
     : m_poolSize(poolSize), m_counter(0){
+
+    std::string host = Config::Lookup<std::string>("mq.host", "127.0.0.1", "RabbitMQ Host")->getValue();
+    int port = Config::Lookup<int>("mq.port", 5672, "RabbitMQ Port")->getValue();
+    std::string user = Config::Lookup<std::string>("mq.user", "gbk", "RabbitMQ User")->getValue();
+    std::string password = Config::Lookup<std::string>("mq.password", "gbk", "RabbitMQ Password")->getValue();
+    std::string vhost = Config::Lookup<std::string>("mq.vhost", "/", "RabbitMQ VHost")->getValue();
     // 创建MQ连接对象
     for(size_t i = 0; i < m_poolSize; i++){
         auto conn = std::make_shared<MQConn>();
         // Create
-        conn->m_channel = AmqpClient::Channel::Create("127.0.0.1", 5672, "guest", "guest", "/");
-
+        conn->m_channel = AmqpClient::Channel::Create(host, port, user, password, vhost);
         m_pool_.push_back(conn);
     }
 }
@@ -16,10 +25,15 @@ void MQManager::publish(const std::string& queue, const std::string& msg){
     size_t index = m_counter.fetch_add(1) % m_poolSize; // 原子+1
     auto& conn = m_pool_[index]; // 获取连接对象
 
-    MQConn::MutexType::Lock lock(conn->m_mtx);
-    // 创建并发布消息
-    auto message = AmqpClient::BasicMessage::Create(msg);
-    conn->m_channel->BasicPublish("", queue, message);
+    try {
+        // 创建并发布消息
+        MQConn::MutexType::Lock lock(conn->m_mtx);
+        auto message = AmqpClient::BasicMessage::Create(msg);
+        // 交换机为空表示直接发送到队列
+        conn->m_channel->BasicPublish("", queue, message);
+    } catch (const std::exception& e) {
+        SYLAR_LOG_ERROR(g_logger) << "MQ Publish failed: " << e.what();
+    }
 }
 
 void RabbitMQThreadPool::start(){

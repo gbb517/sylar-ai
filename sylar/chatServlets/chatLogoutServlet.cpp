@@ -46,7 +46,7 @@ int32_t http::ChatLogoutServlet::handle(HttpRequest::ptr request,
 
         // 3. 清理客户端的 Cookie
         // 通过发送一个同名、空值、且已立即过期的 Cookie 来实现
-        response->setCookie("authorId", "", time(0) - 3600, "/");
+        response->setCookie("authorid", "", time(0) - 3600, "/");
 
         // 4. 构建并返回成功响应
         Json::Value successResp;

@@ -246,6 +246,7 @@ static int on_response_headers_complete_cb(http_parser *p){
     HttpResponseParser *parser = static_cast<HttpResponseParser *>(p->data);
     parser->getData()->setVersion(((p->http_major) << 0x4) | (p->http_minor));
     parser->getData()->setStatus((HttpStatus)(p->status_code));
+    parser->setHeadersFinished(true); 
     return 0;
 }
 
@@ -347,7 +348,11 @@ HttpResponseParser::HttpResponseParser(){
     m_finished = false;
 }   
 
-size_t HttpResponseParser::execute(char *data, size_t len){
+size_t HttpResponseParser::execute(char *data, size_t len, bool chunck){
+    if(chunck){
+        http_parser_init(&m_parser, HTTP_RESPONSE);
+    }
+
     size_t nparsed = http_parser_execute(&m_parser, &s_response_settings, data, len);
     if(m_parser.http_errno != 0){
         SYLAR_LOG_DEBUG(g_logger) << "parse response fail: " << http_errno_name(HTTP_PARSER_ERRNO(&m_parser));

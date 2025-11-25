@@ -87,6 +87,7 @@
     "C_Cpp.default.intelliSenseMode": "linux-gcc-x64",
     "C_Cpp.autocompleteAddParentheses": true,
     "terminal.integrated.mouseWheelZoom": true,
+    "remote.SSH.remoteServerListenOnSocket": true,
     // "C_Cpp.default.intelliSenseMode": "linux-gcc-x64",
     // "C_Cpp.errorSquiggles": "enabled",
     // "editor.inlineSuggest.syntaxHighlightingEnabled": true,

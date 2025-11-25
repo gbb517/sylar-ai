@@ -133,7 +133,7 @@
 <div id="success-alert">提示信息</div>
 
 <div>
-    <h1 class="title">卡码AI助手</h1>
+    <h1 class="title">AI助手</h1>
 
     <!-- 登录 -->
     <div class="container" id="login-container">
@@ -203,11 +203,17 @@ document.getElementById('login-form').addEventListener('submit', function(e){
         }else if(response.status===401){ showAlert('账号或密码错误！'); throw new Error('认证失败'); }
         else throw new Error('请求失败');
     }).then(data=>{
-        if(data && data.userId){ sessionStorage.setItem('userId', data.userId); showAlert('登录成功！'); window.location.href='/menu'; }
+        console.log("Login Data:", data); // 打印解析后的数据
+        if(data && data.userId){ sessionStorage.setItem('userId', data.userId); showAlert('登录成功！'); 
+            // 延迟跳转，
+            setTimeout(() => {
+                window.location.href='/menu';
+            }, 2000); 
+        }
         else throw new Error('无效的响应数据');
     }).catch(error=>{
         console.error('Error:',error);
-        if(!error.message.includes('已在其他地方登录')&&!error.message.includes('认证失败')) showAlert('操作失败，请重试');
+        if(!error.message.includes('已在其他地方登录')&&!error.message.includes('认证失败')) showAlert('操作失败，请重试：' + error.message);
     });
 });
 

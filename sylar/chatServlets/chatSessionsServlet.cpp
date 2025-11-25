@@ -26,7 +26,7 @@ int32_t http::ChatSessionsServlet::handle(HttpRequest::ptr request,
         int userid = userinfo.user_id;
 
         // 2. 从服务器状态中获取该用户的所有对话 sessionId
-        std::vector<std::string> sessionids;
+        std::vector<std::pair<std::string, std::string>> sid_ques;
         {
             // 直接访问 m_chatInformation 获取用户所有会话id
             MutexType::Lock lock(m_server->m_mutexForChatInfomation);
@@ -34,8 +34,8 @@ int32_t http::ChatSessionsServlet::handle(HttpRequest::ptr request,
             auto it = m_server->m_chatInfomation.find(userid);
             if(it != m_server->m_chatInfomation.end()){
                 for(const auto& session : it->second){
-                    // 只记录key（sessionid)
-                    sessionids.push_back(session.first);
+                    // {sid, first.question}
+                    sid_ques.push_back({session.first, session.second->getMessages().front().first});
                 }
             }
         }
@@ -44,10 +44,11 @@ int32_t http::ChatSessionsServlet::handle(HttpRequest::ptr request,
         Json::Value successResp;
         successResp["success"] = true;
         Json::Value sessionArray(Json::arrayValue);
-        for(const auto& sid : sessionids){
+        for(const auto& session : sid_ques){
             Json::Value s;
-            s["sessionId"] = sid;
-            s["name"] = "会话 " + sid; 
+            s["sessionId"] = session.first;
+            // s["name"] = "会话 " + sid; 
+            s["name"] = session.second.length() > 20 ? session.second.substr(0, 20) + "..." : session.second;
             sessionArray.append(s);
         }
         successResp["sessions"] = sessionArray;
