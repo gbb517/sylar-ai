@@ -710,6 +710,32 @@ CMakeFiles/sylar.dir/sylar/chatServlets/chatSpeechServlet.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green "Compiling CXX source to assembly CMakeFiles/sylar.dir/sylar/chatServlets/chatSpeechServlet.cpp.s"
 	/usr/bin/c++ $(CXX_DEFINES) -D__FILE__=\"sylar/chatServlets/chatSpeechServlet.cpp\" $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/gbk/sylar/sylar/chatServlets/chatSpeechServlet.cpp -o CMakeFiles/sylar.dir/sylar/chatServlets/chatSpeechServlet.cpp.s
 
+CMakeFiles/sylar.dir/sylar/chatServlets/chatRecognitionServlet.cpp.o: CMakeFiles/sylar.dir/flags.make
+CMakeFiles/sylar.dir/sylar/chatServlets/chatRecognitionServlet.cpp.o: sylar/chatServlets/chatRecognitionServlet.cpp
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/home/gbk/sylar/CMakeFiles --progress-num=$(CMAKE_PROGRESS_51) "Building CXX object CMakeFiles/sylar.dir/sylar/chatServlets/chatRecognitionServlet.cpp.o"
+	/usr/bin/c++  $(CXX_DEFINES) -D__FILE__=\"sylar/chatServlets/chatRecognitionServlet.cpp\" $(CXX_INCLUDES) $(CXX_FLAGS) -o CMakeFiles/sylar.dir/sylar/chatServlets/chatRecognitionServlet.cpp.o -c /home/gbk/sylar/sylar/chatServlets/chatRecognitionServlet.cpp
+
+CMakeFiles/sylar.dir/sylar/chatServlets/chatRecognitionServlet.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green "Preprocessing CXX source to CMakeFiles/sylar.dir/sylar/chatServlets/chatRecognitionServlet.cpp.i"
+	/usr/bin/c++ $(CXX_DEFINES) -D__FILE__=\"sylar/chatServlets/chatRecognitionServlet.cpp\" $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/gbk/sylar/sylar/chatServlets/chatRecognitionServlet.cpp > CMakeFiles/sylar.dir/sylar/chatServlets/chatRecognitionServlet.cpp.i
+
+CMakeFiles/sylar.dir/sylar/chatServlets/chatRecognitionServlet.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green "Compiling CXX source to assembly CMakeFiles/sylar.dir/sylar/chatServlets/chatRecognitionServlet.cpp.s"
+	/usr/bin/c++ $(CXX_DEFINES) -D__FILE__=\"sylar/chatServlets/chatRecognitionServlet.cpp\" $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/gbk/sylar/sylar/chatServlets/chatRecognitionServlet.cpp -o CMakeFiles/sylar.dir/sylar/chatServlets/chatRecognitionServlet.cpp.s
+
+CMakeFiles/sylar.dir/sylar/chatServlets/chatDeleteSessionServlet.cpp.o: CMakeFiles/sylar.dir/flags.make
+CMakeFiles/sylar.dir/sylar/chatServlets/chatDeleteSessionServlet.cpp.o: sylar/chatServlets/chatDeleteSessionServlet.cpp
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/home/gbk/sylar/CMakeFiles --progress-num=$(CMAKE_PROGRESS_52) "Building CXX object CMakeFiles/sylar.dir/sylar/chatServlets/chatDeleteSessionServlet.cpp.o"
+	/usr/bin/c++  $(CXX_DEFINES) -D__FILE__=\"sylar/chatServlets/chatDeleteSessionServlet.cpp\" $(CXX_INCLUDES) $(CXX_FLAGS) -o CMakeFiles/sylar.dir/sylar/chatServlets/chatDeleteSessionServlet.cpp.o -c /home/gbk/sylar/sylar/chatServlets/chatDeleteSessionServlet.cpp
+
+CMakeFiles/sylar.dir/sylar/chatServlets/chatDeleteSessionServlet.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green "Preprocessing CXX source to CMakeFiles/sylar.dir/sylar/chatServlets/chatDeleteSessionServlet.cpp.i"
+	/usr/bin/c++ $(CXX_DEFINES) -D__FILE__=\"sylar/chatServlets/chatDeleteSessionServlet.cpp\" $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/gbk/sylar/sylar/chatServlets/chatDeleteSessionServlet.cpp > CMakeFiles/sylar.dir/sylar/chatServlets/chatDeleteSessionServlet.cpp.i
+
+CMakeFiles/sylar.dir/sylar/chatServlets/chatDeleteSessionServlet.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green "Compiling CXX source to assembly CMakeFiles/sylar.dir/sylar/chatServlets/chatDeleteSessionServlet.cpp.s"
+	/usr/bin/c++ $(CXX_DEFINES) -D__FILE__=\"sylar/chatServlets/chatDeleteSessionServlet.cpp\" $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/gbk/sylar/sylar/chatServlets/chatDeleteSessionServlet.cpp -o CMakeFiles/sylar.dir/sylar/chatServlets/chatDeleteSessionServlet.cpp.s
+
 # Object files for target sylar
 sylar_OBJECTS = \
 "CMakeFiles/sylar.dir/sylar/log.cpp.o" \
@@ -761,7 +787,9 @@ sylar_OBJECTS = \
 "CMakeFiles/sylar.dir/sylar/chatServlets/chatSendServlet.cpp.o" \
 "CMakeFiles/sylar.dir/sylar/chatServlets/chatServlet.cpp.o" \
 "CMakeFiles/sylar.dir/sylar/chatServlets/chatSessionsServlet.cpp.o" \
-"CMakeFiles/sylar.dir/sylar/chatServlets/chatSpeechServlet.cpp.o"
+"CMakeFiles/sylar.dir/sylar/chatServlets/chatSpeechServlet.cpp.o" \
+"CMakeFiles/sylar.dir/sylar/chatServlets/chatRecognitionServlet.cpp.o" \
+"CMakeFiles/sylar.dir/sylar/chatServlets/chatDeleteSessionServlet.cpp.o"
 
 # External object files for target sylar
 sylar_EXTERNAL_OBJECTS =
@@ -816,9 +844,11 @@ lib/libsylar.so: CMakeFiles/sylar.dir/sylar/chatServlets/chatSendServlet.cpp.o
 lib/libsylar.so: CMakeFiles/sylar.dir/sylar/chatServlets/chatServlet.cpp.o
 lib/libsylar.so: CMakeFiles/sylar.dir/sylar/chatServlets/chatSessionsServlet.cpp.o
 lib/libsylar.so: CMakeFiles/sylar.dir/sylar/chatServlets/chatSpeechServlet.cpp.o
+lib/libsylar.so: CMakeFiles/sylar.dir/sylar/chatServlets/chatRecognitionServlet.cpp.o
+lib/libsylar.so: CMakeFiles/sylar.dir/sylar/chatServlets/chatDeleteSessionServlet.cpp.o
 lib/libsylar.so: CMakeFiles/sylar.dir/build.make
 lib/libsylar.so: CMakeFiles/sylar.dir/link.txt
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --bold --progress-dir=/home/gbk/sylar/CMakeFiles --progress-num=$(CMAKE_PROGRESS_51) "Linking CXX shared library lib/libsylar.so"
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --bold --progress-dir=/home/gbk/sylar/CMakeFiles --progress-num=$(CMAKE_PROGRESS_53) "Linking CXX shared library lib/libsylar.so"
 	$(CMAKE_COMMAND) -E cmake_link_script CMakeFiles/sylar.dir/link.txt --verbose=$(VERBOSE)
 
 # Rule to build all files generated by this target.

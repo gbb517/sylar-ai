@@ -95,6 +95,8 @@ sstream
 -
 memory
 -
+functional
+-
 sylar/util/json_util.h
 sylar/aiutil/sylar/util/json_util.h
 sylar/db/mysql.h
@@ -324,6 +326,8 @@ sylar/uri.h
 ../thread.h
 sylar/thread.h
 list
+-
+functional
 -
 
 sylar/http/http_parser.h

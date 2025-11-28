@@ -96,6 +96,19 @@ int32_t http::ChatSendServlet::handle(http::HttpRequest::ptr request,
         // 6. 调用 AI 核心逻辑
         std::string aiInformation = aiHelperPtr->chat(userid, username, sessionId, userQuestion, modelType);
 
+        // // 测试 流式输出
+        // // 定义发送回调
+        // auto clientSender = [session](const std::string& data) -> bool {
+        //     // 使用新加的 sendChunk 发送数据块
+        //     // 如果 write 返回 <=0，说明客户端断开，返回 false 停止生成
+        //     return session->sendChunk(data) > 0;
+        // };
+        // std::string aiInformation = aiHelperPtr->chatStream(userid, username, sessionId, userQuestion, modelType, clientSender);
+
+        // session->sendChunkEnd();
+        // response->setStatus(HttpStatus::OK);
+        // response->setBody(""); 
+
         // 7. 构建成功响应
         Json::Value successResp;
         successResp["success"] = true;

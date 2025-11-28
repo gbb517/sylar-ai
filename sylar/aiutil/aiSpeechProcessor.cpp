@@ -155,7 +155,7 @@ std::string AISpeechProcessor::synthesize(const std::string& text, const std::st
     const int max_loops = 60; // 最多等 60 秒
     for(int i = 0; i < max_loops; i++){
         // 定时器睡眠 1 s
-        IOManager::GetThis()->addTimer(1000, [](){});
+        if(i > 0) sleep(1);
 
         auto query_result = http::HttpConnection::DoPost(query_url, 10000, headers, JsonUtil::ToString(query_body));
         // 未完成
@@ -185,4 +185,34 @@ std::string AISpeechProcessor::synthesize(const std::string& text, const std::st
     }
 
     return speech_url;
+}
+
+// 创建任务->注册io任务等待可读->返回url
+std::string AISpeechProcessor::synthesize_short(const std::string& text, int speed, int pitch, int volume, int person){
+    if (m_token.empty()) {
+        // 尝试懒加载 token
+        if (!init()) {
+            return "";
+        }
+    }
+
+    // 百度标准短文本 TTS 接口 (支持 GET)
+    // 只要把参数拼在 URL 后面，浏览器就能直接播放
+    std::stringstream ss;
+    ss << "http://tsn.baidu.com/text2audio";
+    ss << "?tex=" << StringUtil::UrlEncode(text); // 必须编码
+    ss << "&tok=" << m_token;         // 必填
+    ss << "&cuid=" << m_cuid;         // 必填
+    ss << "&ctp=1";                   // 客户端类型
+    ss << "&lan=zh";                  // 语言
+    ss << "&spd=" << speed;           // 语速
+    ss << "&pit=" << pitch;           // 音调
+    ss << "&vol=" << volume;          // 音量
+    ss << "&per=" << person;          // 发音人 (0:女, 1:男, 3:逍遥, 4:丫丫)
+    
+    // aue=3 代表 mp3 格式
+    ss << "&aue=3"; 
+
+    // 直接返回这个长链接
+    return ss.str();
 }

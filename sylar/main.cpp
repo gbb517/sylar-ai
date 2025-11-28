@@ -5,7 +5,7 @@
 
 static Logger::ptr g_logger = SYLAR_LOG_ROOT();
 IOManager::ptr worker;
-static ConfigVar<int>::ptr g_server_port = Config::Lookup<int>("chatserver.port", 8080, "ChatServer Port");
+static ConfigVar<int>::ptr g_server_port = Config::Lookup<int>("chatserver.port", 8881, "ChatServer Port");
 
 void run_server(){
     SYLAR_LOG_INFO(g_logger) << "Server main coroutine starts.";
@@ -53,6 +53,8 @@ int main(int argc, char** argv){
     iom.schedule(run_server);
 
     SYLAR_LOG_INFO(g_logger) << "ChatServer is running. Press Ctrl+C to exit.";
+
+    iom.stop(); 
     return 0;
 }
 

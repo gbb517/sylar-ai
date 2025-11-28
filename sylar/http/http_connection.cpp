@@ -245,69 +245,45 @@ HttpResult::ptr HttpConnection::DoRequestStream(HttpRequest::ptr req
 
     // 解析响应头 (Header)
     HttpResponseParser::ptr parser(new HttpResponseParser);
+    // 当 http-parser 解析到 Body 数据时，立即触发此回调（调用上层传入的业务回调）
+    parser->setOnBodyCallback([cb](const std::string& data) {
+        return cb(data); 
+    });
+    
     uint64_t buff_size = HttpRequestParser::GetHttpRequestBufferSize();
     std::shared_ptr<char> buffer(new char[buff_size + 1], [](char* ptr){ delete[] ptr; });
     char* data = buffer.get();
     int offset = 0;
     // 循环读取解析 Header
-    while(!parser->isHeadersFinished()){
+    while (true) {
         int len = conn->read(data + offset, buff_size - offset);
+        
         if (len <= 0) {
+            // 连接关闭或超时
             conn->close();
-            return std::make_shared<HttpResult>((int)HttpResult::Error::SEND_CLOSE_BY_PEER, nullptr, "closed when read header");
+            break;
         }
+        
         len += offset;
         data[len] = '\0';
-        // execute 返回已解析字节数
-        size_t nparse = parser->execute(data, len); 
+        
+        // 执行解析 (chunk = false, 依赖 on_body 回调处理数据)
+        size_t nparse = parser->execute(data, len, false);
+        
         if (parser->hasError()) {
             conn->close();
-            return std::make_shared<HttpResult>((int)HttpResult::Error::SEND_SOCKET_ERROR, nullptr, "parser error");
+            return std::make_shared<HttpResult>((int)HttpResult::Error::CREATE_SOCKET_ERROR, nullptr, "parser error");
         }
+        
         offset = len - nparse;
-        if (offset == (int)buff_size) { 
+        if (offset == (int)buff_size) {
             conn->close();
-            return nullptr;
+            return std::make_shared<HttpResult>((int)HttpResult::Error::CREATE_SOCKET_ERROR, nullptr, "buffer overflow");
         }
 
-        // 持续读取 Body
-        while (true) {
-            int len = conn->read(data, buff_size);
-            if (len <= 0) {
-                break; // 对端关闭或超时，视为传输结束
-            }
-            // 回调数据
-            if (!cb(std::string(data, len))) {
-                break; // 业务层要求停止（例如客户端断开了）
-            }
-        }
-
-        return std::make_shared<HttpResult>((int)HttpResult::Error::OK, parser->getData(), "ok");
-    }
-
-    // 检查状态码 200ok
-    if (parser->getData()->getStatus() != HttpStatus::OK) {
-        // 如果不是 200，可能 API 报错了，读取剩余 body 返回错误信息
-        return std::make_shared<HttpResult>((int)HttpResult::Error::OK, parser->getData(), "non-200 status");
-    }
-
-    // 流式 Body 读取循环(剩余offset)
-    if (offset > 0) {
-        if (!cb(std::string(data, offset))) {
-            conn->close();
-            return std::make_shared<HttpResult>((int)HttpResult::Error::OK, parser->getData(), "callback stopped");
-        }
-    }
-
-    // 持续读取 Body
-    while (true) {
-        int len = conn->read(data, buff_size);
-        if (len <= 0) {
-            break; // 对端关闭或超时，视为传输结束
-        }
-        // 回调数据
-        if (!cb(std::string(data, len))) {
-            break; // 业务层要求停止（例如客户端断开了）
+        // 如果解析完成（对于流式，通常意味着连接结束或 chunk 结束）
+        if (parser->isFinished()) {
+            break;
         }
     }
 

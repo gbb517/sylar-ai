@@ -98,6 +98,7 @@ class HttpResponseParser{
 public:
     /// 智能指针类型
     typedef std::shared_ptr<HttpResponseParser> ptr;
+    typedef std::function<void(const std::string&)> OnBodyCallback;
 
     /**
      * @brief 构造函数
@@ -174,6 +175,12 @@ public:
      */
     void setHeadersFinished(bool v) { m_headersFinished = v; }
 
+    /**
+     * @brief 设置解析body回调
+     */
+    void setOnBodyCallback(OnBodyCallback cb) { m_onBodyCb = cb; }
+    OnBodyCallback getOnBodyCallback() const { return m_onBodyCb; }
+
 private:
     /// HTTP响应解析器
     http_parser m_parser;
@@ -187,6 +194,8 @@ private:
     bool m_headersFinished;
     /// 当前的HTTP头部field
     std::string m_field;
+    /// 解析body回调
+    OnBodyCallback m_onBodyCb;
 };
 
 

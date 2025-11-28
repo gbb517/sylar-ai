@@ -802,6 +802,33 @@ sylar/chatServlets/chatCreateAndSendServlet.cpp.s:
 	$(MAKE) -f CMakeFiles/sylar.dir/build.make CMakeFiles/sylar.dir/sylar/chatServlets/chatCreateAndSendServlet.cpp.s
 .PHONY : sylar/chatServlets/chatCreateAndSendServlet.cpp.s
 
+sylar/chatServlets/chatDeleteSessionServlet.o: sylar/chatServlets/chatDeleteSessionServlet.cpp.o
+
+.PHONY : sylar/chatServlets/chatDeleteSessionServlet.o
+
+# target to build an object file
+sylar/chatServlets/chatDeleteSessionServlet.cpp.o:
+	$(MAKE) -f CMakeFiles/sylar.dir/build.make CMakeFiles/sylar.dir/sylar/chatServlets/chatDeleteSessionServlet.cpp.o
+.PHONY : sylar/chatServlets/chatDeleteSessionServlet.cpp.o
+
+sylar/chatServlets/chatDeleteSessionServlet.i: sylar/chatServlets/chatDeleteSessionServlet.cpp.i
+
+.PHONY : sylar/chatServlets/chatDeleteSessionServlet.i
+
+# target to preprocess a source file
+sylar/chatServlets/chatDeleteSessionServlet.cpp.i:
+	$(MAKE) -f CMakeFiles/sylar.dir/build.make CMakeFiles/sylar.dir/sylar/chatServlets/chatDeleteSessionServlet.cpp.i
+.PHONY : sylar/chatServlets/chatDeleteSessionServlet.cpp.i
+
+sylar/chatServlets/chatDeleteSessionServlet.s: sylar/chatServlets/chatDeleteSessionServlet.cpp.s
+
+.PHONY : sylar/chatServlets/chatDeleteSessionServlet.s
+
+# target to generate assembly for a file
+sylar/chatServlets/chatDeleteSessionServlet.cpp.s:
+	$(MAKE) -f CMakeFiles/sylar.dir/build.make CMakeFiles/sylar.dir/sylar/chatServlets/chatDeleteSessionServlet.cpp.s
+.PHONY : sylar/chatServlets/chatDeleteSessionServlet.cpp.s
+
 sylar/chatServlets/chatEntryServlet.o: sylar/chatServlets/chatEntryServlet.cpp.o
 
 .PHONY : sylar/chatServlets/chatEntryServlet.o
@@ -909,6 +936,33 @@ sylar/chatServlets/chatLogoutServlet.s: sylar/chatServlets/chatLogoutServlet.cpp
 sylar/chatServlets/chatLogoutServlet.cpp.s:
 	$(MAKE) -f CMakeFiles/sylar.dir/build.make CMakeFiles/sylar.dir/sylar/chatServlets/chatLogoutServlet.cpp.s
 .PHONY : sylar/chatServlets/chatLogoutServlet.cpp.s
+
+sylar/chatServlets/chatRecognitionServlet.o: sylar/chatServlets/chatRecognitionServlet.cpp.o
+
+.PHONY : sylar/chatServlets/chatRecognitionServlet.o
+
+# target to build an object file
+sylar/chatServlets/chatRecognitionServlet.cpp.o:
+	$(MAKE) -f CMakeFiles/sylar.dir/build.make CMakeFiles/sylar.dir/sylar/chatServlets/chatRecognitionServlet.cpp.o
+.PHONY : sylar/chatServlets/chatRecognitionServlet.cpp.o
+
+sylar/chatServlets/chatRecognitionServlet.i: sylar/chatServlets/chatRecognitionServlet.cpp.i
+
+.PHONY : sylar/chatServlets/chatRecognitionServlet.i
+
+# target to preprocess a source file
+sylar/chatServlets/chatRecognitionServlet.cpp.i:
+	$(MAKE) -f CMakeFiles/sylar.dir/build.make CMakeFiles/sylar.dir/sylar/chatServlets/chatRecognitionServlet.cpp.i
+.PHONY : sylar/chatServlets/chatRecognitionServlet.cpp.i
+
+sylar/chatServlets/chatRecognitionServlet.s: sylar/chatServlets/chatRecognitionServlet.cpp.s
+
+.PHONY : sylar/chatServlets/chatRecognitionServlet.s
+
+# target to generate assembly for a file
+sylar/chatServlets/chatRecognitionServlet.cpp.s:
+	$(MAKE) -f CMakeFiles/sylar.dir/build.make CMakeFiles/sylar.dir/sylar/chatServlets/chatRecognitionServlet.cpp.s
+.PHONY : sylar/chatServlets/chatRecognitionServlet.cpp.s
 
 sylar/chatServlets/chatRegisterServlet.o: sylar/chatServlets/chatRegisterServlet.cpp.o
 
@@ -2549,6 +2603,9 @@ help:
 	@echo "... sylar/chatServlets/chatCreateAndSendServlet.o"
 	@echo "... sylar/chatServlets/chatCreateAndSendServlet.i"
 	@echo "... sylar/chatServlets/chatCreateAndSendServlet.s"
+	@echo "... sylar/chatServlets/chatDeleteSessionServlet.o"
+	@echo "... sylar/chatServlets/chatDeleteSessionServlet.i"
+	@echo "... sylar/chatServlets/chatDeleteSessionServlet.s"
 	@echo "... sylar/chatServlets/chatEntryServlet.o"
 	@echo "... sylar/chatServlets/chatEntryServlet.i"
 	@echo "... sylar/chatServlets/chatEntryServlet.s"
@@ -2561,6 +2618,9 @@ help:
 	@echo "... sylar/chatServlets/chatLogoutServlet.o"
 	@echo "... sylar/chatServlets/chatLogoutServlet.i"
 	@echo "... sylar/chatServlets/chatLogoutServlet.s"
+	@echo "... sylar/chatServlets/chatRecognitionServlet.o"
+	@echo "... sylar/chatServlets/chatRecognitionServlet.i"
+	@echo "... sylar/chatServlets/chatRecognitionServlet.s"
 	@echo "... sylar/chatServlets/chatRegisterServlet.o"
 	@echo "... sylar/chatServlets/chatRegisterServlet.i"
 	@echo "... sylar/chatServlets/chatRegisterServlet.s"

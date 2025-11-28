@@ -115,3 +115,7 @@ CXX_INCLUDES = -I/home/gbk/sylar/. -I/usr/include/mysql
 
 # Custom defines: CMakeFiles/sylar.dir/sylar/chatServlets/chatSpeechServlet.cpp.o_DEFINES = __FILE__="sylar/chatServlets/chatSpeechServlet.cpp"
 
+# Custom defines: CMakeFiles/sylar.dir/sylar/chatServlets/chatRecognitionServlet.cpp.o_DEFINES = __FILE__="sylar/chatServlets/chatRecognitionServlet.cpp"
+
+# Custom defines: CMakeFiles/sylar.dir/sylar/chatServlets/chatDeleteSessionServlet.cpp.o_DEFINES = __FILE__="sylar/chatServlets/chatDeleteSessionServlet.cpp"
+

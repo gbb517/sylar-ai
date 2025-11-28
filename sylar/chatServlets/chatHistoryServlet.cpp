@@ -80,7 +80,7 @@ int32_t http::ChatHistoryServlet::handle(HttpRequest::ptr request,
         }
         successResp["history"] = historyArray;
 
-        SYLAR_LOG_INFO(g_logger) << "history messages: " << JsonUtil::ToString(historyArray);
+        // SYLAR_LOG_INFO(g_logger) << "history messages: " << JsonUtil::ToString(historyArray);
 
         response->setStatus(HttpStatus::OK);
         response->setBody(JsonUtil::ToString(successResp));

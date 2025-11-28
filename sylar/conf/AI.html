@@ -72,19 +72,43 @@
             cursor: pointer;
             border-bottom: 1px solid rgba(255,255,255,0.1);
             transition: background 0.2s;
+
+            display: flex;
+            justify-content: space-between; /* 文字靠左，按钮靠右 */
+            align-items: center;
         }
 
-            .session-list li.active {
-                background: #00c3ff;
-                color: #fff;
-                font-weight: 500;
-                box-shadow: 0 0 8px #00c3ff;
-            }
+        .session-list li.active {
+            background: #00c3ff;
+            color: #fff;
+            font-weight: 500;
+            box-shadow: 0 0 8px #00c3ff;
+        }
 
-            .session-list li:hover {
-                background: rgba(0,195,255,0.2);
-            }
+        .session-list li:hover {
+            background: rgba(0,195,255,0.2);
+        }
 
+        /* 新增删除按钮样式 */
+        .delete-btn {
+            background: transparent;
+            border: none;
+            color: rgba(255, 255, 255, 0.4);
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            padding: 0 5px;
+            margin-left: 10px;
+            border-radius: 4px;
+            transition: all 0.2s;
+            line-height: 1;
+        }
+
+        .delete-btn:hover {
+            color: #ff4d4d; /* 悬停变红 */
+            background: rgba(255, 77, 77, 0.1);
+            transform: scale(1.1);
+        }
         /* 右侧聊天区 */
         .chat-section {
             flex: 1;
@@ -202,11 +226,11 @@
             box-shadow: 0 0 8px #00c3ff;
         }
 
-            button[type="submit"]:hover {
-                background: #00e1ff;
-                box-shadow: 0 0 15px #00e1ff;
-                transform: scale(1.05);
-            }
+        button[type="submit"]:hover {
+            background: #00e1ff;
+            box-shadow: 0 0 15px #00e1ff;
+            transform: scale(1.05);
+        }
 
         .tts-btn {
             padding: 6px 10px;
@@ -219,9 +243,55 @@
             transition: all 0.2s;
         }
 
-            .tts-btn:hover {
-                background: #1e7e34;
-            }
+        .tts-btn:hover {
+            background: #1e7e34;
+        }
+
+        /* 基础样式 */
+        .voice-btn {
+            background: #6c757d;
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            font-size: 20px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+            margin-right: 8px;
+            flex-shrink: 0; /* 防止被挤压 */
+        }
+
+        .voice-btn:hover {
+            background: #5a6268;
+        }
+
+        /* 录音时的状态 */
+        .voice-btn.recording {
+            background: #dc3545; /* 红色 */
+            animation: pulse 1.5s infinite;
+        }
+
+        /* 录音时图标变成方形，暗示“停止” */
+        .voice-btn.recording::after {
+            content: "■"; /* 停止符号 */
+            font-size: 16px;
+            color: white;
+        }
+        /* 录音时隐藏原本的麦克风图标 */
+        .voice-btn.recording span {
+            display: none;
+        }
+
+        /* 呼吸灯动画 */
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(220, 53, 69, 0.7); }
+            70% { box-shadow: 0 0 0 10px rgba(220, 53, 69, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(220, 53, 69, 0); }
+        }
 
         ::-webkit-scrollbar {
             width: 8px;
@@ -232,9 +302,9 @@
             border-radius: 4px;
         }
 
-            ::-webkit-scrollbar-thumb:hover {
-                background: rgba(255,255,255,0.5);
-            }
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(255,255,255,0.5);
+        }
 
         @keyframes fadeIn {
             from {
@@ -276,7 +346,10 @@
 
         <div class="chat-container" id="chat-container"></div>
 
+
         <form class="input-box" id="chat-form">
+            <button type="button" id="voice-btn" class="voice-btn" title="点击开始录音"><span>🎤<span></button>
+            
             <textarea id="question" placeholder="请输入你的问题..." required></textarea>
             <button type="submit">发送</button>
         </form>
@@ -293,6 +366,212 @@
         const syncBtn = document.getElementById('sync-history-btn');
         const modelTypeSelect = document.getElementById('modelType');
         const newChatBtn = document.getElementById('newChatBtn');
+        const voiceBtn = document.getElementById('voice-btn');
+
+        let audioContext = null;
+        let processor = null;
+        let audioInput = null;
+        let audioDataBuffer = []; // 存放 PCM 数据
+        let isRecording = false;
+        let countdownTimer = null; // 倒计时定时器
+        let maxDurationTimer = null; // 30秒强制停止定时器
+        const MAX_SECONDS = 30; // 最大录音时长
+
+        voiceBtn.addEventListener('click', () => {
+            if (isRecording) {
+                stopRecording(); // 再次点击：手动停止
+            } else {
+                startRecording(); // 点击：开始
+            }
+        });
+
+        // 开始录音
+        async function startRecording() {
+            try {
+                const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+                
+                // 初始化音频环境
+                audioContext = new (window.AudioContext || window.webkitAudioContext)();
+                audioInput = audioContext.createMediaStreamSource(stream);
+                
+                // 创建处理器：缓冲区4096，输入1声道，输出1声道
+                processor = audioContext.createScriptProcessor(4096, 1, 1);
+                
+                audioDataBuffer = []; // 清空旧数据
+
+                // 音频处理回调 (实时转码)
+                processor.onaudioprocess = (e) => {
+                    if (!isRecording) return;
+                    const inputData = e.inputBuffer.getChannelData(0);
+                    // 实时下采样 (44.1k/48k -> 16k)
+                    const pcmData = downsampleBuffer(inputData, audioContext.sampleRate, 16000);
+                    audioDataBuffer.push(pcmData);
+                };
+
+                // 连接节点
+                audioInput.connect(processor);
+                processor.connect(audioContext.destination);
+
+                // 更新状态
+                isRecording = true;
+                updateUIState(true, MAX_SECONDS);
+
+                // 启动倒计时逻辑
+                let timeLeft = MAX_SECONDS;
+                countdownTimer = setInterval(() => {
+                    timeLeft--;
+                    if (timeLeft <= 0) {
+                        // 时间到，自动停止
+                        stopRecording(); 
+                    } else {
+                        updateUIState(true, timeLeft);
+                    }
+                }, 1000);
+
+            } catch (err) {
+                console.error("麦克风启动失败:", err);
+                alert("无法访问麦克风，请检查权限。");
+                isRecording = false;
+            }
+        }
+
+        function stopRecording() {
+            if (!isRecording) return;
+            
+            // 1. 清理定时器
+            clearInterval(countdownTimer);
+            clearTimeout(maxDurationTimer);
+            
+            // 2. 更新 UI
+            isRecording = false;
+            updateUIState(false);
+
+            // 3. 断开音频连接
+            if (processor && audioInput) {
+                audioInput.disconnect();
+                processor.disconnect();
+            }
+            // 关闭 AudioContext 以释放硬件资源
+            if (audioContext && audioContext.state !== 'closed') {
+                audioContext.close();
+            }
+            
+            // 4. 处理数据并发送
+            if (audioDataBuffer.length === 0) {
+                alert("录音时间太短");
+                return;
+            }
+            
+            // 合并分片
+            const fullBuffer = mergeBuffers(audioDataBuffer);
+            // 转 Base64
+            const base64Audio = arrayBufferToBase64(fullBuffer.buffer);
+            
+            // 发送给后端
+            sendAudioToBackend(base64Audio);
+        }
+
+        function updateUIState(recording, timeLeft = 0) {
+            if (recording) {
+                voiceBtn.classList.add('recording');
+                voiceBtn.textContent = "■"; // 变成停止符号
+                voiceBtn.title = "点击停止录音";
+                questionInput.placeholder = `正在聆听... 剩余 ${timeLeft} 秒`;
+                questionInput.disabled = true; // 录音时禁止打字
+            } else {
+                voiceBtn.classList.remove('recording');
+                voiceBtn.textContent = "🎤";
+                voiceBtn.title = "点击开始录音";
+                questionInput.placeholder = "请输入你的问题...";
+                questionInput.disabled = false;
+            }
+        }
+
+        async function sendAudioToBackend(base64Data) {
+            questionInput.value = "正在识别...";
+            
+            try {
+                const res = await fetch('/chat/recognize', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ audio: base64Data })
+                });
+                
+                const data = await res.json();
+                
+                if (data.success) {
+                    questionInput.value = data.text;
+                    // 可选：识别成功后是否自动发送？
+                    // document.getElementById('send-btn').click(); 
+                } else {
+                    questionInput.value = "";
+                    alert("识别失败: " + (data.message || "未知错误"));
+                }
+            } catch (err) {
+                questionInput.value = "";
+                console.error(err);
+                alert("网络请求失败");
+            }
+        }
+
+        // 下采样: Float32 -> Int16 PCM (16000Hz)
+        function downsampleBuffer(buffer, sampleRate, outSampleRate) {
+            if (outSampleRate == sampleRate) {
+                return convertFloat32ToInt16(buffer);
+            }
+            const sampleRateRatio = sampleRate / outSampleRate;
+            const newLength = Math.round(buffer.length / sampleRateRatio);
+            const result = new Int16Array(newLength);
+            let offsetResult = 0;
+            let offsetBuffer = 0;
+            
+            while (offsetResult < newLength) {
+                const nextOffsetBuffer = Math.round((offsetResult + 1) * sampleRateRatio);
+                let accum = 0, count = 0;
+                for (let i = offsetBuffer; i < nextOffsetBuffer && i < buffer.length; i++) {
+                    accum += buffer[i];
+                    count++;
+                }
+                let s = accum / count;
+                s = Math.max(-1, Math.min(1, s));
+                result[offsetResult] = s < 0 ? s * 0x8000 : s * 0x7FFF;
+                offsetResult++;
+                offsetBuffer = nextOffsetBuffer;
+            }
+            return result;
+        }
+
+        function convertFloat32ToInt16(buffer) {
+            let l = buffer.length;
+            let buf = new Int16Array(l);
+            while (l--) {
+                buf[l] = Math.min(1, buffer[l]) * 0x7FFF;
+            }
+            return buf;
+        }
+
+        function mergeBuffers(bufferArray) {
+            let length = 0;
+            bufferArray.forEach(item => length += item.length);
+            const result = new Int16Array(length);
+            let offset = 0;
+            bufferArray.forEach(item => {
+                result.set(item, offset);
+                offset += item.length;
+            });
+            return result;
+        }
+
+        function arrayBufferToBase64(buffer) {
+            let binary = '';
+            const bytes = new Uint8Array(buffer);
+            const len = bytes.byteLength;
+            for (let i = 0; i < len; i++) {
+                binary += String.fromCharCode(bytes[i]);
+            }
+            return window.btoa(binary);
+        }
+
 
         async function playTTS(text) {
             try {
@@ -311,6 +590,8 @@
             msgDiv.innerHTML = `<div style="display:flex; align-items:center; gap:10px;"><div style="flex:1;"><b>${role === 'user' ? '你' : 'AI'}:</b><br>${safeHtml}</div><button class="tts-btn" onclick="playTTS(\`${escapedContent}\`)">🔊</button></div>`;
             chatContainer.appendChild(msgDiv);
             chatContainer.scrollTop = chatContainer.scrollHeight;
+
+            return msgDiv.querySelector('.msg-content');
         }
 
         function clearMessages() { chatContainer.innerHTML = ''; }
@@ -319,16 +600,89 @@
             sessionList.innerHTML = '';
             for (let id in sessions) {
                 const li = document.createElement('li');
-                li.textContent = sessions[id].name || `会话 ${id}`;
                 li.dataset.id = id;
                 if (id === currentSessionId) li.classList.add('active');
+
+                // 1. 创建会话名称 span
+                const nameSpan = document.createElement('span');
+                nameSpan.textContent = sessions[id].name || `会话 ${id}`;
+                nameSpan.style.flex = "1"; // 占据剩余空间
+                nameSpan.style.overflow = "hidden";
+                nameSpan.style.textOverflow = "ellipsis"; // 超长省略
+                nameSpan.style.whiteSpace = "nowrap";
+
+                // 2. 创建删除按钮
+                const delBtn = document.createElement('button');
+                delBtn.className = 'delete-btn';
+                delBtn.innerHTML = '&times;'; // 使用 × 符号
+                delBtn.title = "删除会话";
+                
+                // 3. 绑定删除事件 (关键：要阻止冒泡，防止触发切换会话)
+                delBtn.onclick = (e) => {
+                    e.stopPropagation(); // 阻止点击事件传递给 li
+                    deleteSession(id);   // 调用删除函数
+                };
+
+                // 4. 绑定切换会话事件 (点击 li 的其他区域)
                 li.onclick = () => switchSession(id);
+
+                // 5. 组装
+                li.appendChild(nameSpan);
+                li.appendChild(delBtn);
                 sessionList.appendChild(li);
             }
         }
 
+        async function deleteSession(sessionId) {
+            // 1. 弹出确认框
+            const isConfirmed = confirm(`确定要删除会话 "${sessions[sessionId].name}" 吗？\n删除后无法恢复。`);
+            if (!isConfirmed) return;
+
+            try {
+                // 2. 发送请求给服务器
+                //  POST /chat/delete-session
+                const res = await fetch('/chat/delete-session', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ sessionId: sessionId })
+                });
+
+                const data = await res.json();
+
+                if (data.success) {
+                    // 3. 前端清理数据
+                    delete sessions[sessionId]; // 从内存对象中移除
+
+                    // 重新渲染列表
+                    renderSessionList();
+                    // 4. 如果删除的是当前正在查看的会话，切换到新会话模式
+                    if (currentSessionId === sessionId) {
+                        startNewChatMode();
+                    } 
+                    
+                } else {
+                    alert('[删除失败] ' + (data.message || '服务器未响应'));
+                }
+            } catch (err) {
+                console.error('删除请求异常', err);
+                alert('[错误] 网络请求失败，无法删除会话');
+            }
+        }
+
         async function switchSession(id) {
+            // 安全检查
+            if (!sessions[id]) {
+                console.warn("尝试访问不存在的会话，正在刷新列表...");
+                renderSessionList(); 
+                return;
+            }
+
             currentSessionId = String(id); tempSession = false; clearMessages();
+            document.querySelectorAll('.session-list li').forEach(li => {
+                li.classList.remove('active');
+                if(li.dataset.id === String(id)) li.classList.add('active');
+            });
+
             if (!sessions[id].messages || sessions[id].messages.length === 0) {
                 try {
                     const res = await fetch('/chat/history', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ sessionId: currentSessionId }) });
@@ -342,6 +696,83 @@
             sessions[id].messages.forEach(m => appendMessage(m.role, m.content));
             renderSessionList();
         }
+
+        // // 测试：读取流、解析 SSE 格式、累加文本
+        // async function processStreamResponse(response, onSessionIdReceived) {
+        //     const reader = response.body.getReader();
+        //     const decoder = new TextDecoder();
+        //     let buffer = ''; // 用于缓存并不完整的流数据
+        //     let fullContent = ''; // 累加完整的 AI 回复
+            
+        //     // 1. 创建一个空的 AI 消息气泡，并获取其内容容器
+        //     // 初始内容为空字符串
+        //     const contentDiv = appendMessage('assistant', ''); 
+        //     // 在流式输出时，我们可以先显示一个光标或者"..."
+        //     contentDiv.innerHTML = `<b>AI:</b><br><span id="cursor">...</span>`;
+
+        //     while (true) {
+        //         const { done, value } = await reader.read();
+        //         if (done) break;
+
+        //         // 解码二进制流
+        //         const chunk = decoder.decode(value, { stream: true });
+        //         buffer += chunk;
+
+        //         // SSE 消息通常以双换行符 \n\n 分隔
+        //         const lines = buffer.split('\n\n');
+        //         // 数组最后一个元素可能是不完整的，放回 buffer 等待下一次拼接
+        //         buffer = lines.pop(); 
+
+        //         for (const line of lines) {
+        //             const trimmedLine = line.trim();
+        //             if (!trimmedLine.startsWith('data: ')) continue;
+
+        //             const jsonStr = trimmedLine.substring(6); // 去掉 "data: " 前缀
+
+        //             // 检查结束标记
+        //             if (jsonStr === '[DONE]') {
+        //                 console.log("Stream finished");
+        //                 return fullContent;
+        //             }
+
+        //             try {
+        //                 const data = JSON.parse(jsonStr);
+                        
+        //                 // 处理新会话创建时返回的 sessionId
+        //                 if (data.sessionId && onSessionIdReceived) {
+        //                     onSessionIdReceived(data.sessionId);
+        //                 }
+
+        //                 // 提取内容片段
+        //                 if (data.content) {
+        //                     fullContent += data.content;
+                            
+        //                     // 实时渲染 Markdown
+        //                     // 注意：频繁调用 marked.parse 可能会有性能损耗，
+        //                     // 但对于文本流来说通常是可以接受的
+        //                     const safeHtml = DOMPurify.sanitize(marked.parse(fullContent));
+        //                     contentDiv.innerHTML = `<b>AI:</b><br>${safeHtml}`;
+                            
+        //                     // 保持滚动条在底部
+        //                     chatContainer.scrollTop = chatContainer.scrollHeight;
+        //                 }
+        //             } catch (e) {
+        //                 console.error("JSON Parse Error:", e, jsonStr);
+        //             }
+        //         }
+        //     }
+        //     return fullContent;
+        // }
+
+        // 页面刷新/关闭时自动登出
+        window.addEventListener('beforeunload', function () {
+            const userId = sessionStorage.getItem('userId');
+            if (userId) {
+                const data = new Blob([JSON.stringify({ userId: userId, type: 'refresh', gameType: 0 })],
+                    { type: 'application/json' });
+                navigator.sendBeacon('/user/logout', data);
+            }
+        });
 
         // 进入新会话模式
         function startNewChatMode() {
@@ -435,6 +866,97 @@
 
             questionInput.value = '';
         });
+
+        // 测试：流式输出
+        // chatForm.addEventListener('submit', async e => {
+        //     e.preventDefault();
+        //     const question = questionInput.value.trim();
+        //     if (!question) return;
+
+        //     // 兜底逻辑：确保状态正确
+        //     if (!tempSession && (!currentSessionId || !sessions[currentSessionId])) {
+        //         startNewChatMode();
+        //     }
+
+        //     // 1. 显示用户消息
+        //     appendMessage('user', question);
+            
+        //     // 2. 清空输入框并禁用按钮
+        //     questionInput.value = '';
+        //     submitBtn.disabled = true;
+        //     submitBtn.textContent = '思考中...';
+
+        //     try {
+        //         let fetchUrl = '';
+        //         let requestBody = {};
+
+        //         // 3. 准备请求参数
+        //         if (tempSession) {
+        //             fetchUrl = '/chat/send-new-session';
+        //             requestBody = { question, modelType: modelTypeSelect.value };
+        //         } else {
+        //             fetchUrl = '/chat/send';
+        //             requestBody = { 
+        //                 question, 
+        //                 modelType: modelTypeSelect.value, 
+        //                 sessionId: currentSessionId 
+        //             };
+        //         }
+
+        //         // 4. 发起请求
+        //         const response = await fetch(fetchUrl, {
+        //             method: 'POST',
+        //             headers: { 'Content-Type': 'application/json' },
+        //             body: JSON.stringify(requestBody)
+        //         });
+
+        //         if (!response.ok) {
+        //             throw new Error(`HTTP error! status: ${response.status}`);
+        //         }
+
+        //         // 5. 处理流式响应
+        //         // 传入一个回调函数，用于处理新会话 ID 的情况
+        //         const finalContent = await processStreamResponse(response, (newSessionId) => {
+        //             // 这是一个回调：只有在创建新会话时，后端会在流中返回 sessionId
+        //             if (tempSession && newSessionId) {
+        //                 const sid = String(newSessionId);
+        //                 const title = question.length > 10 ? question.substring(0, 10) + '...' : question;
+                        
+        //                 // 更新本地会话列表
+        //                 sessions[sid] = {
+        //                     name: title,
+        //                     messages: [
+        //                         { role: 'user', content: question }
+        //                         // AI 的回复稍后会自动添加
+        //                     ]
+        //                 };
+        //                 currentSessionId = sid;
+        //                 tempSession = false;
+        //                 renderSessionList();
+        //             }
+        //         });
+
+        //         // 6. 将完整的 AI 回复保存到本地历史记录中
+        //         if (sessions[currentSessionId]) {
+        //             // 注意：这里不 push user message，因为在上面处理 sessionId 时可能已经加过了
+        //             // 或者为了保险，可以检查一下 last message
+        //             const msgs = sessions[currentSessionId].messages;
+        //             // 确保不要重复添加 user message (如果是旧会话，需要在这里添加 user message)
+        //             if (!tempSession && msgs[msgs.length - 1].role !== 'user') {
+        //                 msgs.push({ role: 'user', content: question });
+        //             }
+                    
+        //             msgs.push({ role: 'assistant', content: finalContent });
+        //         }
+
+        //     } catch (err) {
+        //         console.error(err);
+        //         appendMessage('assistant', '[错误] 连接断开或发生异常');
+        //     } finally {
+        //         submitBtn.disabled = false;
+        //         submitBtn.textContent = '发送';
+        //     }
+        // });
 
         syncBtn.addEventListener('click', async () => {
             if (!currentSessionId || tempSession) {

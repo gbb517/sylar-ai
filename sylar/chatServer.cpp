@@ -14,6 +14,8 @@
 #include "chatServlets/chatServlet.h"
 #include "chatServlets/chatSessionsServlet.h"
 #include "chatServlets/chatSpeechServlet.h"
+#include "chatServlets/chatDeleteSessionServlet.h"
+#include "chatServlets/chatRecognitionServlet.h"
 
 
 static Logger::ptr g_logger = SYLAR_LOG_NAME("system");
@@ -54,8 +56,10 @@ void ChatServer::initializeServlet(){
     dispatch->addServlet("/chat/send", std::make_shared<http::ChatSendServlet>(this));
     dispatch->addServlet("/chat/history", std::make_shared<http::ChatHistoryServlet>(this));
     dispatch->addServlet("/chat/send-new-session", std::make_shared<http::ChatCreateAndSendServlet>(this));
+    dispatch->addServlet("/chat/delete-session", std::make_shared<http::ChatDeleteSessionServlet>(this));
     dispatch->addServlet("/chat/sessions", std::make_shared<http::ChatSessionsServlet>(this));
     dispatch->addServlet("/chat/tts", std::make_shared<http::ChatSpeechServlet>(this));
+    dispatch->addServlet("/chat/recognize", std::make_shared<http::ChatRecognitionServlet>(this));
 
     // dispatch->addServlet("/upload", std::make_shared<http::AIUploadServlet>(this));
     // dispatch->addServlet("/upload/send", std::make_shared<http::AIUploadSendServlet>(this));

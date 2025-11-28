@@ -325,6 +325,10 @@ static int on_response_body_cb(http_parser *p, const char *buf, size_t len){
     SYLAR_LOG_DEBUG(g_logger) << "on_response_body_cb, body is:" << body;
     HttpResponseParser *parser = static_cast<HttpResponseParser *>(p->data);
     parser->getData()->appendBody(body);
+    // 立即通知上层
+    if (parser->getOnBodyCallback()) {
+        parser->getOnBodyCallback()(body);
+    }
     return 0;
 }
 

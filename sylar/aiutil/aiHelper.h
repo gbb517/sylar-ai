@@ -44,11 +44,14 @@ public:
     // 获取消息
     std::vector<std::pair<std::string, long long>> getMessages();
 
+    // 加入到mysql的接口（提供加入到线程池的接口，线程池做异步mysql更新操作）
+    static void pushMessageToMysql(int userid, const std::string& username, bool is_user, const std::string& userinput, long long ms, const std::string& sessionid);
+
+    // 发送删除会话sql
+    static void pushDeleteMessageToMysql(int userid, const std::string& sessionid);
+
 private:
     // std::string escapeString(const std::string& input);
-
-    //加入到mysql的接口（提供加入到线程池的接口，线程池做异步mysql更新操作）
-    void pushMessageToMysql(int userid, const std::string& username, bool is_user, const std::string& userinput, long long ms, const std::string& sessionid);
 
     // 执行curl请求，返回原始JSON
     Json::Value executeCurl(const Json::Value& payload);

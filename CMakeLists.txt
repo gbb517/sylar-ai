@@ -87,6 +87,8 @@ set(LIB_SRC
     sylar/chatServlets/chatServlet.cpp
     sylar/chatServlets/chatSessionsServlet.cpp
     sylar/chatServlets/chatSpeechServlet.cpp
+    sylar/chatServlets/chatRecognitionServlet.cpp
+    sylar/chatServlets/chatDeleteSessionServlet.cpp
     )
 
 add_library(sylar SHARED ${LIB_SRC})

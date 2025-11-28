@@ -181,6 +181,8 @@ sylar/uri.h
 sylar/thread.h
 list
 -
+functional
+-
 
 sylar/http/http_parser.h
 http.h

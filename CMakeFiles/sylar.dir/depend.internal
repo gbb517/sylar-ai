@@ -136,10 +136,12 @@ CMakeFiles/sylar.dir/sylar/chatServer.cpp.o
  /home/gbk/sylar/sylar/chatServer.cpp
  /home/gbk/sylar/sylar/chatServlets/aiMenuServlet.h
  /home/gbk/sylar/sylar/chatServlets/chatCreateAndSendServlet.h
+ /home/gbk/sylar/sylar/chatServlets/chatDeleteSessionServlet.h
  /home/gbk/sylar/sylar/chatServlets/chatEntryServlet.h
  /home/gbk/sylar/sylar/chatServlets/chatHistoryServlet.h
  /home/gbk/sylar/sylar/chatServlets/chatLoginServlet.h
  /home/gbk/sylar/sylar/chatServlets/chatLogoutServlet.h
+ /home/gbk/sylar/sylar/chatServlets/chatRecognitionServlet.h
  /home/gbk/sylar/sylar/chatServlets/chatRegisterServlet.h
  /home/gbk/sylar/sylar/chatServlets/chatSendServlet.h
  /home/gbk/sylar/sylar/chatServlets/chatServlet.h
@@ -219,6 +221,40 @@ CMakeFiles/sylar.dir/sylar/chatServlets/chatCreateAndSendServlet.cpp.o
  sylar/aiutil/aiFactory.h
  sylar/aiutil/aiHelper.h
  sylar/aiutil/aiSessionIdGenerator.h
+ sylar/aiutil/aiStrategy.h
+ sylar/aiutil/aiToolRegistry.h
+ sylar/bytearray.h
+ sylar/chatServer.h
+ sylar/config.h
+ sylar/db/db.h
+ sylar/db/mysql.h
+ sylar/fiber.h
+ sylar/http/http-parser/http_parser.h
+ sylar/http/http.h
+ sylar/http/http_server.h
+ sylar/http/http_session.h
+ sylar/http/servlet.h
+ sylar/iomanager.h
+ sylar/log.h
+ sylar/mutex.h
+ sylar/noncopyable.h
+ sylar/scheduler.h
+ sylar/singleton.h
+ sylar/socket.h
+ sylar/stream.h
+ sylar/streams/socket_stream.h
+ sylar/tcp_server.h
+ sylar/thread.h
+ sylar/timer.h
+ sylar/util.h
+ sylar/util/json_util.h
+CMakeFiles/sylar.dir/sylar/chatServlets/chatDeleteSessionServlet.cpp.o
+ /home/gbk/sylar/sylar/chatServlets/chatDeleteSessionServlet.cpp
+ /home/gbk/sylar/sylar/chatServlets/chatDeleteSessionServlet.h
+ sylar/address.h
+ sylar/aiutil/aiConfig.h
+ sylar/aiutil/aiFactory.h
+ sylar/aiutil/aiHelper.h
  sylar/aiutil/aiStrategy.h
  sylar/aiutil/aiToolRegistry.h
  sylar/bytearray.h
@@ -344,6 +380,41 @@ CMakeFiles/sylar.dir/sylar/chatServlets/chatLogoutServlet.cpp.o
  sylar/aiutil/aiConfig.h
  sylar/aiutil/aiFactory.h
  sylar/aiutil/aiHelper.h
+ sylar/aiutil/aiStrategy.h
+ sylar/aiutil/aiToolRegistry.h
+ sylar/bytearray.h
+ sylar/chatServer.h
+ sylar/config.h
+ sylar/db/db.h
+ sylar/db/mysql.h
+ sylar/fiber.h
+ sylar/http/http-parser/http_parser.h
+ sylar/http/http.h
+ sylar/http/http_server.h
+ sylar/http/http_session.h
+ sylar/http/servlet.h
+ sylar/iomanager.h
+ sylar/log.h
+ sylar/mutex.h
+ sylar/noncopyable.h
+ sylar/scheduler.h
+ sylar/singleton.h
+ sylar/socket.h
+ sylar/stream.h
+ sylar/streams/socket_stream.h
+ sylar/tcp_server.h
+ sylar/thread.h
+ sylar/timer.h
+ sylar/util.h
+ sylar/util/json_util.h
+CMakeFiles/sylar.dir/sylar/chatServlets/chatRecognitionServlet.cpp.o
+ /home/gbk/sylar/sylar/chatServlets/chatRecognitionServlet.cpp
+ /home/gbk/sylar/sylar/chatServlets/chatRecognitionServlet.h
+ sylar/address.h
+ sylar/aiutil/aiConfig.h
+ sylar/aiutil/aiFactory.h
+ sylar/aiutil/aiHelper.h
+ sylar/aiutil/aiSpeechProcessor.h
  sylar/aiutil/aiStrategy.h
  sylar/aiutil/aiToolRegistry.h
  sylar/bytearray.h

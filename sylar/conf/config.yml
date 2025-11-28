@@ -33,3 +33,5 @@ api_keys:
     aliyun_rag: 25110a585a924de497dcbc8376570af5
     doubao: b1ad95fd-5e70-4db9-9fb3-28323b69e971
 
+jwt:
+    secret_key: aichat

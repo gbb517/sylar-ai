@@ -28,11 +28,13 @@ class ChatEntryServlet;
 // 会话业务
 class ChatCreateAndSendServlet;
 class ChatSessionsServlet;
+class ChatDeleteSessionServlet;
 
 // 图像 / 语音 业务
 // class AIUploadServlet;
 // class AIUploadSendServlet;
 class ChatSpeechServlet;
+class ChatRecognitionServlet;
 
 }
 
@@ -88,11 +90,13 @@ private:
     // 会话业务
     friend class http::ChatCreateAndSendServlet;
     friend class http::ChatSessionsServlet;
+    friend class http::ChatDeleteSessionServlet;
 
     // 图像 / 语音 业务
     // friend class http::AIUploadServlet;
     // friend class http::AIUploadSendServlet;
-    friend class http::ChatSpeechServlet;  
+    friend class http::ChatSpeechServlet; 
+    friend class ChatRecognitionServlet; 
     
     /**
      * @brief 从数据库加载历史聊天记录到内存
@@ -119,8 +123,8 @@ private:
 	// std::mutex	mutexForImageRecognizerMap;
 
     // 对话映射表 [userid] -> [session1, session2...]
-    std::unordered_map<int, std::vector<std::string>> m_sessionsIdsMap;
-	MutexType m_mutexForSessionsId;
+    // std::unordered_map<int, std::vector<std::string>> m_sessionsIdsMap;
+	// MutexType m_mutexForSessionsId;
 
     // 安全会话记录 随机生成的用户登录id [authorId] -> 用户状态信息 {user_id, username, isLoggedIn};
     // 创建: 当用户成功登录时，为其创建一个新的条目。
