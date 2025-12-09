@@ -12,8 +12,23 @@ mysql:
               user: gbk    # 3. 确认用户名是否正确。
               passwd: gbk  # 4. 确认密码是否正确。
               dbname: aichat # 5. 确认数据库名是否存在且拼写正确。
+fox_thread:
+    redis:
+        name: redis
+        num: 2
+        advance: 0
 
-mq:
+redis: 
+    config:
+            cache:
+                    type: fox_redis
+                    host: 127.0.0.1:6379
+                    passwd: gbk
+                    pool: 2
+                    timeout: 100
+    desc: "type: redis, redis_cluster, fox_redis, fox_redis_cluster"
+    # 747603624@qq.com
+mq: 
     host : 127.0.0.1
     port : 5672 
     vhost: "/"
@@ -35,3 +50,9 @@ api_keys:
 
 jwt:
     secret_key: aichat
+
+email:
+    user: gaobk@foxmail.com
+    passwd: azrcsbcqphmwbcea
+    host: smtp.qq.com
+    port: 465

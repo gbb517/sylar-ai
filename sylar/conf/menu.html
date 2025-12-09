@@ -1,238 +1,284 @@
 <!DOCTYPE html>
-<html lang="en">
-
+<html lang="zh-CN">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>欢迎来到AI助手界面</title>
+    <title>Nexus AI - Dashboard</title>
+    <!-- 引入 FontAwesome 图标库 -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
     <style>
-        
-        body {
+        :root {
+            --bg-gradient: linear-gradient(135deg, #f9fafb 0%, #eff6ff 100%);
+            --card-bg: #ffffff;
+            --border-color: #e5e7eb;
+            --text-primary: #111827;
+            --text-secondary: #6b7280;
+            --accent-blue: #2563eb;
+            --hover-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+            --danger-color: #ef4444;
+        }
+
+        * {
+            box-sizing: border-box;
             margin: 0;
             padding: 0;
-            box-sizing: border-box;
-            font-family: "Microsoft YaHei", Arial, sans-serif;
-            color: #fff;
-            overflow: hidden;
-            background: radial-gradient(ellipse at bottom, #1b2735 0%, #090a0f 100%);
         }
 
-        
-        .stars {
-            width: 2px;
-            height: 2px;
-            background: white;
-            border-radius: 50%;
-            position: absolute;
-            animation: twinkling 3s infinite ease-in-out;
-        }
-
-        @keyframes twinkling {
-            0%, 100% { opacity: 0.2; }
-            50% { opacity: 1; }
-        }
-
-        
-        #loading-container {
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            height: 100vh;
             display: flex;
             flex-direction: column;
-            justify-content: center;
             align-items: center;
-            height: 100vh;
+            justify-content: center;
+            background: var(--bg-gradient);
+            color: var(--text-primary);
+        }
+
+        /* 顶部 Logo 区域 */
+        .header {
+            margin-bottom: 60px;
             text-align: center;
+            animation: fadeInDown 0.8s ease;
         }
 
-        
-        #loading-title {
-            font-size: 2.5em;
-            margin-bottom: 30px;
-            color: #00c3ff;
-            text-shadow: 0 0 10px #00c3ff, 0 0 20px #008bff, 0 0 30px #00e1ff;
-            letter-spacing: 3px;
-            animation: pulse 2s infinite;
+        .logo-container {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 16px;
         }
 
-        @keyframes pulse {
-            0%, 100% { text-shadow: 0 0 10px #00c3ff, 0 0 20px #008bff; }
-            50% { text-shadow: 0 0 20px #00e1ff, 0 0 40px #00ffff; }
+        .logo-icon {
+            width: 48px;
+            height: 48px;
+            background: #000;
+            color: #fff;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            font-weight: 700;
         }
 
-        
-        .progress-bar {
-            width: 320px;
-            height: 22px;
-            background: #222;
-            border-radius: 12px;
+        .app-name {
+            font-size: 32px;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+        }
+
+        .subtitle {
+            color: var(--text-secondary);
+            font-size: 16px;
+        }
+
+        /* 卡片容器 */
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+            max-width: 800px;
+            width: 100%;
+            padding: 0 20px;
+            animation: fadeInUp 0.8s ease 0.2s backwards;
+        }
+
+        /* 功能卡片样式 */
+        .feature-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 32px;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
             overflow: hidden;
-            box-shadow: 0 0 15px #00c3ff;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            text-decoration: none; /* 如果是用a标签 */
+            color: inherit;
         }
 
-        .progress-bar-inner {
-            height: 100%;
-            background: linear-gradient(90deg, #00c3ff, #00e1ff, #00fff7);
-            width: 0;
-            transition: width 0.3s ease;
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--hover-shadow);
+            border-color: var(--accent-blue);
         }
 
-        
-        #loading-text {
-            margin-top: 20px;
-            font-size: 1.2em;
-            color: #ccc;
+        /* 图标容器 */
+        .icon-wrapper {
+            width: 56px;
+            height: 56px;
+            border-radius: 12px;
+            background: #eff6ff; /* 浅蓝背景 */
+            color: var(--accent-blue);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            margin-bottom: 20px;
+            transition: all 0.3s;
         }
 
-        
-        #menu-container {
-            display: none;
-            text-align: center;
-            padding: 60px 20px;
-            animation: fadeIn 1s ease forwards;
+        .feature-card:hover .icon-wrapper {
+            background: var(--accent-blue);
+            color: white;
         }
 
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(30px); }
+        .card-title {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .card-desc {
+            font-size: 14px;
+            color: var(--text-secondary);
+            line-height: 1.5;
+        }
+
+        .arrow-icon {
+            position: absolute;
+            bottom: 32px;
+            right: 32px;
+            color: var(--border-color);
+            transition: all 0.3s;
+        }
+
+        .feature-card:hover .arrow-icon {
+            color: var(--accent-blue);
+            transform: translateX(5px);
+        }
+
+        /* 退出登录按钮 */
+        .logout-container {
+            margin-top: 60px;
+            animation: fadeIn 1s ease 0.5s backwards;
+        }
+
+        .logout-btn {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 24px;
+            border-radius: 30px;
+            border: 1px solid var(--border-color);
+            background: transparent;
+            color: var(--text-secondary);
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .logout-btn:hover {
+            border-color: var(--danger-color);
+            color: var(--danger-color);
+            background: #fef2f2;
+        }
+
+        /* 动画 */
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-20px); }
             to { opacity: 1; transform: translateY(0); }
         }
-
-        h1 {
-            font-size: 2.8em;
-            margin-bottom: 30px;
-            color: #00e1ff;
-            text-shadow: 0 0 15px #00c3ff, 0 0 30px #008bff;
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
         }
 
-        .menu-option {
-            margin: 15px 0;
-            font-size: 1.6em;
-            padding: 12px 25px;
-            border-radius: 10px;
-            display: inline-block;
-            background: rgba(0, 195, 255, 0.1);
-            border: 1px solid #00c3ff;
-            color: #fff;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            box-shadow: 0 0 8px #00c3ff;
-        }
-
-        .menu-option:hover {
-            background: rgba(0, 225, 255, 0.2);
-            color: #00ffff;
-            text-shadow: 0 0 10px #00e1ff;
-            transform: scale(1.05);
-            box-shadow: 0 0 15px #00e1ff;
-        }
-
-        .menu-border {
-            margin: 20px auto;
-            width: 85%;
-            height: 2px;
-            background: #00c3ff;
-            box-shadow: 0 0 10px #00c3ff;
+        /* 响应式: 手机端变为单列 */
+        @media (max-width: 600px) {
+            .grid-container {
+                grid-template-columns: 1fr;
+            }
         }
     </style>
 </head>
-
 <body>
-    
-    <script>
-        for (let i = 0; i < 80; i++) {
-            let star = document.createElement("div");
-            star.className = "stars";
-            star.style.top = Math.random() * window.innerHeight + "px";
-            star.style.left = Math.random() * window.innerWidth + "px";
-            star.style.animationDuration = 2 + Math.random() * 3 + "s";
-            document.body.appendChild(star);
-        }
-    </script>
 
-    
-    <div id="loading-container">
-        <div id="loading-title">AI 助手 启动中...</div>
-        <div class="progress-bar">
-            <div class="progress-bar-inner"></div>
+    <header class="header">
+        <div class="logo-container">
+            <div class="logo-icon">AI</div>
+            <div class="app-name">AI Agent</div>
         </div>
-        <div id="loading-text">系统正在初始化，请稍候...</div>
+        <div class="subtitle">请选择您需要的智能助手服务</div>
+    </header>
+
+    <div class="grid-container">
+        <!-- 卡片 1: AI 聊天 -->
+        <div class="feature-card" onclick="window.location.href='/chat'">
+            <div class="icon-wrapper">
+                <i class="fa-solid fa-comments"></i>
+            </div>
+            <div class="card-title">AI 聊天助手</div>
+            <div class="card-desc">基于大语言模型，支持多轮对话、代码生成及逻辑推理，您的全能办公助手。</div>
+            <div class="arrow-icon">
+                <i class="fa-solid fa-arrow-right"></i>
+            </div>
+        </div>
+
+        <!-- 卡片 2: 图像识别 -->
+        <div class="feature-card" onclick="window.location.href='/upload'">
+            <div class="icon-wrapper" style="background: #f0fdf4; color: #16a34a;"> <!-- 绿色主题 -->
+                <i class="fa-solid fa-image"></i>
+            </div>
+            <div class="card-title">AI 图像识别</div>
+            <div class="card-desc">上传图片进行智能分析、OCR 文字提取及物体识别，看懂世界的每一处细节。</div>
+            <div class="arrow-icon">
+                <i class="fa-solid fa-arrow-right"></i>
+            </div>
+        </div>
     </div>
 
-    
-    <div id="menu-container">
-        <h1>✨ 欢迎来到 AI 助手 ✨</h1>
-        <div class="menu-border"></div>
-        <div class="menu-option" id="chat-service">[1] 进入 AI 聊天助手</div>
-        <div class="menu-option" id="image-service">[2] 进入 AI 图像识别助手</div>
-        <div class="menu-option" id="logout">[0] 退出登录</div>
+    <div class="logout-container">
+        <button class="logout-btn" onclick="logout()">
+            <i class="fa-solid fa-power-off"></i> 退出登录
+        </button>
     </div>
 
     <script>
-        document.addEventListener('DOMContentLoaded', function () {
-            const progressBar = document.querySelector('.progress-bar-inner');
-            const loadingContainer = document.getElementById('loading-container');
-            const menuContainer = document.getElementById('menu-container');
-
+        // 退出登录逻辑
+        function logout() {
+            // 这里使用你之前定义的登出接口
+            const userId = sessionStorage.getItem('userId') || localStorage.getItem('user_email'); // 根据你实际存的 key 修改
             
-            let percent = 0;
-            let interval = setInterval(() => {
-                percent += 10;
-                progressBar.style.width = percent + "%";
-                if (percent >= 100) {
-                    clearInterval(interval);
-                    setTimeout(() => {
-                        loadingContainer.style.display = 'none';
-                        menuContainer.style.display = 'block';
-                    }, 300);
-                }
-            }, 200);
-        });
+            // 简单确认
+            if(!confirm("确定要退出登录吗？")) return;
 
-        // 进入AI服务
-        function loadService(path, errorMsg) {
-            fetch(path, { method: 'GET', headers: { 'Accept': 'text/html' } })
-                .then(res => res.text())
-                .then(html => { document.open(); document.write(html); document.close(); })
-                .catch(() => alert(errorMsg));
+            // 发送请求给后端清理 Session
+            // 这里使用 sendBeacon 或者 fetch
+            const data = new Blob([JSON.stringify({ userId: userId })], { type: 'application/json' });
+            navigator.sendBeacon('/chat/logout', data);
+
+            // 清理本地存储
+            sessionStorage.clear();
+            localStorage.clear();
+
+            // 跳转回登录页
+            window.location.href = '/user/logout';
         }
 
-        document.getElementById('chat-service').addEventListener('click', () => loadService('/chat', '进入AI聊天服务异常！'));
-        document.getElementById('image-service').addEventListener('click', () => loadService('/upload', '进入AI图像识别服务异常！'));
-        document.getElementById('logout').addEventListener('click', () => {
-            const userId = sessionStorage.getItem('userId');
-            fetch('/user/logout', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ userId: userId, type: 'manual', gameType: 0 })
-            })
-                .then(res => {
-                    if (!res.ok) throw new Error('Logout failed');
-                    return fetch('/', { method: 'GET', headers: { 'Accept': 'text/html' } });
-                })
-                .then(res => res.text())
-                .then(html => {
-                    sessionStorage.clear();
-                    document.open();
-                    document.write(html);
-                    document.close();
-                })
-                .catch(() => alert('退出登录失败！'));
+        // 卡片 2 的 Hover 效果修正 (为了让绿色图标变色正确)
+        // 我们可以通过内联 style 覆盖，或者单独写个 class
+        const imgCard = document.querySelectorAll('.feature-card')[1];
+        const imgIcon = imgCard.querySelector('.icon-wrapper');
+        
+        imgCard.addEventListener('mouseenter', () => {
+            imgIcon.style.background = '#16a34a';
+            imgIcon.style.color = 'white';
+        });
+        imgCard.addEventListener('mouseleave', () => {
+            imgIcon.style.background = '#f0fdf4';
+            imgIcon.style.color = '#16a34a';
         });
 
-        // 页面刷新/关闭时自动登出
-        window.addEventListener('beforeunload', function () {
-            const userId = sessionStorage.getItem('userId');
-            if (userId) {
-                const data = new Blob([JSON.stringify({ userId: userId, type: 'refresh', gameType: 0 })],
-                    { type: 'application/json' });
-                navigator.sendBeacon('/user/logout', data);
-            }
-        });
-
-        // 页面加载时用户检查
-        window.addEventListener('load', function () {
-            const userId = sessionStorage.getItem('userId');
-            if (!userId) {
-                window.location.href = '/entry';
-            }
-        });
     </script>
 </body>
 </html>

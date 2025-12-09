@@ -139,7 +139,7 @@ std::string AliyunRAGStrategy::getApiKey() const {
 }
 
 std::string AliyunRAGStrategy::getModel() const {
-    return "";
+    return "qwen-plus-RAG";
 }
 
 Json::Value AliyunRAGStrategy::buildRequest(const std::vector<std::pair<std::string, long long>>& messages) const {
@@ -187,7 +187,7 @@ std::string AliyunMcpStrategy::getApiKey() const {
 }
 
 std::string AliyunMcpStrategy::getModel() const {
-    return "qwen-plus";
+    return "qwen-plus-Mcp";
 }
 
 Json::Value AliyunMcpStrategy::buildRequest(const std::vector<std::pair<std::string, long long>>& messages) const{

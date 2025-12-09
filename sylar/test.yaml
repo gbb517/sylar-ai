@@ -1,3 +1,0 @@
-tcp:
-    connect:
-        timeout: 10000

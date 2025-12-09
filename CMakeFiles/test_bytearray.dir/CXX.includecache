@@ -397,6 +397,10 @@ uri.h
 sylar/uri.h
 daemon.h
 sylar/daemon.h
+util/json_util.h
+sylar/util/json_util.h
+util/hash_util.h
+sylar/util/hash_util.h
 
 sylar/tcp_server.h
 memory
@@ -458,5 +462,23 @@ vector
 iostream
 -
 boost/lexical_cast.hpp
+-
+
+sylar/util/hash_util.h
+stdint.h
+-
+string
+-
+vector
+-
+
+sylar/util/json_util.h
+string
+-
+iostream
+-
+jsoncpp/json/json.h
+-
+cstdint
 -
 

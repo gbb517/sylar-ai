@@ -34,4 +34,6 @@ CMakeFiles/test_http.dir/tests/test_http.cc.o: sylar/thread.h
 CMakeFiles/test_http.dir/tests/test_http.cc.o: sylar/timer.h
 CMakeFiles/test_http.dir/tests/test_http.cc.o: sylar/uri.h
 CMakeFiles/test_http.dir/tests/test_http.cc.o: sylar/util.h
+CMakeFiles/test_http.dir/tests/test_http.cc.o: sylar/util/hash_util.h
+CMakeFiles/test_http.dir/tests/test_http.cc.o: sylar/util/json_util.h
 

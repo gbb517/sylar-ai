@@ -3,6 +3,7 @@
 #include "sylar/util/json_util.h"
 #include "sylar/db/mysql.h"
 #include "sylar/log.h"
+#include "sylar/db/redis.h"
 #include "sylar/util.h"
 
 static Logger::ptr g_logger = SYLAR_LOG_NAME("system");
@@ -41,44 +42,34 @@ int32_t http::ChatLoginServlet::handle(http::HttpRequest::ptr request,
         int userId = queryUserId(username, password);
         // 验证成功
         if(userId != -1){
-            // 2. 检查用户是否已在线
-            bool is_already_on = false;
-            {
-                // m_mutexForAuthorStore 大锁锁两个结构
-                MutexType::Lock lock(m_server->m_mutexForAuthorStore);
-                // 存在即在线
-                if(m_server->m_onlineUserIndex.count(userId)){
-                    is_already_on = true;
-                }
-            }
-            if(is_already_on){
-                // 用户已登录，拒绝重复登录
-                Json::Value failureResp;
-                failureResp["success"] = false;
-                failureResp["error"] = "User already logged in."; // 乱码已修正
-
-                SYLAR_LOG_INFO(g_logger) << "[ "<< userId << "] Login unsuccess error: User already logged in.";
-                
-                response->setStatus(http::HttpStatus::FORBIDDEN); // 403
-                response->setHeader("Content-Type", "application/json");
-                response->setBody(JsonUtil::ToString(failureResp));
+            // 2. 创建 用户会话标识id -- 用cookie发送 authorid并存入redis
+            auto redis = RedisMgr::GetInstance()->get("cache");
+            if(!redis) {
+                SYLAR_LOG_ERROR(g_logger) << "Redis unavailable";
+                response->setStatus(http::HttpStatus::INTERNAL_SERVER_ERROR);
                 return 0;
             }
-            // 3. 用户不在线 创建 用户会话标识id -- 用cookie发送 authorid（安全验证）
+            int expireTime = 3600;
+            std::string loginKey = "login_user:" + std::to_string(userId);
+
+            // 2. 检查并顶号
+            auto reply = redis->cmd("GET %s", loginKey.c_str());
+            if (reply && reply->type == REDIS_REPLY_STRING) {
+                std::string oldAuthorId = reply->str;
+                
+                // 删除旧的 authorid Key，旧登录
+                redis->cmd("DEL session:%s", oldAuthorId.c_str());
+                
+                SYLAR_LOG_INFO(g_logger) << "[ " << userId << " ] Kicked out old session: " << oldAuthorId;
+            }
             AISessionIdGenerator::ptr authorid_gen(new AISessionIdGenerator);
             std::string authorid = authorid_gen->generate(); // 生成随机 authorid
-            // 同时更新主存储和反向索引
-            ChatServer::UserAuthorInfo userInfo;
-            userInfo.user_id = userId;
-            userInfo.username = username;
-            userInfo.isLoggedIn = true;
-            {
-                MutexType::Lock lock(m_server->m_mutexForAuthorStore);
-                m_server->m_authorStore[authorid] = userInfo;
-                m_server->m_onlineUserIndex[userId] = authorid;
-            }
+
+            redis->cmd("SETEX session:%s %d %d", authorid.c_str(), expireTime, userId);
+            // 反向索引
+            redis->cmd("SETEX %s %d %s", loginKey.c_str(), expireTime, authorid.c_str());
             // 4. 设置 Cookie
-            response->setCookie("authorid", authorid, time(0) + 3600, "/");
+            response->setCookie("authorid", authorid, time(0) + expireTime, "/");
 
             // 5. 构建成功响应
             Json::Value successResp;

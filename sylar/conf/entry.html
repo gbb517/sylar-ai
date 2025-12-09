@@ -78,6 +78,29 @@
         background: #fff;
     }
 
+    /* 验证码行样式 */
+    .code-row {
+        display: flex;
+        gap: 10px;
+    }
+    .code-btn {
+        width: 110px;
+        padding: 0;
+        font-size: 13px;
+        background: #28a745;
+        border: none;
+        color: white;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+    .code-btn:hover { background: #218838; }
+    .code-btn:disabled {
+        background: #6c757d;
+        cursor: not-allowed;
+    }
+
+
     .btn {
         width: 100%;
         padding: 12px;
@@ -163,8 +186,25 @@
                 <input type="text" id="register-username" placeholder="请输入用户名" required>
             </div>
             <div class="form-group">
-                <label for="register-password">密码</label>
-                <input type="password" id="register-password" placeholder="请输入密码" required>
+                <label>设置密码</label>
+                <input type="password" id="register-password" placeholder="6-20位字符" required>
+            </div>
+            
+            <div class="form-group">
+                <label>确认密码</label>
+                <input type="password" id="register-confirm-pwd" placeholder="请再次输入密码" required>
+            </div>
+            <div class="form-group">
+                <label>邮箱</label>
+                <input type="email" id="register-email" placeholder="请输入常用邮箱" required>
+            </div>
+            
+            <div class="form-group">
+                <label>验证码</label>
+                <div class="code-row">
+                    <input type="text" id="register-code" placeholder="6位数字" maxlength="6" required>
+                    <button type="button" id="send-code-btn" class="code-btn">获取验证码</button>
+                </div>
             </div>
             <button type="submit" class="btn">注册</button>
         </form>
@@ -183,6 +223,97 @@ function showAlert(message){
 }
 function showRegister(){ document.getElementById('login-container').style.display='none'; document.getElementById('register-container').style.display='block'; }
 function showLogin(){ document.getElementById('register-container').style.display='none'; document.getElementById('login-container').style.display='block'; }
+
+// 验证码
+const sendBtn = document.getElementById('send-code-btn');
+const regEmailInput = document.getElementById('register-email');
+let countdownTimer = null;
+
+sendBtn.addEventListener('click', async () => {
+    const email = regEmailInput.value.trim();
+    if(!email) return showAlert('请先填写邮箱', 'error');
+    if(!/^\w+([-+.]\w+)*@\w+([-.]\w+)*\.\w+([-.]\w+)*$/.test(email)) {
+        return showAlert('邮箱格式不正确', 'error');
+    }
+
+    // 禁用按钮并开始倒计时
+    setButtonCountdown(60);
+
+    try {
+        const res = await fetch('/register/send_verify_code', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ email: email })
+        });
+        const data = await res.json();
+        
+        if(data.success) {
+            showAlert('验证码已发送，请查收邮件');
+        } else {
+            showAlert('发送失败: ' + data.msg, 'error');
+            resetButton(); // 发送失败，允许立刻重试
+        }
+    } catch(err) {
+        console.error(err);
+        showAlert('网络请求错误', 'error');
+        resetButton();
+    }
+});
+
+function setButtonCountdown(seconds) {
+    sendBtn.disabled = true;
+    sendBtn.innerText = `${seconds}s`;
+    countdownTimer = setInterval(() => {
+        seconds--;
+        if(seconds <= 0) {
+            resetButton();
+        } else {
+            sendBtn.innerText = `${seconds}s`;
+        }
+    }, 1000);
+}
+
+function resetButton() {
+    clearInterval(countdownTimer);
+    sendBtn.disabled = false;
+    sendBtn.innerText = "获取验证码";
+}
+
+// 注册提交
+document.getElementById('register-form').addEventListener('submit', async function(e){
+    e.preventDefault();
+    const username=document.getElementById('register-username').value;
+    const password=document.getElementById('register-password').value;
+    const confirmPwd = document.getElementById('register-confirm-pwd').value;
+    const email = document.getElementById('register-email').value.trim();
+    const code = document.getElementById('register-code').value.trim();
+
+    if(!username || !password) return showAlert('关键信息不能为空', 'error');
+    if(password !== confirmPwd) return showAlert('两次输入的密码不一致', 'error');
+
+    try{
+        const res = await fetch('/register', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ username: username, email: email, code: code, password: password })
+        });
+        const data = await res.json();
+
+        if(data.success) {
+            showAlert('注册成功！正在跳转登录...');
+            // 自动填充登录框
+            document.getElementById('login-username').value=username;
+            document.getElementById('login-password').value=password;
+            setTimeout(showLogin, 1500);
+        } else {
+            showAlert(data.message || '注册失败', 'error');
+        }
+    }catch(err) {
+        console.error(err);
+        showAlert('注册请求异常', 'error');
+    }
+
+});
 
 // 登录
 document.getElementById('login-form').addEventListener('submit', function(e){
@@ -215,26 +346,6 @@ document.getElementById('login-form').addEventListener('submit', function(e){
         console.error('Error:',error);
         if(!error.message.includes('已在其他地方登录')&&!error.message.includes('认证失败')) showAlert('操作失败，请重试：' + error.message);
     });
-});
-
-// 注册
-document.getElementById('register-form').addEventListener('submit', function(e){
-    e.preventDefault();
-    const username=document.getElementById('register-username').value;
-    const password=document.getElementById('register-password').value;
-
-    fetch('/register',{
-        method:'POST',
-        headers:{'Content-Type':'application/json'},
-        body:JSON.stringify({username,password})
-    }).then(response=>{
-        if(response.status===200){
-            showAlert('注册成功！');
-            document.getElementById('login-username').value=username;
-            document.getElementById('login-password').value=password;
-            setTimeout(showLogin,1000);
-        }else if(response.status===409){ alert('用户名已被注册，请重新输入！'); }
-    }).catch(error=>console.error('注册错误:',error));
 });
 </script>
 </body>

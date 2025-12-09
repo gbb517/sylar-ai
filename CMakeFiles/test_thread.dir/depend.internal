@@ -35,3 +35,5 @@ CMakeFiles/test_thread.dir/tests/test_thread.cc.o
  sylar/timer.h
  sylar/uri.h
  sylar/util.h
+ sylar/util/hash_util.h
+ sylar/util/json_util.h

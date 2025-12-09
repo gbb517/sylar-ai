@@ -15,6 +15,7 @@ namespace http{
 class ChatLoginServlet;
 class ChatRegisterServlet;
 class ChatLogoutServlet;
+class ChatVerifyCodeServlet;
 
 // 聊天业务
 class ChatServlet;
@@ -61,7 +62,6 @@ public:
      */
     struct UserAuthorInfo{
         int user_id = -1;
-        std::string username;
         bool isLoggedIn = false;
     };
     UserAuthorInfo getAuthorStore(std::string& authorid);
@@ -71,12 +71,15 @@ public:
      */
     AIHelper::ptr loadHistoryForSession(int userId, std::string& sessionId);
 
+    std::string getUsername(int userId);
+
 private:
     // 允许 Servlet 访问服务器的共享状态
     // 登录 / 注册 / 登出业务
     friend class http::ChatLoginServlet;
     friend class http::ChatRegisterServlet;
     friend class http::ChatLogoutServlet;
+    friend class ChatVerifyCodeServlet;
 
     // 聊天业务
     friend class http::ChatServlet;
@@ -104,6 +107,11 @@ private:
     void loadChatHistoryFromDB();
 
     /**
+     * @brief 从数据库加载某个用户的历史聊天记录到内存
+     */
+    void loadSessionsFromDB(int userid);
+
+    /**
      * @brief 初始化路由表，将URL路径映射到Servlet
      */
     void initializeServlet();
@@ -111,8 +119,8 @@ private:
 
 private:
     /// 快速检查用户是否已登录  [UserID] -> [AuthorID]
-    std::unordered_map<int, std::string> m_onlineUserIndex;
-    MutexType m_mutexForOnlineUsersIndex;
+    // std::unordered_map<int, std::string> m_onlineUserIndex;
+    // MutexType m_mutexForOnlineUsersIndex;
 
     /// 存储每个用户的每个会话的AI助手实例 [userId][sessionId] -> AIHelper
     std::unordered_map<int, std::unordered_map<std::string, AIHelper::ptr>> m_chatInfomation;
@@ -130,7 +138,7 @@ private:
     // 创建: 当用户成功登录时，为其创建一个新的条目。
     // 销毁: 当用户主动登出，或者会话超时（例如，30分钟无操作），或者服务器重启时，这个条目就应该被销毁
     
-    std::unordered_map<std::string, UserAuthorInfo> m_authorStore;
-    MutexType m_mutexForAuthorStore;
+    // std::unordered_map<std::string, UserAuthorInfo> m_authorStore;
+    // MutexType m_mutexForAuthorStore;
 };
 

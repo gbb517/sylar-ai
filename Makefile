@@ -114,303 +114,17 @@ depend:
 .PHONY : depend
 
 #=============================================================================
-# Target rules for targets named test_mysql
+# Target rules for targets named test_timer
 
 # Build rule for target.
-test_mysql: cmake_check_build_system
-	$(MAKE) -f CMakeFiles/Makefile2 test_mysql
-.PHONY : test_mysql
+test_timer: cmake_check_build_system
+	$(MAKE) -f CMakeFiles/Makefile2 test_timer
+.PHONY : test_timer
 
 # fast build rule for target.
-test_mysql/fast:
-	$(MAKE) -f CMakeFiles/test_mysql.dir/build.make CMakeFiles/test_mysql.dir/build
-.PHONY : test_mysql/fast
-
-#=============================================================================
-# Target rules for targets named test_daemon
-
-# Build rule for target.
-test_daemon: cmake_check_build_system
-	$(MAKE) -f CMakeFiles/Makefile2 test_daemon
-.PHONY : test_daemon
-
-# fast build rule for target.
-test_daemon/fast:
-	$(MAKE) -f CMakeFiles/test_daemon.dir/build.make CMakeFiles/test_daemon.dir/build
-.PHONY : test_daemon/fast
-
-#=============================================================================
-# Target rules for targets named test_http_connection
-
-# Build rule for target.
-test_http_connection: cmake_check_build_system
-	$(MAKE) -f CMakeFiles/Makefile2 test_http_connection
-.PHONY : test_http_connection
-
-# fast build rule for target.
-test_http_connection/fast:
-	$(MAKE) -f CMakeFiles/test_http_connection.dir/build.make CMakeFiles/test_http_connection.dir/build
-.PHONY : test_http_connection/fast
-
-#=============================================================================
-# Target rules for targets named test_uri
-
-# Build rule for target.
-test_uri: cmake_check_build_system
-	$(MAKE) -f CMakeFiles/Makefile2 test_uri
-.PHONY : test_uri
-
-# fast build rule for target.
-test_uri/fast:
-	$(MAKE) -f CMakeFiles/test_uri.dir/build.make CMakeFiles/test_uri.dir/build
-.PHONY : test_uri/fast
-
-#=============================================================================
-# Target rules for targets named test_http
-
-# Build rule for target.
-test_http: cmake_check_build_system
-	$(MAKE) -f CMakeFiles/Makefile2 test_http
-.PHONY : test_http
-
-# fast build rule for target.
-test_http/fast:
-	$(MAKE) -f CMakeFiles/test_http.dir/build.make CMakeFiles/test_http.dir/build
-.PHONY : test_http/fast
-
-#=============================================================================
-# Target rules for targets named test_http_parser
-
-# Build rule for target.
-test_http_parser: cmake_check_build_system
-	$(MAKE) -f CMakeFiles/Makefile2 test_http_parser
-.PHONY : test_http_parser
-
-# fast build rule for target.
-test_http_parser/fast:
-	$(MAKE) -f CMakeFiles/test_http_parser.dir/build.make CMakeFiles/test_http_parser.dir/build
-.PHONY : test_http_parser/fast
-
-#=============================================================================
-# Target rules for targets named test_tcp_server
-
-# Build rule for target.
-test_tcp_server: cmake_check_build_system
-	$(MAKE) -f CMakeFiles/Makefile2 test_tcp_server
-.PHONY : test_tcp_server
-
-# fast build rule for target.
-test_tcp_server/fast:
-	$(MAKE) -f CMakeFiles/test_tcp_server.dir/build.make CMakeFiles/test_tcp_server.dir/build
-.PHONY : test_tcp_server/fast
-
-#=============================================================================
-# Target rules for targets named test_bytearray
-
-# Build rule for target.
-test_bytearray: cmake_check_build_system
-	$(MAKE) -f CMakeFiles/Makefile2 test_bytearray
-.PHONY : test_bytearray
-
-# fast build rule for target.
-test_bytearray/fast:
-	$(MAKE) -f CMakeFiles/test_bytearray.dir/build.make CMakeFiles/test_bytearray.dir/build
-.PHONY : test_bytearray/fast
-
-#=============================================================================
-# Target rules for targets named test_socket_tcp_server
-
-# Build rule for target.
-test_socket_tcp_server: cmake_check_build_system
-	$(MAKE) -f CMakeFiles/Makefile2 test_socket_tcp_server
-.PHONY : test_socket_tcp_server
-
-# fast build rule for target.
-test_socket_tcp_server/fast:
-	$(MAKE) -f CMakeFiles/test_socket_tcp_server.dir/build.make CMakeFiles/test_socket_tcp_server.dir/build
-.PHONY : test_socket_tcp_server/fast
-
-#=============================================================================
-# Target rules for targets named aichat
-
-# Build rule for target.
-aichat: cmake_check_build_system
-	$(MAKE) -f CMakeFiles/Makefile2 aichat
-.PHONY : aichat
-
-# fast build rule for target.
-aichat/fast:
-	$(MAKE) -f CMakeFiles/aichat.dir/build.make CMakeFiles/aichat.dir/build
-.PHONY : aichat/fast
-
-#=============================================================================
-# Target rules for targets named test_hook
-
-# Build rule for target.
-test_hook: cmake_check_build_system
-	$(MAKE) -f CMakeFiles/Makefile2 test_hook
-.PHONY : test_hook
-
-# fast build rule for target.
-test_hook/fast:
-	$(MAKE) -f CMakeFiles/test_hook.dir/build.make CMakeFiles/test_hook.dir/build
-.PHONY : test_hook/fast
-
-#=============================================================================
-# Target rules for targets named test_scheduler
-
-# Build rule for target.
-test_scheduler: cmake_check_build_system
-	$(MAKE) -f CMakeFiles/Makefile2 test_scheduler
-.PHONY : test_scheduler
-
-# fast build rule for target.
-test_scheduler/fast:
-	$(MAKE) -f CMakeFiles/test_scheduler.dir/build.make CMakeFiles/test_scheduler.dir/build
-.PHONY : test_scheduler/fast
-
-#=============================================================================
-# Target rules for targets named sylar
-
-# Build rule for target.
-sylar: cmake_check_build_system
-	$(MAKE) -f CMakeFiles/Makefile2 sylar
-.PHONY : sylar
-
-# fast build rule for target.
-sylar/fast:
-	$(MAKE) -f CMakeFiles/sylar.dir/build.make CMakeFiles/sylar.dir/build
-.PHONY : sylar/fast
-
-#=============================================================================
-# Target rules for targets named test_util
-
-# Build rule for target.
-test_util: cmake_check_build_system
-	$(MAKE) -f CMakeFiles/Makefile2 test_util
-.PHONY : test_util
-
-# fast build rule for target.
-test_util/fast:
-	$(MAKE) -f CMakeFiles/test_util.dir/build.make CMakeFiles/test_util.dir/build
-.PHONY : test_util/fast
-
-#=============================================================================
-# Target rules for targets named test_env
-
-# Build rule for target.
-test_env: cmake_check_build_system
-	$(MAKE) -f CMakeFiles/Makefile2 test_env
-.PHONY : test_env
-
-# fast build rule for target.
-test_env/fast:
-	$(MAKE) -f CMakeFiles/test_env.dir/build.make CMakeFiles/test_env.dir/build
-.PHONY : test_env/fast
-
-#=============================================================================
-# Target rules for targets named test_config
-
-# Build rule for target.
-test_config: cmake_check_build_system
-	$(MAKE) -f CMakeFiles/Makefile2 test_config
-.PHONY : test_config
-
-# fast build rule for target.
-test_config/fast:
-	$(MAKE) -f CMakeFiles/test_config.dir/build.make CMakeFiles/test_config.dir/build
-.PHONY : test_config/fast
-
-#=============================================================================
-# Target rules for targets named ab_http_server
-
-# Build rule for target.
-ab_http_server: cmake_check_build_system
-	$(MAKE) -f CMakeFiles/Makefile2 ab_http_server
-.PHONY : ab_http_server
-
-# fast build rule for target.
-ab_http_server/fast:
-	$(MAKE) -f CMakeFiles/ab_http_server.dir/build.make CMakeFiles/ab_http_server.dir/build
-.PHONY : ab_http_server/fast
-
-#=============================================================================
-# Target rules for targets named test_fiber
-
-# Build rule for target.
-test_fiber: cmake_check_build_system
-	$(MAKE) -f CMakeFiles/Makefile2 test_fiber
-.PHONY : test_fiber
-
-# fast build rule for target.
-test_fiber/fast:
-	$(MAKE) -f CMakeFiles/test_fiber.dir/build.make CMakeFiles/test_fiber.dir/build
-.PHONY : test_fiber/fast
-
-#=============================================================================
-# Target rules for targets named test_http_server
-
-# Build rule for target.
-test_http_server: cmake_check_build_system
-	$(MAKE) -f CMakeFiles/Makefile2 test_http_server
-.PHONY : test_http_server
-
-# fast build rule for target.
-test_http_server/fast:
-	$(MAKE) -f CMakeFiles/test_http_server.dir/build.make CMakeFiles/test_http_server.dir/build
-.PHONY : test_http_server/fast
-
-#=============================================================================
-# Target rules for targets named test_log
-
-# Build rule for target.
-test_log: cmake_check_build_system
-	$(MAKE) -f CMakeFiles/Makefile2 test_log
-.PHONY : test_log
-
-# fast build rule for target.
-test_log/fast:
-	$(MAKE) -f CMakeFiles/test_log.dir/build.make CMakeFiles/test_log.dir/build
-.PHONY : test_log/fast
-
-#=============================================================================
-# Target rules for targets named test_address
-
-# Build rule for target.
-test_address: cmake_check_build_system
-	$(MAKE) -f CMakeFiles/Makefile2 test_address
-.PHONY : test_address
-
-# fast build rule for target.
-test_address/fast:
-	$(MAKE) -f CMakeFiles/test_address.dir/build.make CMakeFiles/test_address.dir/build
-.PHONY : test_address/fast
-
-#=============================================================================
-# Target rules for targets named test_socket_tcp_client
-
-# Build rule for target.
-test_socket_tcp_client: cmake_check_build_system
-	$(MAKE) -f CMakeFiles/Makefile2 test_socket_tcp_client
-.PHONY : test_socket_tcp_client
-
-# fast build rule for target.
-test_socket_tcp_client/fast:
-	$(MAKE) -f CMakeFiles/test_socket_tcp_client.dir/build.make CMakeFiles/test_socket_tcp_client.dir/build
-.PHONY : test_socket_tcp_client/fast
-
-#=============================================================================
-# Target rules for targets named test_fiber2
-
-# Build rule for target.
-test_fiber2: cmake_check_build_system
-	$(MAKE) -f CMakeFiles/Makefile2 test_fiber2
-.PHONY : test_fiber2
-
-# fast build rule for target.
-test_fiber2/fast:
-	$(MAKE) -f CMakeFiles/test_fiber2.dir/build.make CMakeFiles/test_fiber2.dir/build
-.PHONY : test_fiber2/fast
+test_timer/fast:
+	$(MAKE) -f CMakeFiles/test_timer.dir/build.make CMakeFiles/test_timer.dir/build
+.PHONY : test_timer/fast
 
 #=============================================================================
 # Target rules for targets named test_iomanager
@@ -426,6 +140,175 @@ test_iomanager/fast:
 .PHONY : test_iomanager/fast
 
 #=============================================================================
+# Target rules for targets named test_socket_tcp_client
+
+# Build rule for target.
+test_socket_tcp_client: cmake_check_build_system
+	$(MAKE) -f CMakeFiles/Makefile2 test_socket_tcp_client
+.PHONY : test_socket_tcp_client
+
+# fast build rule for target.
+test_socket_tcp_client/fast:
+	$(MAKE) -f CMakeFiles/test_socket_tcp_client.dir/build.make CMakeFiles/test_socket_tcp_client.dir/build
+.PHONY : test_socket_tcp_client/fast
+
+#=============================================================================
+# Target rules for targets named test_address
+
+# Build rule for target.
+test_address: cmake_check_build_system
+	$(MAKE) -f CMakeFiles/Makefile2 test_address
+.PHONY : test_address
+
+# fast build rule for target.
+test_address/fast:
+	$(MAKE) -f CMakeFiles/test_address.dir/build.make CMakeFiles/test_address.dir/build
+.PHONY : test_address/fast
+
+#=============================================================================
+# Target rules for targets named test_log
+
+# Build rule for target.
+test_log: cmake_check_build_system
+	$(MAKE) -f CMakeFiles/Makefile2 test_log
+.PHONY : test_log
+
+# fast build rule for target.
+test_log/fast:
+	$(MAKE) -f CMakeFiles/test_log.dir/build.make CMakeFiles/test_log.dir/build
+.PHONY : test_log/fast
+
+#=============================================================================
+# Target rules for targets named test_http_server
+
+# Build rule for target.
+test_http_server: cmake_check_build_system
+	$(MAKE) -f CMakeFiles/Makefile2 test_http_server
+.PHONY : test_http_server
+
+# fast build rule for target.
+test_http_server/fast:
+	$(MAKE) -f CMakeFiles/test_http_server.dir/build.make CMakeFiles/test_http_server.dir/build
+.PHONY : test_http_server/fast
+
+#=============================================================================
+# Target rules for targets named test_fiber
+
+# Build rule for target.
+test_fiber: cmake_check_build_system
+	$(MAKE) -f CMakeFiles/Makefile2 test_fiber
+.PHONY : test_fiber
+
+# fast build rule for target.
+test_fiber/fast:
+	$(MAKE) -f CMakeFiles/test_fiber.dir/build.make CMakeFiles/test_fiber.dir/build
+.PHONY : test_fiber/fast
+
+#=============================================================================
+# Target rules for targets named test_redis
+
+# Build rule for target.
+test_redis: cmake_check_build_system
+	$(MAKE) -f CMakeFiles/Makefile2 test_redis
+.PHONY : test_redis
+
+# fast build rule for target.
+test_redis/fast:
+	$(MAKE) -f CMakeFiles/test_redis.dir/build.make CMakeFiles/test_redis.dir/build
+.PHONY : test_redis/fast
+
+#=============================================================================
+# Target rules for targets named test_config
+
+# Build rule for target.
+test_config: cmake_check_build_system
+	$(MAKE) -f CMakeFiles/Makefile2 test_config
+.PHONY : test_config
+
+# fast build rule for target.
+test_config/fast:
+	$(MAKE) -f CMakeFiles/test_config.dir/build.make CMakeFiles/test_config.dir/build
+.PHONY : test_config/fast
+
+#=============================================================================
+# Target rules for targets named test_env
+
+# Build rule for target.
+test_env: cmake_check_build_system
+	$(MAKE) -f CMakeFiles/Makefile2 test_env
+.PHONY : test_env
+
+# fast build rule for target.
+test_env/fast:
+	$(MAKE) -f CMakeFiles/test_env.dir/build.make CMakeFiles/test_env.dir/build
+.PHONY : test_env/fast
+
+#=============================================================================
+# Target rules for targets named test_util
+
+# Build rule for target.
+test_util: cmake_check_build_system
+	$(MAKE) -f CMakeFiles/Makefile2 test_util
+.PHONY : test_util
+
+# fast build rule for target.
+test_util/fast:
+	$(MAKE) -f CMakeFiles/test_util.dir/build.make CMakeFiles/test_util.dir/build
+.PHONY : test_util/fast
+
+#=============================================================================
+# Target rules for targets named sylar
+
+# Build rule for target.
+sylar: cmake_check_build_system
+	$(MAKE) -f CMakeFiles/Makefile2 sylar
+.PHONY : sylar
+
+# fast build rule for target.
+sylar/fast:
+	$(MAKE) -f CMakeFiles/sylar.dir/build.make CMakeFiles/sylar.dir/build
+.PHONY : sylar/fast
+
+#=============================================================================
+# Target rules for targets named test_scheduler
+
+# Build rule for target.
+test_scheduler: cmake_check_build_system
+	$(MAKE) -f CMakeFiles/Makefile2 test_scheduler
+.PHONY : test_scheduler
+
+# fast build rule for target.
+test_scheduler/fast:
+	$(MAKE) -f CMakeFiles/test_scheduler.dir/build.make CMakeFiles/test_scheduler.dir/build
+.PHONY : test_scheduler/fast
+
+#=============================================================================
+# Target rules for targets named test_hook
+
+# Build rule for target.
+test_hook: cmake_check_build_system
+	$(MAKE) -f CMakeFiles/Makefile2 test_hook
+.PHONY : test_hook
+
+# fast build rule for target.
+test_hook/fast:
+	$(MAKE) -f CMakeFiles/test_hook.dir/build.make CMakeFiles/test_hook.dir/build
+.PHONY : test_hook/fast
+
+#=============================================================================
+# Target rules for targets named aichat
+
+# Build rule for target.
+aichat: cmake_check_build_system
+	$(MAKE) -f CMakeFiles/Makefile2 aichat
+.PHONY : aichat
+
+# fast build rule for target.
+aichat/fast:
+	$(MAKE) -f CMakeFiles/aichat.dir/build.make CMakeFiles/aichat.dir/build
+.PHONY : aichat/fast
+
+#=============================================================================
 # Target rules for targets named test_thread
 
 # Build rule for target.
@@ -439,17 +322,160 @@ test_thread/fast:
 .PHONY : test_thread/fast
 
 #=============================================================================
-# Target rules for targets named test_timer
+# Target rules for targets named test_socket_tcp_server
 
 # Build rule for target.
-test_timer: cmake_check_build_system
-	$(MAKE) -f CMakeFiles/Makefile2 test_timer
-.PHONY : test_timer
+test_socket_tcp_server: cmake_check_build_system
+	$(MAKE) -f CMakeFiles/Makefile2 test_socket_tcp_server
+.PHONY : test_socket_tcp_server
 
 # fast build rule for target.
-test_timer/fast:
-	$(MAKE) -f CMakeFiles/test_timer.dir/build.make CMakeFiles/test_timer.dir/build
-.PHONY : test_timer/fast
+test_socket_tcp_server/fast:
+	$(MAKE) -f CMakeFiles/test_socket_tcp_server.dir/build.make CMakeFiles/test_socket_tcp_server.dir/build
+.PHONY : test_socket_tcp_server/fast
+
+#=============================================================================
+# Target rules for targets named test_tcp_server
+
+# Build rule for target.
+test_tcp_server: cmake_check_build_system
+	$(MAKE) -f CMakeFiles/Makefile2 test_tcp_server
+.PHONY : test_tcp_server
+
+# fast build rule for target.
+test_tcp_server/fast:
+	$(MAKE) -f CMakeFiles/test_tcp_server.dir/build.make CMakeFiles/test_tcp_server.dir/build
+.PHONY : test_tcp_server/fast
+
+#=============================================================================
+# Target rules for targets named test_http_parser
+
+# Build rule for target.
+test_http_parser: cmake_check_build_system
+	$(MAKE) -f CMakeFiles/Makefile2 test_http_parser
+.PHONY : test_http_parser
+
+# fast build rule for target.
+test_http_parser/fast:
+	$(MAKE) -f CMakeFiles/test_http_parser.dir/build.make CMakeFiles/test_http_parser.dir/build
+.PHONY : test_http_parser/fast
+
+#=============================================================================
+# Target rules for targets named test_email
+
+# Build rule for target.
+test_email: cmake_check_build_system
+	$(MAKE) -f CMakeFiles/Makefile2 test_email
+.PHONY : test_email
+
+# fast build rule for target.
+test_email/fast:
+	$(MAKE) -f CMakeFiles/test_email.dir/build.make CMakeFiles/test_email.dir/build
+.PHONY : test_email/fast
+
+#=============================================================================
+# Target rules for targets named ab_http_server
+
+# Build rule for target.
+ab_http_server: cmake_check_build_system
+	$(MAKE) -f CMakeFiles/Makefile2 ab_http_server
+.PHONY : ab_http_server
+
+# fast build rule for target.
+ab_http_server/fast:
+	$(MAKE) -f CMakeFiles/ab_http_server.dir/build.make CMakeFiles/ab_http_server.dir/build
+.PHONY : ab_http_server/fast
+
+#=============================================================================
+# Target rules for targets named test_http
+
+# Build rule for target.
+test_http: cmake_check_build_system
+	$(MAKE) -f CMakeFiles/Makefile2 test_http
+.PHONY : test_http
+
+# fast build rule for target.
+test_http/fast:
+	$(MAKE) -f CMakeFiles/test_http.dir/build.make CMakeFiles/test_http.dir/build
+.PHONY : test_http/fast
+
+#=============================================================================
+# Target rules for targets named test_fiber2
+
+# Build rule for target.
+test_fiber2: cmake_check_build_system
+	$(MAKE) -f CMakeFiles/Makefile2 test_fiber2
+.PHONY : test_fiber2
+
+# fast build rule for target.
+test_fiber2/fast:
+	$(MAKE) -f CMakeFiles/test_fiber2.dir/build.make CMakeFiles/test_fiber2.dir/build
+.PHONY : test_fiber2/fast
+
+#=============================================================================
+# Target rules for targets named test_bytearray
+
+# Build rule for target.
+test_bytearray: cmake_check_build_system
+	$(MAKE) -f CMakeFiles/Makefile2 test_bytearray
+.PHONY : test_bytearray
+
+# fast build rule for target.
+test_bytearray/fast:
+	$(MAKE) -f CMakeFiles/test_bytearray.dir/build.make CMakeFiles/test_bytearray.dir/build
+.PHONY : test_bytearray/fast
+
+#=============================================================================
+# Target rules for targets named test_http_connection
+
+# Build rule for target.
+test_http_connection: cmake_check_build_system
+	$(MAKE) -f CMakeFiles/Makefile2 test_http_connection
+.PHONY : test_http_connection
+
+# fast build rule for target.
+test_http_connection/fast:
+	$(MAKE) -f CMakeFiles/test_http_connection.dir/build.make CMakeFiles/test_http_connection.dir/build
+.PHONY : test_http_connection/fast
+
+#=============================================================================
+# Target rules for targets named test_daemon
+
+# Build rule for target.
+test_daemon: cmake_check_build_system
+	$(MAKE) -f CMakeFiles/Makefile2 test_daemon
+.PHONY : test_daemon
+
+# fast build rule for target.
+test_daemon/fast:
+	$(MAKE) -f CMakeFiles/test_daemon.dir/build.make CMakeFiles/test_daemon.dir/build
+.PHONY : test_daemon/fast
+
+#=============================================================================
+# Target rules for targets named test_uri
+
+# Build rule for target.
+test_uri: cmake_check_build_system
+	$(MAKE) -f CMakeFiles/Makefile2 test_uri
+.PHONY : test_uri
+
+# fast build rule for target.
+test_uri/fast:
+	$(MAKE) -f CMakeFiles/test_uri.dir/build.make CMakeFiles/test_uri.dir/build
+.PHONY : test_uri/fast
+
+#=============================================================================
+# Target rules for targets named test_mysql
+
+# Build rule for target.
+test_mysql: cmake_check_build_system
+	$(MAKE) -f CMakeFiles/Makefile2 test_mysql
+.PHONY : test_mysql
+
+# fast build rule for target.
+test_mysql/fast:
+	$(MAKE) -f CMakeFiles/test_mysql.dir/build.make CMakeFiles/test_mysql.dir/build
+.PHONY : test_mysql/fast
 
 sample/ab_http_server.o: sample/ab_http_server.cc.o
 
@@ -531,6 +557,33 @@ sylar/aiutil/aiConfig.s: sylar/aiutil/aiConfig.cpp.s
 sylar/aiutil/aiConfig.cpp.s:
 	$(MAKE) -f CMakeFiles/sylar.dir/build.make CMakeFiles/sylar.dir/sylar/aiutil/aiConfig.cpp.s
 .PHONY : sylar/aiutil/aiConfig.cpp.s
+
+sylar/aiutil/aiEmail.o: sylar/aiutil/aiEmail.cpp.o
+
+.PHONY : sylar/aiutil/aiEmail.o
+
+# target to build an object file
+sylar/aiutil/aiEmail.cpp.o:
+	$(MAKE) -f CMakeFiles/sylar.dir/build.make CMakeFiles/sylar.dir/sylar/aiutil/aiEmail.cpp.o
+.PHONY : sylar/aiutil/aiEmail.cpp.o
+
+sylar/aiutil/aiEmail.i: sylar/aiutil/aiEmail.cpp.i
+
+.PHONY : sylar/aiutil/aiEmail.i
+
+# target to preprocess a source file
+sylar/aiutil/aiEmail.cpp.i:
+	$(MAKE) -f CMakeFiles/sylar.dir/build.make CMakeFiles/sylar.dir/sylar/aiutil/aiEmail.cpp.i
+.PHONY : sylar/aiutil/aiEmail.cpp.i
+
+sylar/aiutil/aiEmail.s: sylar/aiutil/aiEmail.cpp.s
+
+.PHONY : sylar/aiutil/aiEmail.s
+
+# target to generate assembly for a file
+sylar/aiutil/aiEmail.cpp.s:
+	$(MAKE) -f CMakeFiles/sylar.dir/build.make CMakeFiles/sylar.dir/sylar/aiutil/aiEmail.cpp.s
+.PHONY : sylar/aiutil/aiEmail.cpp.s
 
 sylar/aiutil/aiFactory.o: sylar/aiutil/aiFactory.cpp.o
 
@@ -1099,6 +1152,33 @@ sylar/chatServlets/chatSpeechServlet.cpp.s:
 	$(MAKE) -f CMakeFiles/sylar.dir/build.make CMakeFiles/sylar.dir/sylar/chatServlets/chatSpeechServlet.cpp.s
 .PHONY : sylar/chatServlets/chatSpeechServlet.cpp.s
 
+sylar/chatServlets/chatVerifyCodeServlet.o: sylar/chatServlets/chatVerifyCodeServlet.cpp.o
+
+.PHONY : sylar/chatServlets/chatVerifyCodeServlet.o
+
+# target to build an object file
+sylar/chatServlets/chatVerifyCodeServlet.cpp.o:
+	$(MAKE) -f CMakeFiles/sylar.dir/build.make CMakeFiles/sylar.dir/sylar/chatServlets/chatVerifyCodeServlet.cpp.o
+.PHONY : sylar/chatServlets/chatVerifyCodeServlet.cpp.o
+
+sylar/chatServlets/chatVerifyCodeServlet.i: sylar/chatServlets/chatVerifyCodeServlet.cpp.i
+
+.PHONY : sylar/chatServlets/chatVerifyCodeServlet.i
+
+# target to preprocess a source file
+sylar/chatServlets/chatVerifyCodeServlet.cpp.i:
+	$(MAKE) -f CMakeFiles/sylar.dir/build.make CMakeFiles/sylar.dir/sylar/chatServlets/chatVerifyCodeServlet.cpp.i
+.PHONY : sylar/chatServlets/chatVerifyCodeServlet.cpp.i
+
+sylar/chatServlets/chatVerifyCodeServlet.s: sylar/chatServlets/chatVerifyCodeServlet.cpp.s
+
+.PHONY : sylar/chatServlets/chatVerifyCodeServlet.s
+
+# target to generate assembly for a file
+sylar/chatServlets/chatVerifyCodeServlet.cpp.s:
+	$(MAKE) -f CMakeFiles/sylar.dir/build.make CMakeFiles/sylar.dir/sylar/chatServlets/chatVerifyCodeServlet.cpp.s
+.PHONY : sylar/chatServlets/chatVerifyCodeServlet.cpp.s
+
 sylar/config.o: sylar/config.cpp.o
 
 .PHONY : sylar/config.o
@@ -1153,6 +1233,33 @@ sylar/daemon.cpp.s:
 	$(MAKE) -f CMakeFiles/sylar.dir/build.make CMakeFiles/sylar.dir/sylar/daemon.cpp.s
 .PHONY : sylar/daemon.cpp.s
 
+sylar/db/fox_thread.o: sylar/db/fox_thread.cpp.o
+
+.PHONY : sylar/db/fox_thread.o
+
+# target to build an object file
+sylar/db/fox_thread.cpp.o:
+	$(MAKE) -f CMakeFiles/sylar.dir/build.make CMakeFiles/sylar.dir/sylar/db/fox_thread.cpp.o
+.PHONY : sylar/db/fox_thread.cpp.o
+
+sylar/db/fox_thread.i: sylar/db/fox_thread.cpp.i
+
+.PHONY : sylar/db/fox_thread.i
+
+# target to preprocess a source file
+sylar/db/fox_thread.cpp.i:
+	$(MAKE) -f CMakeFiles/sylar.dir/build.make CMakeFiles/sylar.dir/sylar/db/fox_thread.cpp.i
+.PHONY : sylar/db/fox_thread.cpp.i
+
+sylar/db/fox_thread.s: sylar/db/fox_thread.cpp.s
+
+.PHONY : sylar/db/fox_thread.s
+
+# target to generate assembly for a file
+sylar/db/fox_thread.cpp.s:
+	$(MAKE) -f CMakeFiles/sylar.dir/build.make CMakeFiles/sylar.dir/sylar/db/fox_thread.cpp.s
+.PHONY : sylar/db/fox_thread.cpp.s
+
 sylar/db/mysql.o: sylar/db/mysql.cpp.o
 
 .PHONY : sylar/db/mysql.o
@@ -1179,6 +1286,87 @@ sylar/db/mysql.s: sylar/db/mysql.cpp.s
 sylar/db/mysql.cpp.s:
 	$(MAKE) -f CMakeFiles/sylar.dir/build.make CMakeFiles/sylar.dir/sylar/db/mysql.cpp.s
 .PHONY : sylar/db/mysql.cpp.s
+
+sylar/db/redis.o: sylar/db/redis.cpp.o
+
+.PHONY : sylar/db/redis.o
+
+# target to build an object file
+sylar/db/redis.cpp.o:
+	$(MAKE) -f CMakeFiles/sylar.dir/build.make CMakeFiles/sylar.dir/sylar/db/redis.cpp.o
+.PHONY : sylar/db/redis.cpp.o
+
+sylar/db/redis.i: sylar/db/redis.cpp.i
+
+.PHONY : sylar/db/redis.i
+
+# target to preprocess a source file
+sylar/db/redis.cpp.i:
+	$(MAKE) -f CMakeFiles/sylar.dir/build.make CMakeFiles/sylar.dir/sylar/db/redis.cpp.i
+.PHONY : sylar/db/redis.cpp.i
+
+sylar/db/redis.s: sylar/db/redis.cpp.s
+
+.PHONY : sylar/db/redis.s
+
+# target to generate assembly for a file
+sylar/db/redis.cpp.s:
+	$(MAKE) -f CMakeFiles/sylar.dir/build.make CMakeFiles/sylar.dir/sylar/db/redis.cpp.s
+.PHONY : sylar/db/redis.cpp.s
+
+sylar/email/email.o: sylar/email/email.cpp.o
+
+.PHONY : sylar/email/email.o
+
+# target to build an object file
+sylar/email/email.cpp.o:
+	$(MAKE) -f CMakeFiles/sylar.dir/build.make CMakeFiles/sylar.dir/sylar/email/email.cpp.o
+.PHONY : sylar/email/email.cpp.o
+
+sylar/email/email.i: sylar/email/email.cpp.i
+
+.PHONY : sylar/email/email.i
+
+# target to preprocess a source file
+sylar/email/email.cpp.i:
+	$(MAKE) -f CMakeFiles/sylar.dir/build.make CMakeFiles/sylar.dir/sylar/email/email.cpp.i
+.PHONY : sylar/email/email.cpp.i
+
+sylar/email/email.s: sylar/email/email.cpp.s
+
+.PHONY : sylar/email/email.s
+
+# target to generate assembly for a file
+sylar/email/email.cpp.s:
+	$(MAKE) -f CMakeFiles/sylar.dir/build.make CMakeFiles/sylar.dir/sylar/email/email.cpp.s
+.PHONY : sylar/email/email.cpp.s
+
+sylar/email/smtp.o: sylar/email/smtp.cpp.o
+
+.PHONY : sylar/email/smtp.o
+
+# target to build an object file
+sylar/email/smtp.cpp.o:
+	$(MAKE) -f CMakeFiles/sylar.dir/build.make CMakeFiles/sylar.dir/sylar/email/smtp.cpp.o
+.PHONY : sylar/email/smtp.cpp.o
+
+sylar/email/smtp.i: sylar/email/smtp.cpp.i
+
+.PHONY : sylar/email/smtp.i
+
+# target to preprocess a source file
+sylar/email/smtp.cpp.i:
+	$(MAKE) -f CMakeFiles/sylar.dir/build.make CMakeFiles/sylar.dir/sylar/email/smtp.cpp.i
+.PHONY : sylar/email/smtp.cpp.i
+
+sylar/email/smtp.s: sylar/email/smtp.cpp.s
+
+.PHONY : sylar/email/smtp.s
+
+# target to generate assembly for a file
+sylar/email/smtp.cpp.s:
+	$(MAKE) -f CMakeFiles/sylar.dir/build.make CMakeFiles/sylar.dir/sylar/email/smtp.cpp.s
+.PHONY : sylar/email/smtp.cpp.s
 
 sylar/env.o: sylar/env.cpp.o
 
@@ -1882,6 +2070,33 @@ sylar/util.cpp.s:
 	$(MAKE) -f CMakeFiles/sylar.dir/build.make CMakeFiles/sylar.dir/sylar/util.cpp.s
 .PHONY : sylar/util.cpp.s
 
+sylar/util/hash_util.o: sylar/util/hash_util.cpp.o
+
+.PHONY : sylar/util/hash_util.o
+
+# target to build an object file
+sylar/util/hash_util.cpp.o:
+	$(MAKE) -f CMakeFiles/sylar.dir/build.make CMakeFiles/sylar.dir/sylar/util/hash_util.cpp.o
+.PHONY : sylar/util/hash_util.cpp.o
+
+sylar/util/hash_util.i: sylar/util/hash_util.cpp.i
+
+.PHONY : sylar/util/hash_util.i
+
+# target to preprocess a source file
+sylar/util/hash_util.cpp.i:
+	$(MAKE) -f CMakeFiles/sylar.dir/build.make CMakeFiles/sylar.dir/sylar/util/hash_util.cpp.i
+.PHONY : sylar/util/hash_util.cpp.i
+
+sylar/util/hash_util.s: sylar/util/hash_util.cpp.s
+
+.PHONY : sylar/util/hash_util.s
+
+# target to generate assembly for a file
+sylar/util/hash_util.cpp.s:
+	$(MAKE) -f CMakeFiles/sylar.dir/build.make CMakeFiles/sylar.dir/sylar/util/hash_util.cpp.s
+.PHONY : sylar/util/hash_util.cpp.s
+
 sylar/util/json_util.o: sylar/util/json_util.cpp.o
 
 .PHONY : sylar/util/json_util.o
@@ -1908,6 +2123,33 @@ sylar/util/json_util.s: sylar/util/json_util.cpp.s
 sylar/util/json_util.cpp.s:
 	$(MAKE) -f CMakeFiles/sylar.dir/build.make CMakeFiles/sylar.dir/sylar/util/json_util.cpp.s
 .PHONY : sylar/util/json_util.cpp.s
+
+sylar/verify/testredis.o: sylar/verify/testredis.cpp.o
+
+.PHONY : sylar/verify/testredis.o
+
+# target to build an object file
+sylar/verify/testredis.cpp.o:
+	$(MAKE) -f CMakeFiles/test_redis.dir/build.make CMakeFiles/test_redis.dir/sylar/verify/testredis.cpp.o
+.PHONY : sylar/verify/testredis.cpp.o
+
+sylar/verify/testredis.i: sylar/verify/testredis.cpp.i
+
+.PHONY : sylar/verify/testredis.i
+
+# target to preprocess a source file
+sylar/verify/testredis.cpp.i:
+	$(MAKE) -f CMakeFiles/test_redis.dir/build.make CMakeFiles/test_redis.dir/sylar/verify/testredis.cpp.i
+.PHONY : sylar/verify/testredis.cpp.i
+
+sylar/verify/testredis.s: sylar/verify/testredis.cpp.s
+
+.PHONY : sylar/verify/testredis.s
+
+# target to generate assembly for a file
+sylar/verify/testredis.cpp.s:
+	$(MAKE) -f CMakeFiles/test_redis.dir/build.make CMakeFiles/test_redis.dir/sylar/verify/testredis.cpp.s
+.PHONY : sylar/verify/testredis.cpp.s
 
 tests/test_address.o: tests/test_address.cc.o
 
@@ -2016,6 +2258,33 @@ tests/test_daemon.s: tests/test_daemon.cc.s
 tests/test_daemon.cc.s:
 	$(MAKE) -f CMakeFiles/test_daemon.dir/build.make CMakeFiles/test_daemon.dir/tests/test_daemon.cc.s
 .PHONY : tests/test_daemon.cc.s
+
+tests/test_email.o: tests/test_email.cc.o
+
+.PHONY : tests/test_email.o
+
+# target to build an object file
+tests/test_email.cc.o:
+	$(MAKE) -f CMakeFiles/test_email.dir/build.make CMakeFiles/test_email.dir/tests/test_email.cc.o
+.PHONY : tests/test_email.cc.o
+
+tests/test_email.i: tests/test_email.cc.i
+
+.PHONY : tests/test_email.i
+
+# target to preprocess a source file
+tests/test_email.cc.i:
+	$(MAKE) -f CMakeFiles/test_email.dir/build.make CMakeFiles/test_email.dir/tests/test_email.cc.i
+.PHONY : tests/test_email.cc.i
+
+tests/test_email.s: tests/test_email.cc.s
+
+.PHONY : tests/test_email.s
+
+# target to generate assembly for a file
+tests/test_email.cc.s:
+	$(MAKE) -f CMakeFiles/test_email.dir/build.make CMakeFiles/test_email.dir/tests/test_email.cc.s
+.PHONY : tests/test_email.cc.s
 
 tests/test_env.o: tests/test_env.cc.o
 
@@ -2536,34 +2805,36 @@ help:
 	@echo "... all (the default if no target is provided)"
 	@echo "... clean"
 	@echo "... depend"
-	@echo "... test_mysql"
-	@echo "... test_daemon"
-	@echo "... test_http_connection"
 	@echo "... rebuild_cache"
-	@echo "... edit_cache"
-	@echo "... test_uri"
-	@echo "... test_http"
-	@echo "... test_http_parser"
-	@echo "... test_tcp_server"
-	@echo "... test_bytearray"
-	@echo "... test_socket_tcp_server"
-	@echo "... aichat"
-	@echo "... test_hook"
-	@echo "... test_scheduler"
-	@echo "... sylar"
-	@echo "... test_util"
-	@echo "... test_env"
-	@echo "... test_config"
-	@echo "... ab_http_server"
-	@echo "... test_fiber"
-	@echo "... test_http_server"
-	@echo "... test_log"
-	@echo "... test_address"
-	@echo "... test_socket_tcp_client"
-	@echo "... test_fiber2"
-	@echo "... test_iomanager"
-	@echo "... test_thread"
 	@echo "... test_timer"
+	@echo "... test_iomanager"
+	@echo "... test_socket_tcp_client"
+	@echo "... test_address"
+	@echo "... test_log"
+	@echo "... test_http_server"
+	@echo "... test_fiber"
+	@echo "... test_redis"
+	@echo "... test_config"
+	@echo "... test_env"
+	@echo "... test_util"
+	@echo "... sylar"
+	@echo "... test_scheduler"
+	@echo "... test_hook"
+	@echo "... aichat"
+	@echo "... test_thread"
+	@echo "... test_socket_tcp_server"
+	@echo "... test_tcp_server"
+	@echo "... test_http_parser"
+	@echo "... test_email"
+	@echo "... ab_http_server"
+	@echo "... test_http"
+	@echo "... edit_cache"
+	@echo "... test_fiber2"
+	@echo "... test_bytearray"
+	@echo "... test_http_connection"
+	@echo "... test_daemon"
+	@echo "... test_uri"
+	@echo "... test_mysql"
 	@echo "... sample/ab_http_server.o"
 	@echo "... sample/ab_http_server.i"
 	@echo "... sample/ab_http_server.s"
@@ -2573,6 +2844,9 @@ help:
 	@echo "... sylar/aiutil/aiConfig.o"
 	@echo "... sylar/aiutil/aiConfig.i"
 	@echo "... sylar/aiutil/aiConfig.s"
+	@echo "... sylar/aiutil/aiEmail.o"
+	@echo "... sylar/aiutil/aiEmail.i"
+	@echo "... sylar/aiutil/aiEmail.s"
 	@echo "... sylar/aiutil/aiFactory.o"
 	@echo "... sylar/aiutil/aiFactory.i"
 	@echo "... sylar/aiutil/aiFactory.s"
@@ -2636,15 +2910,30 @@ help:
 	@echo "... sylar/chatServlets/chatSpeechServlet.o"
 	@echo "... sylar/chatServlets/chatSpeechServlet.i"
 	@echo "... sylar/chatServlets/chatSpeechServlet.s"
+	@echo "... sylar/chatServlets/chatVerifyCodeServlet.o"
+	@echo "... sylar/chatServlets/chatVerifyCodeServlet.i"
+	@echo "... sylar/chatServlets/chatVerifyCodeServlet.s"
 	@echo "... sylar/config.o"
 	@echo "... sylar/config.i"
 	@echo "... sylar/config.s"
 	@echo "... sylar/daemon.o"
 	@echo "... sylar/daemon.i"
 	@echo "... sylar/daemon.s"
+	@echo "... sylar/db/fox_thread.o"
+	@echo "... sylar/db/fox_thread.i"
+	@echo "... sylar/db/fox_thread.s"
 	@echo "... sylar/db/mysql.o"
 	@echo "... sylar/db/mysql.i"
 	@echo "... sylar/db/mysql.s"
+	@echo "... sylar/db/redis.o"
+	@echo "... sylar/db/redis.i"
+	@echo "... sylar/db/redis.s"
+	@echo "... sylar/email/email.o"
+	@echo "... sylar/email/email.i"
+	@echo "... sylar/email/email.s"
+	@echo "... sylar/email/smtp.o"
+	@echo "... sylar/email/smtp.i"
+	@echo "... sylar/email/smtp.s"
 	@echo "... sylar/env.o"
 	@echo "... sylar/env.i"
 	@echo "... sylar/env.s"
@@ -2723,9 +3012,15 @@ help:
 	@echo "... sylar/util.o"
 	@echo "... sylar/util.i"
 	@echo "... sylar/util.s"
+	@echo "... sylar/util/hash_util.o"
+	@echo "... sylar/util/hash_util.i"
+	@echo "... sylar/util/hash_util.s"
 	@echo "... sylar/util/json_util.o"
 	@echo "... sylar/util/json_util.i"
 	@echo "... sylar/util/json_util.s"
+	@echo "... sylar/verify/testredis.o"
+	@echo "... sylar/verify/testredis.i"
+	@echo "... sylar/verify/testredis.s"
 	@echo "... tests/test_address.o"
 	@echo "... tests/test_address.i"
 	@echo "... tests/test_address.s"
@@ -2738,6 +3033,9 @@ help:
 	@echo "... tests/test_daemon.o"
 	@echo "... tests/test_daemon.i"
 	@echo "... tests/test_daemon.s"
+	@echo "... tests/test_email.o"
+	@echo "... tests/test_email.i"
+	@echo "... tests/test_email.s"
 	@echo "... tests/test_env.o"
 	@echo "... tests/test_env.i"
 	@echo "... tests/test_env.s"

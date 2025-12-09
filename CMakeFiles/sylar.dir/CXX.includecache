@@ -6,23 +6,21 @@
 
 #IncludeRegexTransform: 
 
-/home/gbk/sylar/sylar/chatServlets/chatRecognitionServlet.cpp
-chatRecognitionServlet.h
-/home/gbk/sylar/sylar/chatServlets/chatRecognitionServlet.h
-sylar/aiutil/aiSpeechProcessor.h
-/home/gbk/sylar/sylar/chatServlets/sylar/aiutil/aiSpeechProcessor.h
+/home/gbk/sylar/sylar/chatServlets/chatSessionsServlet.cpp
+chatSessionsServlet.h
+/home/gbk/sylar/sylar/chatServlets/chatSessionsServlet.h
 sylar/util/json_util.h
 /home/gbk/sylar/sylar/chatServlets/sylar/util/json_util.h
 sylar/log.h
 /home/gbk/sylar/sylar/chatServlets/sylar/log.h
-sylar/config.h
-/home/gbk/sylar/sylar/chatServlets/sylar/config.h
 
-/home/gbk/sylar/sylar/chatServlets/chatRecognitionServlet.h
-sylar/chatServer.h
-/home/gbk/sylar/sylar/chatServlets/sylar/chatServer.h
+/home/gbk/sylar/sylar/chatServlets/chatSessionsServlet.h
 sylar/http/servlet.h
 /home/gbk/sylar/sylar/chatServlets/sylar/http/servlet.h
+sylar/chatServer.h
+/home/gbk/sylar/sylar/chatServlets/sylar/chatServer.h
+sylar/mutex.h
+/home/gbk/sylar/sylar/chatServlets/sylar/mutex.h
 
 sylar/address.h
 memory
@@ -115,20 +113,6 @@ aiFactory.h
 sylar/aiutil/aiFactory.h
 aiToolRegistry.h
 sylar/aiutil/aiToolRegistry.h
-
-sylar/aiutil/aiSpeechProcessor.h
-string
--
-memory
--
-fstream
--
-sstream
--
-chrono
--
-sylar/util/json_util.h
-sylar/aiutil/sylar/util/json_util.h
 
 sylar/aiutil/aiStrategy.h
 memory

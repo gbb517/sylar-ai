@@ -13,6 +13,8 @@ sylar/chatServer.h
 /home/gbk/sylar/sylar/sylar/chatServer.h
 sylar/mq/MQConsumer.h
 /home/gbk/sylar/sylar/sylar/mq/MQConsumer.h
+sylar/db/fox_thread.h
+/home/gbk/sylar/sylar/sylar/db/fox_thread.h
 string
 -
 
@@ -215,6 +217,26 @@ memory
 -
 string
 -
+
+sylar/db/fox_thread.h
+thread
+-
+vector
+-
+list
+-
+map
+-
+event2/bufferevent.h
+-
+event2/buffer.h
+-
+event2/listener.h
+-
+sylar/singleton.h
+sylar/db/sylar/singleton.h
+sylar/mutex.h
+sylar/db/sylar/mutex.h
 
 sylar/db/mysql.h
 mysql/mysql.h
@@ -577,6 +599,10 @@ uri.h
 sylar/uri.h
 daemon.h
 sylar/daemon.h
+util/json_util.h
+sylar/util/json_util.h
+util/hash_util.h
+sylar/util/hash_util.h
 
 sylar/tcp_server.h
 memory
@@ -638,6 +664,14 @@ vector
 iostream
 -
 boost/lexical_cast.hpp
+-
+
+sylar/util/hash_util.h
+stdint.h
+-
+string
+-
+vector
 -
 
 sylar/util/json_util.h

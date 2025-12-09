@@ -73,11 +73,21 @@ CXX_INCLUDES = -I/home/gbk/sylar/. -I/usr/include/mysql
 
 # Custom defines: CMakeFiles/sylar.dir/sylar/db/mysql.cpp.o_DEFINES = __FILE__="sylar/db/mysql.cpp"
 
+# Custom defines: CMakeFiles/sylar.dir/sylar/db/redis.cpp.o_DEFINES = __FILE__="sylar/db/redis.cpp"
+
+# Custom defines: CMakeFiles/sylar.dir/sylar/db/fox_thread.cpp.o_DEFINES = __FILE__="sylar/db/fox_thread.cpp"
+
 # Custom defines: CMakeFiles/sylar.dir/sylar/mq/MQManager.cpp.o_DEFINES = __FILE__="sylar/mq/MQManager.cpp"
 
 # Custom defines: CMakeFiles/sylar.dir/sylar/mq/MQConsumer.cpp.o_DEFINES = __FILE__="sylar/mq/MQConsumer.cpp"
 
 # Custom defines: CMakeFiles/sylar.dir/sylar/util/json_util.cpp.o_DEFINES = __FILE__="sylar/util/json_util.cpp"
+
+# Custom defines: CMakeFiles/sylar.dir/sylar/util/hash_util.cpp.o_DEFINES = __FILE__="sylar/util/hash_util.cpp"
+
+# Custom defines: CMakeFiles/sylar.dir/sylar/email/email.cpp.o_DEFINES = __FILE__="sylar/email/email.cpp"
+
+# Custom defines: CMakeFiles/sylar.dir/sylar/email/smtp.cpp.o_DEFINES = __FILE__="sylar/email/smtp.cpp"
 
 # Custom defines: CMakeFiles/sylar.dir/sylar/aiutil/aiConfig.cpp.o_DEFINES = __FILE__="sylar/aiutil/aiConfig.cpp"
 
@@ -93,6 +103,8 @@ CXX_INCLUDES = -I/home/gbk/sylar/. -I/usr/include/mysql
 
 # Custom defines: CMakeFiles/sylar.dir/sylar/aiutil/aiToolRegistry.cpp.o_DEFINES = __FILE__="sylar/aiutil/aiToolRegistry.cpp"
 
+# Custom defines: CMakeFiles/sylar.dir/sylar/aiutil/aiEmail.cpp.o_DEFINES = __FILE__="sylar/aiutil/aiEmail.cpp"
+
 # Custom defines: CMakeFiles/sylar.dir/sylar/chatServlets/aiMenuServlet.cpp.o_DEFINES = __FILE__="sylar/chatServlets/aiMenuServlet.cpp"
 
 # Custom defines: CMakeFiles/sylar.dir/sylar/chatServlets/chatCreateAndSendServlet.cpp.o_DEFINES = __FILE__="sylar/chatServlets/chatCreateAndSendServlet.cpp"
@@ -106,6 +118,8 @@ CXX_INCLUDES = -I/home/gbk/sylar/. -I/usr/include/mysql
 # Custom defines: CMakeFiles/sylar.dir/sylar/chatServlets/chatLogoutServlet.cpp.o_DEFINES = __FILE__="sylar/chatServlets/chatLogoutServlet.cpp"
 
 # Custom defines: CMakeFiles/sylar.dir/sylar/chatServlets/chatRegisterServlet.cpp.o_DEFINES = __FILE__="sylar/chatServlets/chatRegisterServlet.cpp"
+
+# Custom defines: CMakeFiles/sylar.dir/sylar/chatServlets/chatVerifyCodeServlet.cpp.o_DEFINES = __FILE__="sylar/chatServlets/chatVerifyCodeServlet.cpp"
 
 # Custom defines: CMakeFiles/sylar.dir/sylar/chatServlets/chatSendServlet.cpp.o_DEFINES = __FILE__="sylar/chatServlets/chatSendServlet.cpp"
 

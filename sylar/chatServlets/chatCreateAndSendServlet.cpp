@@ -27,7 +27,7 @@ int32_t http::ChatCreateAndSendServlet::handle(HttpRequest::ptr request,
             throw std::runtime_error("Unauthorized: Invalid session.");
         }
         int userid = userinfo.user_id;
-        std::string username = userinfo.username;
+        std::string username = m_server->getUsername(userinfo.user_id);
 
         // 2. 解析请求体
         std::string userquestion;

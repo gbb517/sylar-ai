@@ -23,6 +23,27 @@ CMakeFiles/sylar.dir/sylar/aiutil/aiConfig.cpp.o
  sylar/singleton.h
  sylar/util.h
  sylar/util/json_util.h
+CMakeFiles/sylar.dir/sylar/aiutil/aiEmail.cpp.o
+ /home/gbk/sylar/sylar/aiutil/aiEmail.cpp
+ /home/gbk/sylar/sylar/aiutil/aiEmail.h
+ sylar/address.h
+ sylar/bytearray.h
+ sylar/config.h
+ sylar/email/email.h
+ sylar/email/smtp.h
+ sylar/fiber.h
+ sylar/iomanager.h
+ sylar/log.h
+ sylar/mutex.h
+ sylar/noncopyable.h
+ sylar/scheduler.h
+ sylar/singleton.h
+ sylar/socket.h
+ sylar/stream.h
+ sylar/streams/socket_stream.h
+ sylar/thread.h
+ sylar/timer.h
+ sylar/util.h
 CMakeFiles/sylar.dir/sylar/aiutil/aiFactory.cpp.o
  /home/gbk/sylar/sylar/aiutil/aiFactory.cpp
  /home/gbk/sylar/sylar/aiutil/aiFactory.h
@@ -147,6 +168,7 @@ CMakeFiles/sylar.dir/sylar/chatServer.cpp.o
  /home/gbk/sylar/sylar/chatServlets/chatServlet.h
  /home/gbk/sylar/sylar/chatServlets/chatSessionsServlet.h
  /home/gbk/sylar/sylar/chatServlets/chatSpeechServlet.h
+ /home/gbk/sylar/sylar/chatServlets/chatVerifyCodeServlet.h
  sylar/address.h
  sylar/aiutil/aiConfig.h
  sylar/aiutil/aiFactory.h
@@ -157,7 +179,9 @@ CMakeFiles/sylar.dir/sylar/chatServer.cpp.o
  sylar/chatServer.h
  sylar/config.h
  sylar/db/db.h
+ sylar/db/fox_thread.h
  sylar/db/mysql.h
+ sylar/db/redis.h
  sylar/env.h
  sylar/fiber.h
  sylar/http/http-parser/http_parser.h
@@ -352,7 +376,9 @@ CMakeFiles/sylar.dir/sylar/chatServlets/chatLoginServlet.cpp.o
  sylar/chatServer.h
  sylar/config.h
  sylar/db/db.h
+ sylar/db/fox_thread.h
  sylar/db/mysql.h
+ sylar/db/redis.h
  sylar/fiber.h
  sylar/http/http-parser/http_parser.h
  sylar/http/http.h
@@ -386,7 +412,9 @@ CMakeFiles/sylar.dir/sylar/chatServlets/chatLogoutServlet.cpp.o
  sylar/chatServer.h
  sylar/config.h
  sylar/db/db.h
+ sylar/db/fox_thread.h
  sylar/db/mysql.h
+ sylar/db/redis.h
  sylar/fiber.h
  sylar/http/http-parser/http_parser.h
  sylar/http/http.h
@@ -455,7 +483,9 @@ CMakeFiles/sylar.dir/sylar/chatServlets/chatRegisterServlet.cpp.o
  sylar/chatServer.h
  sylar/config.h
  sylar/db/db.h
+ sylar/db/fox_thread.h
  sylar/db/mysql.h
+ sylar/db/redis.h
  sylar/fiber.h
  sylar/http/http-parser/http_parser.h
  sylar/http/http.h
@@ -613,6 +643,43 @@ CMakeFiles/sylar.dir/sylar/chatServlets/chatSpeechServlet.cpp.o
  sylar/timer.h
  sylar/util.h
  sylar/util/json_util.h
+CMakeFiles/sylar.dir/sylar/chatServlets/chatVerifyCodeServlet.cpp.o
+ /home/gbk/sylar/sylar/chatServlets/chatVerifyCodeServlet.cpp
+ /home/gbk/sylar/sylar/chatServlets/chatVerifyCodeServlet.h
+ sylar/address.h
+ sylar/aiutil/aiConfig.h
+ sylar/aiutil/aiEmail.h
+ sylar/aiutil/aiFactory.h
+ sylar/aiutil/aiHelper.h
+ sylar/aiutil/aiStrategy.h
+ sylar/aiutil/aiToolRegistry.h
+ sylar/bytearray.h
+ sylar/chatServer.h
+ sylar/config.h
+ sylar/db/db.h
+ sylar/db/fox_thread.h
+ sylar/db/mysql.h
+ sylar/db/redis.h
+ sylar/fiber.h
+ sylar/http/http-parser/http_parser.h
+ sylar/http/http.h
+ sylar/http/http_server.h
+ sylar/http/http_session.h
+ sylar/http/servlet.h
+ sylar/iomanager.h
+ sylar/log.h
+ sylar/mutex.h
+ sylar/noncopyable.h
+ sylar/scheduler.h
+ sylar/singleton.h
+ sylar/socket.h
+ sylar/stream.h
+ sylar/streams/socket_stream.h
+ sylar/tcp_server.h
+ sylar/thread.h
+ sylar/timer.h
+ sylar/util.h
+ sylar/util/json_util.h
 CMakeFiles/sylar.dir/sylar/config.cpp.o
  /home/gbk/sylar/sylar/config.cpp
  /home/gbk/sylar/sylar/config.h
@@ -631,6 +698,16 @@ CMakeFiles/sylar.dir/sylar/daemon.cpp.o
  /home/gbk/sylar/sylar/noncopyable.h
  /home/gbk/sylar/sylar/singleton.h
  /home/gbk/sylar/sylar/util.h
+CMakeFiles/sylar.dir/sylar/db/fox_thread.cpp.o
+ /home/gbk/sylar/sylar/db/fox_thread.cpp
+ /home/gbk/sylar/sylar/db/fox_thread.h
+ sylar/config.h
+ sylar/log.h
+ sylar/macro.h
+ sylar/mutex.h
+ sylar/noncopyable.h
+ sylar/singleton.h
+ sylar/util.h
 CMakeFiles/sylar.dir/sylar/db/mysql.cpp.o
  /home/gbk/sylar/sylar/db/db.h
  /home/gbk/sylar/sylar/db/mysql.cpp
@@ -641,6 +718,73 @@ CMakeFiles/sylar.dir/sylar/db/mysql.cpp.o
  sylar/noncopyable.h
  sylar/singleton.h
  sylar/util.h
+CMakeFiles/sylar.dir/sylar/db/redis.cpp.o
+ /home/gbk/sylar/sylar/db/redis.cpp
+ /home/gbk/sylar/sylar/db/redis.h
+ sylar/address.h
+ sylar/bytearray.h
+ sylar/config.h
+ sylar/daemon.h
+ sylar/db/fox_thread.h
+ sylar/endian.h
+ sylar/env.h
+ sylar/fd_manager.h
+ sylar/fiber.h
+ sylar/hook.h
+ sylar/http/http-parser/http_parser.h
+ sylar/http/http.h
+ sylar/http/http_connection.h
+ sylar/http/http_parser.h
+ sylar/http/http_server.h
+ sylar/http/http_session.h
+ sylar/http/servlet.h
+ sylar/iomanager.h
+ sylar/log.h
+ sylar/macro.h
+ sylar/mutex.h
+ sylar/noncopyable.h
+ sylar/scheduler.h
+ sylar/singleton.h
+ sylar/socket.h
+ sylar/stream.h
+ sylar/streams/socket_stream.h
+ sylar/sylar.h
+ sylar/tcp_server.h
+ sylar/thread.h
+ sylar/timer.h
+ sylar/uri.h
+ sylar/util.h
+ sylar/util/hash_util.h
+ sylar/util/json_util.h
+CMakeFiles/sylar.dir/sylar/email/email.cpp.o
+ /home/gbk/sylar/sylar/email/email.cpp
+ /home/gbk/sylar/sylar/email/email.h
+ sylar/log.h
+ sylar/mutex.h
+ sylar/noncopyable.h
+ sylar/singleton.h
+ sylar/util.h
+ sylar/util/hash_util.h
+CMakeFiles/sylar.dir/sylar/email/smtp.cpp.o
+ /home/gbk/sylar/sylar/email/email.h
+ /home/gbk/sylar/sylar/email/smtp.cpp
+ /home/gbk/sylar/sylar/email/smtp.h
+ sylar/address.h
+ sylar/bytearray.h
+ sylar/fiber.h
+ sylar/iomanager.h
+ sylar/log.h
+ sylar/mutex.h
+ sylar/noncopyable.h
+ sylar/scheduler.h
+ sylar/singleton.h
+ sylar/socket.h
+ sylar/stream.h
+ sylar/streams/socket_stream.h
+ sylar/thread.h
+ sylar/timer.h
+ sylar/util.h
+ sylar/util/hash_util.h
 CMakeFiles/sylar.dir/sylar/env.cpp.o
  /home/gbk/sylar/sylar/config.h
  /home/gbk/sylar/sylar/env.cpp
@@ -850,6 +994,7 @@ CMakeFiles/sylar.dir/sylar/mq/MQConsumer.cpp.o
  sylar/timer.h
  sylar/uri.h
  sylar/util.h
+ sylar/util/hash_util.h
  sylar/util/json_util.h
 CMakeFiles/sylar.dir/sylar/mq/MQManager.cpp.o
  /home/gbk/sylar/sylar/mq/MQManager.cpp
@@ -964,6 +1109,9 @@ CMakeFiles/sylar.dir/sylar/util.cpp.o
  /home/gbk/sylar/sylar/thread.h
  /home/gbk/sylar/sylar/util.cpp
  /home/gbk/sylar/sylar/util.h
+CMakeFiles/sylar.dir/sylar/util/hash_util.cpp.o
+ /home/gbk/sylar/sylar/util/hash_util.cpp
+ /home/gbk/sylar/sylar/util/hash_util.h
 CMakeFiles/sylar.dir/sylar/util/json_util.cpp.o
  /home/gbk/sylar/sylar/util/json_util.cpp
  /home/gbk/sylar/sylar/util/json_util.h

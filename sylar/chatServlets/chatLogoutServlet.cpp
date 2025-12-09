@@ -1,6 +1,7 @@
 #include "chatLogoutServlet.h"
 #include "sylar/util/json_util.h"
 #include "sylar/db/mysql.h"
+#include "sylar/db/redis.h"
 #include "sylar/log.h"
 
 static Logger::ptr g_logger = SYLAR_LOG_NAME("system");
@@ -18,20 +19,26 @@ int32_t http::ChatLogoutServlet::handle(HttpRequest::ptr request,
         // 1. 从 Cookie 中获取认证凭证 (authorId)
         std::string authorid = request->getCookie("authorid");
         if (!authorid.empty()){
-            // 2. 加锁清理会话状态
+            // 2. 清理会话状态
+            auto redis = RedisMgr::GetInstance()->get("cache");
             int userId = -1;
-            {
-                MutexType::Lock lock(m_server->m_mutexForAuthorStore);
-                // 查找会话信息
-                auto it = m_server->m_authorStore.find(authorid);
-                if(it != m_server->m_authorStore.end()){
-                    int userId = it->second.user_id;
-                    // 删除登录状态
-                    m_server->m_authorStore.erase(it);
-                    m_server->m_onlineUserIndex.erase(userId);
-                    SYLAR_LOG_INFO(g_logger) << "User logged out. userId=" << userId 
-                                         << ", authorId=" << authorid;
+            if (redis) {
+                std::string key = "session:" + authorid;
+                auto reply = redis->cmd("GET %s", key.c_str());
+                if (reply && reply->type == REDIS_REPLY_STRING) {
+                    try {
+                        userId = std::stoi(reply->str);
+                    } catch (...) {
+                        SYLAR_LOG_ERROR(g_logger) << "Invalid userId in Redis: " << reply->str;
+                    }
                 }
+
+                // 删除 Redis 中的 Session Key (核心登出动作)
+                redis->cmd("DEL %s", key.c_str());
+                redis->cmd("DEL login_user:%d", userId);
+                
+                SYLAR_LOG_INFO(g_logger) << "User logged out via Redis. authorId=" << authorid 
+                                         << ", userId=" << userId;
             }
             /*
             优化：在退出后清理内存中的对话上下文，在历史会话加载中重新加载更新

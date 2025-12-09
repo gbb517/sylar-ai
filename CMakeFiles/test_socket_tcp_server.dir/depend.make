@@ -34,4 +34,6 @@ CMakeFiles/test_socket_tcp_server.dir/tests/test_socket_tcp_server.cc.o: sylar/t
 CMakeFiles/test_socket_tcp_server.dir/tests/test_socket_tcp_server.cc.o: sylar/timer.h
 CMakeFiles/test_socket_tcp_server.dir/tests/test_socket_tcp_server.cc.o: sylar/uri.h
 CMakeFiles/test_socket_tcp_server.dir/tests/test_socket_tcp_server.cc.o: sylar/util.h
+CMakeFiles/test_socket_tcp_server.dir/tests/test_socket_tcp_server.cc.o: sylar/util/hash_util.h
+CMakeFiles/test_socket_tcp_server.dir/tests/test_socket_tcp_server.cc.o: sylar/util/json_util.h
 

@@ -1,6 +1,7 @@
 #include "sylar/chatServer.h"
 #include "sylar/log.h"
 #include "sylar/db/mysql.h"
+#include "sylar/db/redis.h"
 #include "sylar/env.h"
 
 #include "chatServlets/aiMenuServlet.h"
@@ -16,6 +17,7 @@
 #include "chatServlets/chatSpeechServlet.h"
 #include "chatServlets/chatDeleteSessionServlet.h"
 #include "chatServlets/chatRecognitionServlet.h"
+#include "chatServlets/chatVerifyCodeServlet.h"
 
 
 static Logger::ptr g_logger = SYLAR_LOG_NAME("system");
@@ -50,6 +52,7 @@ void ChatServer::initializeServlet(){
     dispatch->addServlet("/login", std::make_shared<http::ChatLoginServlet>(this));
     dispatch->addServlet("/menu", std::make_shared<http::AIMenuServlet>(this, EnvMgr::GetInstance()->getConfigPath()));
     dispatch->addServlet("/register", std::make_shared<http::ChatRegisterServlet>(this));
+    dispatch->addServlet("/register/send_verify_code", std::make_shared<http::ChatVerifyCodeServlet>(this));
     dispatch->addServlet("/user/logout", std::make_shared<http::ChatLogoutServlet>(this));
 
     dispatch->addServlet("/chat", std::make_shared<http::ChatServlet>(this, EnvMgr::GetInstance()->getConfigPath()));
@@ -106,9 +109,97 @@ void ChatServer::loadChatHistoryFromDB(){
     SYLAR_LOG_INFO(g_logger) << "Loaded " << count << " chat messages from database.";
 }
 
+void ChatServer::loadSessionsFromDB(int userid){
+    SYLAR_LOG_INFO(g_logger) << "Loading chat history from database...";
+
+    // 从数据库查询该对话的所有历史消息
+    auto db = MySQLMgr::GetInstance()->get("aichat");
+    if (!db) {
+        SYLAR_LOG_ERROR(g_logger) << "Failed to get MySQL connection for history loading.";
+        // 加载失败，返回一个空的 AIHelper，保证对话可以继续
+        return ;
+    }
+
+    // 使用预处理语句查询
+    auto res = db->queryStmt("SELECT id, username, session_id, is_user, content, ts, modelType FROM chat_message WHERE id = ? ORDER BY ts ASC", 
+                            userid);
+    if (!res) {
+        SYLAR_LOG_ERROR(g_logger) << "Query chat history failed: " << db->getErrStr();
+        return ;
+    }
+
+    // 遍历结果集，恢复 AIHelper 的 messages 状态
+    // 临时变量存储
+    std::map<std::string, AIHelper::ptr> tempSessions;
+    int count = 0;
+    while(res->next()){
+        int64_t userid = res->getInt64(0);
+        std::string username = res->getString(1);
+        std::string sessionid = res->getString(2);
+        // int8_t is_user = res->getInt8(3);
+        std::string content = res->getString(4);
+        int64_t ts = res->getInt64(5);
+        std::string modelType = res->getString(6);
+
+        SYLAR_LOG_INFO(g_logger) << count << "th [" << userid << "]-[ " << sessionid << "]: " << content;
+
+        // 获取用户的会话记录--将dp数据更新到map中
+        if(tempSessions.find(sessionid) == tempSessions.end()){
+            auto helper = std::make_shared<AIHelper>();
+            // if(!modelType.empty()) helper->strategy->getModel(); // 恢复模型类型
+            tempSessions[sessionid] = helper;
+        }
+        tempSessions[sessionid]->restoreMessage(content, ts);
+        count++;
+    }
+    // 批量写入全局内存 (只加一次锁)
+    {
+        MutexType::Lock lock(m_mutexForChatInfomation);
+        auto& userGlobalSessions = m_chatInfomation[userid];
+        for(auto& pair : tempSessions){
+            const std::string& sid = pair.first;
+            AIHelper::ptr newHelper = pair.second;
+
+            // 策略：如果内存里已经有了（可能在查询数据库期间用户发起了新对话），
+            // 我们选择保留内存里的（通常内存是最新的），或者做合并。
+            // 这里简单处理：如果内存没有，才放入。
+            if(userGlobalSessions.find(sid) == userGlobalSessions.end()){
+                userGlobalSessions[sid] = newHelper;
+            } else {
+                // 如果内存已有，可能需要合并消息，或者直接跳过
+                // userGlobalSessions[sid]->merge(newHelper); 
+                SYLAR_LOG_WARN(g_logger) << "Session " << sid << " already exists in memory, skipping DB load.";
+            }
+        }
+    }
+    SYLAR_LOG_INFO(g_logger) << "Loaded " << count << " chat messages from database to userid = " << userid;
+}
+
 ChatServer::UserAuthorInfo ChatServer::getAuthorStore(std::string& authorid){
-    MutexType::Lock lock(m_mutexForAuthorStore);
-    return m_authorStore.find(authorid) != m_authorStore.end() ? m_authorStore[authorid] : UserAuthorInfo(-1, "", false);
+    ChatServer::UserAuthorInfo info;
+    info.isLoggedIn = false; // 默认未登录
+    if(authorid.empty()) return info;
+
+    // 1. 连接 Redis
+    auto redis = RedisMgr::GetInstance()->get("cache");
+    if(!redis) return info;
+
+    // 2. 查询 Redis
+    // GET session:{authorid}
+    std::string key = "session:" + authorid;
+    auto reply = redis->cmd("GET %s", key.c_str());
+
+    // 3. 判断结果
+    if (reply && reply->type == REDIS_REPLY_STRING) {
+        // 查到了，说明 Session 有效
+        info.isLoggedIn = true;
+        info.user_id = std::stoi(reply->str); // Value 是 userId
+
+        // 自动续期优化
+        redis->cmd("EXPIRE %s %d", key.c_str(), 3600);
+    } 
+    
+    return info;
 }
 
 // 返回用户该模型下的 最新历史对话，在历史对话加载操作中存入m_chatInfomation
@@ -145,4 +236,24 @@ AIHelper::ptr ChatServer::loadHistoryForSession(int userId, std::string& session
                              << " messages for userId=" << userId << ", sessionId=" << sessionId;
 
     return aiHelper;
+}
+
+std::string ChatServer::getUsername(int userid){
+    // 数据库连接池和预处理语句 查询
+    auto db = MySQLMgr::GetInstance()->get("aichat");
+    if(!db){
+        SYLAR_LOG_ERROR(g_logger) << "Failed to get MySQL connection";
+        return nullptr;
+    }
+    // 使用预处理语句防止 SQL 注入
+    auto res = db->queryStmt("SELECT username FROM users WHERE id = ?", userid);
+    if(!res){
+        SYLAR_LOG_ERROR(g_logger) << "Query failed: " << db->getErrStr();
+        return nullptr;
+    }
+
+    if(res->next()){
+        return res->getString(0);
+    }
+    return nullptr; // 没有匹配的用户
 }

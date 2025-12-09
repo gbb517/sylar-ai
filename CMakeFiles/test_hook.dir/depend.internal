@@ -35,3 +35,5 @@ CMakeFiles/test_hook.dir/tests/test_hook.cc.o
  sylar/timer.h
  sylar/uri.h
  sylar/util.h
+ sylar/util/hash_util.h
+ sylar/util/json_util.h

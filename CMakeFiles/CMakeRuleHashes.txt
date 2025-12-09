@@ -1,0 +1,2 @@
+# Hashes of file build rules.
+2fca1f1ed9b3296378ba2da07abdae39 sylar/verify/message.pb.cc

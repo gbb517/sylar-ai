@@ -1,12 +1,14 @@
 #include "sylar/sylar.h"
 #include "sylar/chatServer.h"
 #include "sylar/mq/MQConsumer.h"
+#include "sylar/db/fox_thread.h"
 #include <string>
 
 static Logger::ptr g_logger = SYLAR_LOG_ROOT();
 IOManager::ptr worker;
 static ConfigVar<int>::ptr g_server_port = Config::Lookup<int>("chatserver.port", 8881, "ChatServer Port");
-
+static std::string mq_host = Config::Lookup<std::string>("mq.host", "localhost", "RabbitMQ Host")->getValue();
+static std::string mq_queue = Config::Lookup<std::string>("mq.queue_name", "sql_queue", "SQL Queue Name")->getValue();
 void run_server(){
     SYLAR_LOG_INFO(g_logger) << "Server main coroutine starts.";
 
@@ -37,15 +39,17 @@ int main(int argc, char** argv){
 
     g_logger->addAppender(FileLogAppender::ptr(new FileLogAppender("./aichat_log.txt")));
 
+    // FoxThread 初始化
+    FoxThreadMgr::GetInstance()->init();
+    FoxThreadMgr::GetInstance()->start();
+
     // 2. 创建 IOManager, 用于accept 和 io业务逻辑
     IOManager iom(1);
-    worker.reset(new IOManager(4, false));
+    worker.reset(new IOManager(8, false));
 
     // 3. 初始化消费者
-    IOManager::ptr mqiom(new IOManager(1, false));
+    IOManager::ptr mqiom(new IOManager(2, false));
     // int mq_consumer_threads = Config::Lookup<int>("mq.consumer_threads", 2, "MQ Consumer Threads")->getValue();
-    std::string mq_host = Config::Lookup<std::string>("mq.host", "localhost", "RabbitMQ Host")->getValue();
-    std::string mq_queue = Config::Lookup<std::string>("mq.queue_name", "sql_queue", "SQL Queue Name")->getValue();
     MQConsumer::ptr mq_consumer = std::make_shared<MQConsumer>(mq_host, mq_queue, 1);
     mq_consumer->start(mqiom);
 

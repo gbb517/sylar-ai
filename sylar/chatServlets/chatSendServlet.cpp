@@ -40,7 +40,6 @@ int32_t http::ChatSendServlet::handle(http::HttpRequest::ptr request,
         auto session_userinfo = m_server->getAuthorStore(authorId);
         if(session_userinfo.user_id != -1){
             userid = session_userinfo.user_id;
-            username = session_userinfo.username;
             isloggedin = session_userinfo.isLoggedIn;
         }
         // 3. 检查登录状态

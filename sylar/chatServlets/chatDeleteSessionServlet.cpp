@@ -25,7 +25,6 @@ int32_t http::ChatDeleteSessionServlet::handle(HttpRequest::ptr request,
             throw std::runtime_error("Unauthorized: Invalid session.");
         }
         int userid = userinfo.user_id;
-        std::string username = userinfo.username;
 
         // 2. 解析请求体获取 sessionId
         std::string sessionId;

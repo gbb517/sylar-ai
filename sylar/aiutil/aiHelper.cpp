@@ -460,3 +460,22 @@ void AIHelper::pushDeleteMessageToMysql(int userid, const std::string& sessionid
     
     MQMgr::GetInstance()->publish("sql_queue", message_body);
 }
+
+std::string AIHelper::getModelType() const{
+    if(strategy){
+        std::string mode_type = strategy->getModel();
+        if(mode_type == "qwen-plus") {
+            return "阿里百炼";
+        } 
+        else if(mode_type == "doubao-seed-1-6-thinking-250715"){
+            return "豆包";
+        }
+        else if(mode_type == "qwen-plus-RAG"){
+            return "阿里百炼RAG";
+        }
+        else if(mode_type == "qwen-plus-Mcp"){
+            return "阿里百炼Mcp";
+        }
+    }
+    return "阿里百炼";
+}

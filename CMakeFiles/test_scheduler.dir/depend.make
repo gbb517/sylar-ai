@@ -34,4 +34,6 @@ CMakeFiles/test_scheduler.dir/tests/test_scheduler.cc.o: sylar/thread.h
 CMakeFiles/test_scheduler.dir/tests/test_scheduler.cc.o: sylar/timer.h
 CMakeFiles/test_scheduler.dir/tests/test_scheduler.cc.o: sylar/uri.h
 CMakeFiles/test_scheduler.dir/tests/test_scheduler.cc.o: sylar/util.h
+CMakeFiles/test_scheduler.dir/tests/test_scheduler.cc.o: sylar/util/hash_util.h
+CMakeFiles/test_scheduler.dir/tests/test_scheduler.cc.o: sylar/util/json_util.h
 

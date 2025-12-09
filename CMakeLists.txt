@@ -27,12 +27,42 @@ if(Boost_FOUND)
     include_directories(${Boost_INCLUDE_DIRS})
 endif()
 
+# find_package(Protobuf REQUIRED)
+# find_package(gRPC REQUIRED)
+# if(NOT _GRPC_CPP_PLUGIN_EXECUTABLE)
+#     find_program(_GRPC_CPP_PLUGIN_EXECUTABLE grpc_cpp_plugin)
+# endif()
+
+# set(PROTO_FILE "${CMAKE_CURRENT_SOURCE_DIR}/sylar/verify/message.proto")
+# get_filename_component(PROTO_DIR ${PROTO_FILE} DIRECTORY)
+
+# set(PROTO_OUT_DIR "${CMAKE_CURRENT_BINARY_DIR}/sylar/verify")
+
+# set(PROTO_srcs "${PROTO_OUT_DIR}/message.pb.cc")
+# set(PROTO_hdrs "${PROTO_OUT_DIR}/message.pb.h")
+# set(GRPC_srcs "${PROTO_OUT_DIR}/message.grpc.pb.cc")
+# set(GRPC_hdrs "${PROTO_OUT_DIR}/message.grpc.pb.h")
+
+# # 添加生成命令
+# add_custom_command(
+#     OUTPUT "${PROTO_srcs}" "${PROTO_hdrs}" "${GRPC_srcs}" "${GRPC_hdrs}"
+#     COMMAND ${Protobuf_PROTOC_EXECUTABLE}
+#     ARGS --grpc_out "${PROTO_OUT_DIR}"
+#          --cpp_out "${PROTO_OUT_DIR}"
+#          -I "${PROTO_DIR}"  # -I 指定 import 路径，通常是 proto 文件所在目录
+#          --plugin=protoc-gen-grpc=${_GRPC_CPP_PLUGIN_EXECUTABLE}
+#          "${PROTO_FILE}"
+#     DEPENDS "${PROTO_FILE}"
+#     COMMENT "Running C++ protocol buffer compiler on ${PROTO_FILE}"
+# )
+# include_directories(${PROTO_OUT_DIR})
+
 # find_package(MySQL REQUIRED)
 # if(MYSQL_FOUND)
 #     include_directories(${MYSQL_INCLUDE_DIR})
 # endif()
-include_directories(/usr/include/mysql)
 
+include_directories(/usr/include/mysql)
 
 set(LIB_SRC
     sylar/log.cpp
@@ -64,9 +94,17 @@ set(LIB_SRC
     sylar/daemon.cpp 
     sylar/chatServer.cpp
     sylar/db/mysql.cpp
+    sylar/db/redis.cpp
+    sylar/db/fox_thread.cpp
     sylar/mq/MQManager.cpp
     sylar/mq/MQConsumer.cpp
     sylar/util/json_util.cpp
+    sylar/util/hash_util.cpp
+    sylar/email/email.cpp
+    sylar/email/smtp.cpp
+    # sylar/verify/verifyGrpcClient.cpp
+    # ${PROTO_srcs}
+    # ${GRPC_srcs}
     # aiutil
     sylar/aiutil/aiConfig.cpp
     sylar/aiutil/aiFactory.cpp
@@ -75,6 +113,7 @@ set(LIB_SRC
     sylar/aiutil/aiSpeechProcessor.cpp
     sylar/aiutil/aiStrategy.cpp
     sylar/aiutil/aiToolRegistry.cpp
+    sylar/aiutil/aiEmail.cpp
     # chatServlets
     sylar/chatServlets/aiMenuServlet.cpp
     sylar/chatServlets/chatCreateAndSendServlet.cpp
@@ -83,6 +122,7 @@ set(LIB_SRC
     sylar/chatServlets/chatLoginServlet.cpp
     sylar/chatServlets/chatLogoutServlet.cpp
     sylar/chatServlets/chatRegisterServlet.cpp
+    sylar/chatServlets/chatVerifyCodeServlet.cpp
     sylar/chatServlets/chatSendServlet.cpp
     sylar/chatServlets/chatServlet.cpp
     sylar/chatServlets/chatSessionsServlet.cpp
@@ -96,8 +136,6 @@ force_redefine_file_macro_for_sources(sylar)
 
 set(LIBS
     sylar
-    pthread
-    dl
     yaml-cpp
     mysqlclient
     rabbitmq
@@ -105,6 +143,9 @@ set(LIBS
     jsoncpp
     ssl
     crypto
+    pthread
+    hiredis_vip
+    event
 )
 
 if(BUILD_TEST)
@@ -132,7 +173,9 @@ if(BUILD_TEST)
     sylar_add_executable(test_daemon "tests/test_daemon.cc" sylar "${LIBS}")
     sylar_add_executable(ab_http_server "sample/ab_http_server.cc" sylar "${LIBS}")
     sylar_add_executable(test_mysql "tests/test_mysql.cc" sylar "${LIBS}")
+    sylar_add_executable(test_email "tests/test_email.cc" sylar "${LIBS}")
     sylar_add_executable(aichat "sylar/main.cpp" sylar "${LIBS}")
+    sylar_add_executable(test_redis "sylar/verify/testredis.cpp" sylar "${LIBS}")
 endif()
 
 set(EXECUTABLE_OUTPUT_PATH ${PROJECT_SOURCE_DIR}/bin)

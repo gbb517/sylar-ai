@@ -34,4 +34,6 @@ CMakeFiles/ab_http_server.dir/sample/ab_http_server.cc.o: sylar/thread.h
 CMakeFiles/ab_http_server.dir/sample/ab_http_server.cc.o: sylar/timer.h
 CMakeFiles/ab_http_server.dir/sample/ab_http_server.cc.o: sylar/uri.h
 CMakeFiles/ab_http_server.dir/sample/ab_http_server.cc.o: sylar/util.h
+CMakeFiles/ab_http_server.dir/sample/ab_http_server.cc.o: sylar/util/hash_util.h
+CMakeFiles/ab_http_server.dir/sample/ab_http_server.cc.o: sylar/util/json_util.h
 

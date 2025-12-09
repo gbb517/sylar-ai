@@ -37,3 +37,5 @@ CMakeFiles/test_mysql.dir/tests/test_mysql.cc.o
  sylar/timer.h
  sylar/uri.h
  sylar/util.h
+ sylar/util/hash_util.h
+ sylar/util/json_util.h

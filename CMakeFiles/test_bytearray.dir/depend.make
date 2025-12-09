@@ -34,4 +34,6 @@ CMakeFiles/test_bytearray.dir/tests/test_bytearray.cc.o: sylar/thread.h
 CMakeFiles/test_bytearray.dir/tests/test_bytearray.cc.o: sylar/timer.h
 CMakeFiles/test_bytearray.dir/tests/test_bytearray.cc.o: sylar/uri.h
 CMakeFiles/test_bytearray.dir/tests/test_bytearray.cc.o: sylar/util.h
+CMakeFiles/test_bytearray.dir/tests/test_bytearray.cc.o: sylar/util/hash_util.h
+CMakeFiles/test_bytearray.dir/tests/test_bytearray.cc.o: sylar/util/json_util.h
 

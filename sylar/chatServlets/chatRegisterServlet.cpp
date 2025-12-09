@@ -2,6 +2,7 @@
 #include "sylar/util/json_util.h"
 #include "sylar/log.h"
 #include "sylar/db/mysql.h"
+#include "sylar/db/redis.h"
 
 static Logger::ptr g_logger = SYLAR_LOG_NAME("system");
 
@@ -13,7 +14,8 @@ int32_t http::ChatRegisterServlet::handle(HttpRequest::ptr request,
                                         HttpResponse::ptr response,
                                         HttpSession::ptr session){
     response->setHeader("Content-Type", "application/json");             
-    
+    Json::Value respJson;
+
     try{
         // 1. 解析和验证请求 
         std::string body = request->getBody();
@@ -24,35 +26,69 @@ int32_t http::ChatRegisterServlet::handle(HttpRequest::ptr request,
         if (!JsonUtil::FromString(parsed_body, body)) {
             throw std::invalid_argument("Failed to parse JSON body.");
         }
-        // 获取用户名 密码 
+        // 获取用户名 密码 验证码比对
         std::string username = JsonUtil::GetString(parsed_body, "username");
         std::string password = JsonUtil::GetString(parsed_body, "password");
-        if (username.empty() || password.empty()) {
-            throw std::invalid_argument("'username' and 'password' are required.");
+        std::string email = JsonUtil::GetString(parsed_body, "email");
+        std::string code = JsonUtil::GetString(parsed_body, "code");
+        if (username.empty() || email.empty() || code.empty() || password.empty()) {
+            throw std::invalid_argument("Params missing");
         }
+
+        // 校验验证码 
+        auto redis = RedisMgr::GetInstance()->get("cache");
+        if (!redis) {
+            throw std::runtime_error("Redis connect error");
+        }
+        std::string redisKey = "verify_code:" + email;
+        auto reply = redis->cmd("GET %s", redisKey.c_str());
+
+        // errer1：验证码过期或不存在 (GET 返回 NIL)
+        if (!reply || reply->type == REDIS_REPLY_NIL) {
+            respJson["message"] = "验证码无效或已过期，请重新获取";
+            response->setBody(JsonUtil::ToString(respJson));
+            return 0;
+        }
+
+        // errer2: 验证码错误
+        std::string realCode = reply->str;
+        if (realCode != code) {
+            respJson["message"] = "验证码错误";
+            response->setBody(JsonUtil::ToString(respJson));
+            return 0;
+        }
+
+        // 检验正常，除 Redis 中的验证码 (防止重复使用)
+        redis->cmd("DEL %s", redisKey.c_str());
+
         // 2. 注册新用户
         int userId = insertUser(username, password);
         if (userId > 0) {
             // --- 注册成功 ---
-            Json::Value successResp;
-            successResp["status"] = "success";
-            successResp["message"] = "Register successful";
-            successResp["userId"] = userId;
-            
+            respJson["success"] = true;
+            respJson["message"] = "Register successful";
+            respJson["userId"] = userId;
+            SYLAR_LOG_INFO(g_logger) << "Register successful OK";
+
             response->setStatus(HttpStatus::OK); // 200 OK
-            response->setBody(JsonUtil::ToString(successResp));
+            response->setBody(JsonUtil::ToString(respJson));
+            
         } else if(userId == -1) {
             // --- 用户名已存在 ---
-            Json::Value failureResp;
-            failureResp["status"] = "error";
-            failureResp["message"] = "Username already exists";
+            respJson["success"] = false;
+            respJson["message"] = "Username already exists";
+
+            SYLAR_LOG_INFO(g_logger) << "Username already exists CONFLICT";
             
             response->setStatus(HttpStatus::CONFLICT); // 409 Conflict 是更语义化的状态码
-            response->setBody(JsonUtil::ToString(failureResp));
+            response->setBody(JsonUtil::ToString(respJson));
         } else {
             // --- 其他数据库错误 ---
+            
             throw std::runtime_error("Database operation failed during registration.");
         }
+        
+            
     } catch (const std::exception& e) {
         // --- 统一异常处理 ---
         SYLAR_LOG_ERROR(g_logger) << "Exception in ChatRegisterServlet: " << e.what();

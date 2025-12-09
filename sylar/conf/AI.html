@@ -1,341 +1,493 @@
 <!DOCTYPE html>
-<html lang="zh">
+<html lang="zh-CN">
 <head>
     <meta charset="UTF-8">
-    <title>AI 聊天助手</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Chat - Nexus Style</title>
+    <!-- 引入 FontAwesome 图标库 -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <!-- 引入 Markdown 解析库 -->
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/dompurify@3.0.0/dist/purify.min.js"></script>
+
     <style>
-        /* 全局样式 */
-        * {
-            box-sizing: border-box;
+        :root {
+            --sidebar-bg: #f9fafb;
+            --main-bg: #ffffff;
+            --border-color: #e5e7eb;
+            --text-primary: #111827;
+            --text-secondary: #6b7280;
+            --accent-blue: #2563eb;
+            --user-bubble-bg: #e7f8ea; 
+            --input-bg: #f3f4f6;
+            --hover-bg: #e5e7eb;
         }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; outline: none; }
 
         body {
-            font-family: "Microsoft YaHei", Arial, sans-serif;
-            margin: 0;
-            padding: 0;
-            display: flex;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
             height: 100vh;
-            background: linear-gradient(135deg, #1f1c2c, #928dab);
-            color: #fff;
+            display: flex;
+            color: var(--text-primary);
+            overflow: hidden;
+            background-color: var(--main-bg);
         }
 
-        /* 左侧会话列表 */
-        .session-list {
-            width: 240px;
+        /* --- 左侧侧边栏 --- */
+        .sidebar {
+            width: 260px;
+            background-color: var(--sidebar-bg);
+            border-right: 1px solid var(--border-color);
             display: flex;
             flex-direction: column;
-            background: rgba(0,0,0,0.4);
-            backdrop-filter: blur(6px);
-            border-right: 1px solid rgba(255,255,255,0.2);
-            overflow: hidden;
+            padding: 16px;
+            flex-shrink: 0;
         }
 
-        .session-list-header {
-            padding: 15px;
-            text-align: center;
-            font-weight: bold;
-            background: rgba(0,0,0,0.3);
-            border-bottom: 1px solid rgba(255,255,255,0.2);
+        .logo {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--text-primary);
         }
-
-        .new-chat-btn {
-            width: 100%;
-            padding: 8px 0;
-            margin-top: 10px;
-            cursor: pointer;
-            background: #00c3ff;
+        .logo-icon {
+            background: #000;
             color: #fff;
-            border: none;
-            border-radius: 8px;
+            width: 24px;
+            height: 24px;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
             font-size: 14px;
-            font-weight: bold;
-            box-shadow: 0 0 8px #00c3ff;
-            transition: all 0.3s;
         }
 
-            .new-chat-btn:hover {
-                background: #00e1ff;
-                box-shadow: 0 0 15px #00e1ff;
-                transform: scale(1.05);
-            }
+        /* 新建对话按钮 */
+        .new-chat-btn {
+            background: #fff;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 10px 12px;
+            text-align: left;
+            cursor: pointer;
+            color: var(--text-primary);
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+            margin-bottom: 20px;
+            transition: all 0.2s;
+        }
+        .new-chat-btn:hover { background: var(--hover-bg); }
 
-        .session-list ul {
-            list-style: none;
-            padding: 0;
-            margin: 0;
+        /* 设置组 (模型选择) */
+        .settings-group { margin-bottom: 20px; }
+        .settings-label {
+            font-size: 12px;
+            color: var(--text-secondary);
+            margin-bottom: 8px;
+            display: block;
+            font-weight: 600;
+        }
+
+        select#modelType {
+            width: 100%;
+            padding: 8px 12px;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            background: #fff;
+            color: var(--text-primary);
+            font-size: 14px;
+            cursor: pointer;
+            appearance: none;
+            background-image: url("data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22292.4%22%20height%3D%22292.4%22%3E%3Cpath%20fill%3D%22%236b7280%22%20d%3D%22M287%2069.4a17.6%2017.6%200%200%200-13-5.4H18.4c-5%200-9.3%201.8-12.9%205.4A17.6%2017.6%200%200%200%200%2082.2c0%205%201.8%209.3%205.4%2012.9l128%20127.9c3.6%203.6%207.8%205.4%2012.8%205.4s9.2-1.8%2012.8-5.4L287%2095c3.5-3.5%205.4-7.8%205.4-12.8%200-5-1.9-9.2-5.5-12.8z%22%2F%3E%3C%2Fsvg%3E");
+            background-repeat: no-repeat;
+            background-position: right .7em top 50%;
+            background-size: .65em auto;
+        }
+
+        /* 会话列表 */
+        .session-list-container {
             flex: 1;
             overflow-y: auto;
+            margin-bottom: 10px;
         }
-
-        .session-list li {
-            padding: 12px 15px;
+        ul#sessionList {
+            list-style: none;
+            padding: 0;
+        }
+        ul#sessionList li {
+            padding: 10px;
+            border-radius: 6px;
+            font-size: 14px;
+            color: var(--text-primary);
             cursor: pointer;
-            border-bottom: 1px solid rgba(255,255,255,0.1);
-            transition: background 0.2s;
-
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
             display: flex;
-            justify-content: space-between; /* 文字靠左，按钮靠右 */
+            justify-content: space-between;
             align-items: center;
+            transition: background 0.2s;
+        }
+        ul#sessionList li:hover { background-color: var(--hover-bg); }
+        ul#sessionList li.active {
+            background-color: #e5e7eb;
+            font-weight: 600;
+        }
+        ul#sessionList li span {
+            overflow: hidden;
+            text-overflow: ellipsis;
         }
 
-        .session-list li.active {
-            background: #00c3ff;
-            color: #fff;
-            font-weight: 500;
-            box-shadow: 0 0 8px #00c3ff;
-        }
-
-        .session-list li:hover {
-            background: rgba(0,195,255,0.2);
-        }
-
-        /* 新增删除按钮样式 */
+        /* 删除按钮 */
         .delete-btn {
             background: transparent;
             border: none;
-            color: rgba(255, 255, 255, 0.4);
-            font-size: 16px;
-            font-weight: bold;
+            color: #9ca3af;
+            font-size: 14px;
             cursor: pointer;
-            padding: 0 5px;
-            margin-left: 10px;
+            padding: 4px;
             border-radius: 4px;
-            transition: all 0.2s;
-            line-height: 1;
+            display: none; /* 默认隐藏，hover显示 */
         }
+        ul#sessionList li:hover .delete-btn { display: block; }
+        .delete-btn:hover { color: #ef4444; background: #fee2e2; }
 
-        .delete-btn:hover {
-            color: #ff4d4d; /* 悬停变红 */
-            background: rgba(255, 77, 77, 0.1);
-            transform: scale(1.1);
-        }
-        /* 右侧聊天区 */
-        .chat-section {
-            flex: 1;
-            display: flex;
-            flex-direction: column;
-        }
-
-        .top-bar {
-            padding: 12px 20px;
+        /* 底部同步按钮 */
+        .sync-btn {
+            margin-top: auto;
+            border: 1px solid var(--border-color);
+            background: transparent;
+            color: var(--text-secondary);
+            padding: 8px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 13px;
             display: flex;
             align-items: center;
-            gap: 12px;
-            background: rgba(0,0,0,0.3);
-            backdrop-filter: blur(6px);
-            border-bottom: 1px solid rgba(255,255,255,0.2);
-            z-index: 1;
+            justify-content: center;
+            gap: 6px;
+            transition: all 0.2s;
+        }
+        .sync-btn:hover { background: var(--hover-bg); color: var(--text-primary); }
+
+        /* 清空按钮特有样式 */
+        .clear-btn:hover {
+            background: #fee2e2;
+            color: #ef4444;
+            border-color: #fecaca;
         }
 
-            .top-bar button, .top-bar select {
-                padding: 6px 12px;
-                border: none;
-                border-radius: 8px;
-                cursor: pointer;
-                font-size: 14px;
-                transition: all 0.3s;
-            }
-
-            .top-bar button {
-                background: #00c3ff;
-                color: #fff;
-                font-weight: bold;
-                box-shadow: 0 0 8px #00c3ff;
-            }
-
-                .top-bar button:hover {
-                    background: #00e1ff;
-                    box-shadow: 0 0 15px #00e1ff;
-                    transform: scale(1.05);
-                }
-
-            .top-bar select {
-                background: #fff;
-                color: #111;
-                font-weight: bold;
-            }
-
-        .chat-container {
+        /* --- 右侧主区域 --- */
+        .main-chat {
             flex: 1;
-            overflow-y: auto;
-            padding: 20px;
             display: flex;
             flex-direction: column;
-            gap: 12px;
-            background: rgba(0,0,0,0.2);
-            backdrop-filter: blur(6px);
-        }
-
-        .message {
-            max-width: 70%;
-            padding: 14px 18px;
-            border-radius: 16px;
-            line-height: 1.5;
-            word-wrap: break-word;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.3);
-            animation: fadeIn 0.3s ease;
+            background: var(--main-bg);
             position: relative;
         }
 
-        .user {
-            background: linear-gradient(135deg, #00c3ff, #00e1ff);
-            color: #fff;
-            align-self: flex-end;
-            border-bottom-right-radius: 4px;
+        .chat-header {
+            height: 60px;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            color: var(--text-primary);
+            background: rgba(255,255,255,0.8);
+            backdrop-filter: blur(8px);
+            position: absolute;
+            top: 0;
+            width: 100%;
+            z-index: 10;
         }
 
-        .assistant {
-            background: rgba(255,255,255,0.9);
-            color: #111;
-            align-self: flex-start;
-            border-bottom-left-radius: 4px;
+        /* 模型名称标签样式 */
+        .model-badge {
+            font-size: 12px;
+            font-weight: normal;
+            color: #9ca3af;            /* 修改：浅灰色字体 */
+            background-color: transparent; /* 修改：无背景 */
+            padding: 0;                /* 修改：移除内边距 */
+            border: none;              /* 修改：移除边框 */
+            margin-left: 8px;          /* 与标题拉开距离 */
+            vertical-align: bottom;    /* 微调对齐方式 */
+            transition: all 0.3s;
+        }
+
+        /* 消息容器 */
+        #chat-container {
+            flex: 1;
+            padding: 80px 15% 120px 15%; /* 上下留白适应 Header 和 Input */
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        /* 消息气泡行 */
+        .message {
+            display: flex;
+            gap: 12px;
+            align-items: flex-start;
+            width: 100%;
+            animation: fadeIn 0.3s ease;
+        }
+
+        /* 头像 */
+        .message::before {
+            content: "";
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: "Font Awesome 6 Free";
+            font-weight: 900;
+            font-size: 14px;
+        }
+
+        /* 用户消息 */
+        .message.user {
+            flex-direction: row-reverse; /* 用户在右侧 (可选，如果想保持左侧则去掉这行) */
+        }
+        /* 如果想让用户也在左侧，可以去掉上面的 row-reverse，并调整下面的颜色 */
+        /* Nexus 风格通常是用户在右侧或者都有头像在左侧，这里采用通用的左右区分 */
+        
+        .message.user::before {
+            content: "\f007"; /* User Icon */
+            background: #9ca3af;
+            color: white;
+            display: none; /* 隐藏用户头像，保持简洁，或者显示 */
+        }
+
+        .message.assistant::before {
+            content: "\f544"; /* Robot Icon */
+            background: var(--accent-blue);
+            color: white;
+        }
+
+        /* 气泡内容 */
+        .message .msg-content {
+            max-width: 80%;
+            padding: 12px 16px;
+            border-radius: 12px;
+            font-size: 15px;
+            line-height: 1.6;
+            word-wrap: break-word;
+        }
+
+        /* 用户气泡颜色 */
+        .message.user .msg-content {
+            background-color: var(--user-bubble-bg);
+            color: var(--text-primary);
+            border-radius: 12px 12px 0 12px;
+        }
+
+        /* AI 气泡颜色 */
+        .message.assistant .msg-content {
+            background-color: #fff; /* 透明或白色 */
+            color: var(--text-primary);
+            /* border: 1px solid var(--border-color); */ /* 可选边框 */
+            padding-left: 0; /* 对齐优化 */
+        }
+
+        /* --- 加载动画气泡样式 --- */
+
+        /* 1. 加载指示器容器：背景透明，依靠外层 msg-content 提供气泡背景 */
+        .typing-indicator {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 4px 8px; /* 稍微调整内边距 */
+            min-height: 24px;
+        }
+
+        /* 2. 三个圆点 */
+        .typing-dot {
+            width: 8px;
+            height: 8px;
+            margin: 0 4px;
+            background-color: #b0b0b0; /* 圆点颜色 */
+            border-radius: 50%;
+            opacity: 0.6;
+            animation: typingBounce 1.4s infinite ease-in-out both;
+        }
+
+        /* 3. 圆点动画延迟，形成波浪效果 */
+        .typing-dot:nth-child(1) { animation-delay: -0.32s; }
+        .typing-dot:nth-child(2) { animation-delay: -0.16s; }
+        .typing-dot:nth-child(3) { animation-delay: 0s; }
+
+        /* 4. 定义跳动动画 */
+        @keyframes typingBounce {
+            0%, 80%, 100% { 
+                transform: scale(0); 
+                opacity: 0.5;
+            }
+            40% { 
+                transform: scale(1); 
+                opacity: 1;
+            }
+        }
+
+        /* TTS 按钮 */
+        .tts-btn {
+            background: transparent;
+            border: none;
+            color: var(--text-secondary);
+            cursor: pointer;
+            font-size: 14px;
+            margin-left: 5px;
+            opacity: 0.5;
+            transition: opacity 0.2s;
+        }
+        .tts-btn:hover { opacity: 1; color: var(--accent-blue); }
+
+        /* --- 底部输入区域 --- */
+        .input-wrapper {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 20px 15%;
+            background: linear-gradient(to bottom, rgba(255,255,255,0), #fff 40%);
+            z-index: 20;
         }
 
         .input-box {
+            background: var(--input-bg);
+            border-radius: 24px; /* 更圆润 */
+            padding: 8px 8px 8px 16px;
             display: flex;
-            padding: 12px 15px;
-            background: rgba(0,0,0,0.3);
-            backdrop-filter: blur(6px);
-            border-top: 1px solid rgba(255,255,255,0.2);
-            gap: 12px;
+            align-items: center;
+            gap: 10px;
+            border: 1px solid transparent;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            transition: all 0.2s;
         }
 
-        textarea {
+        .input-box:focus-within {
+            background: white;
+            border-color: #d1d5db;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+        }
+
+        textarea#question {
             flex: 1;
-            resize: none;
-            border-radius: 10px;
-            padding: 12px;
-            font-size: 14px;
+            border: none;
+            background: transparent;
             outline: none;
-            border: 1px solid rgba(255,255,255,0.3);
-            background: rgba(255,255,255,0.1);
-            color: #fff;
-            transition: all 0.2s;
+            font-size: 15px;
+            resize: none;
+            height: 24px;
+            max-height: 120px;
+            font-family: inherit;
+            color: var(--text-primary);
+            padding: 2px 0;
         }
 
-            textarea:focus {
-                border-color: #00c3ff;
-                box-shadow: 0 0 8px #00c3ff;
-                background: rgba(255,255,255,0.15);
-            }
-
+        /* 发送按钮 */
         button[type="submit"] {
-            background: #00c3ff;
-            color: #fff;
-            font-weight: bold;
-            box-shadow: 0 0 8px #00c3ff;
-        }
-
-        button[type="submit"]:hover {
-            background: #00e1ff;
-            box-shadow: 0 0 15px #00e1ff;
-            transform: scale(1.05);
-        }
-
-        .tts-btn {
-            padding: 6px 10px;
-            border-radius: 8px;
-            font-size: 12px;
-            cursor: pointer;
-            background: #28a745;
-            color: white;
-            border: none;
-            transition: all 0.2s;
-        }
-
-        .tts-btn:hover {
-            background: #1e7e34;
-        }
-
-        /* 基础样式 */
-        .voice-btn {
-            background: #6c757d;
-            color: white;
-            border: none;
+            width: 36px;
+            height: 36px;
             border-radius: 50%;
-            width: 40px;
-            height: 40px;
-            font-size: 20px;
+            border: none;
+            background: var(--accent-blue);
+            color: white;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.2s;
+            font-size: 14px;
+        }
+        button[type="submit"]:hover { background: #1d4ed8; }
+        button[type="submit"]:disabled { background: #9ca3af; cursor: not-allowed; }
+
+        /* 语音按钮样式 */
+        .voice-btn {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: transparent;
+            border: none;
             cursor: pointer;
             display: flex;
             align-items: center;
             justify-content: center;
             transition: all 0.2s;
-            margin-right: 8px;
-            flex-shrink: 0; /* 防止被挤压 */
+            padding: 0;
+            flex-shrink: 0;
+            color: var(--text-secondary);
+            font-size: 0; /* 隐藏文字 */
         }
 
         .voice-btn:hover {
-            background: #5a6268;
+            background: #e5e7eb;
+            color: var(--text-primary);
         }
 
-        /* 录音时的状态 */
+        /* 默认状态：麦克风图标 (用 CSS 画或者 FontAwesome) */
+        .voice-btn::after {
+            content: "\f130"; /* FontAwesome Microphone */
+            font-family: "Font Awesome 6 Free";
+            font-weight: 900;
+            font-size: 16px;
+        }
+
+        /* 录音状态 */
         .voice-btn.recording {
-            background: #dc3545; /* 红色 */
+            background: #dc3545;
+            color: white;
             animation: pulse 1.5s infinite;
         }
-
-        /* 录音时图标变成方形，暗示“停止” */
         .voice-btn.recording::after {
-            content: "■"; /* 停止符号 */
-            font-size: 16px;
-            color: white;
-        }
-        /* 录音时隐藏原本的麦克风图标 */
-        .voice-btn.recording span {
-            display: none;
+            content: "\f04d"; /* FontAwesome Stop (Square) */
         }
 
-        /* 呼吸灯动画 */
         @keyframes pulse {
             0% { box-shadow: 0 0 0 0 rgba(220, 53, 69, 0.7); }
-            70% { box-shadow: 0 0 0 10px rgba(220, 53, 69, 0); }
+            70% { box-shadow: 0 0 0 8px rgba(220, 53, 69, 0); }
             100% { box-shadow: 0 0 0 0 rgba(220, 53, 69, 0); }
         }
 
-        ::-webkit-scrollbar {
-            width: 8px;
-        }
-
-        ::-webkit-scrollbar-thumb {
-            background: rgba(255,255,255,0.3);
-            border-radius: 4px;
-        }
-
-        ::-webkit-scrollbar-thumb:hover {
-            background: rgba(255,255,255,0.5);
-        }
-
         @keyframes fadeIn {
-            from {
-                opacity: 0;
-                transform: translateY(5px);
-            }
-
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
         }
-    </style>
 
-    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/dompurify@3.0.0/dist/purify.min.js"></script>
+        /* Scrollbar 样式 */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-thumb { background: #d1d5db; border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: #9ca3af; }
+
+    </style>
 </head>
 <body>
-    <div class="session-list">
-        <div class="session-list-header">
-            会话列表
-            <button class="new-chat-btn" id="newChatBtn">＋ 新聊天</button>
-        </div>
-        <ul id="sessionList"></ul>
-    </div>
 
-    <div class="chat-section">
-        <div class="top-bar">
-            <button class="back-btn" onclick="window.location.href='/menu'">← 返回</button>
-            <button class="sync-btn" id="sync-history-btn">同步历史数据</button>
-            <label for="modelType">选择模型：</label>
+    <!-- 左侧侧边栏 -->
+    <aside class="sidebar">
+        <div class="logo">
+            <div class="logo-icon">AI</div>
+            AI Chat Assistant
+        </div>
+
+        <button class="new-chat-btn" id="newChatBtn">
+            <i class="fa-solid fa-plus"></i> 新建对话
+        </button>
+
+        <div class="settings-group">
+            <label class="settings-label">选择模型</label>
             <select id="modelType">
                 <option value="1" selected>阿里百炼</option>
                 <option value="2">豆包</option>
@@ -344,17 +496,48 @@
             </select>
         </div>
 
-        <div class="chat-container" id="chat-container"></div>
+        <label class="settings-label">历史会话</label>
+        <div class="session-list-container">
+            <ul id="sessionList">
+                <!-- JS 会在这里插入 li -->
+            </ul>
+        </div>
 
+        <button class="sync-btn" id="sync-history-btn"title="刷新列表">
+            <i class="fa-solid fa-rotate"></i> 同步历史数据
+        </button>
+        <!-- <button class="clear-btn" id="clear-history-btn" title="清空所有记录">
+            <i class="fa-solid fa-trash-can"></i> 清空历史
+        </button> -->
+    </aside>
 
-        <form class="input-box" id="chat-form">
-            <button type="button" id="voice-btn" class="voice-btn" title="点击开始录音"><span>🎤<span></button>
-            
-            <textarea id="question" placeholder="请输入你的问题..." required></textarea>
-            <button type="submit">发送</button>
-        </form>
-    </div>
+    <!-- 右侧主区域 -->
+    <main class="main-chat">
+         <header class="chat-header">
+            AI 智能助手
+            <span id="current-model-badge" class="model-badge">阿里百炼</span>
+        </header>
+        <!-- 对话内容区 -->
+        <div id="chat-container">
+            <!-- JS 会在这里插入 message div -->
+        </div>
 
+        <!-- 底部输入区 -->
+        <div class="input-wrapper">
+            <form class="input-box" id="chat-form">
+                <!-- 语音按钮 -->
+                <button type="button" id="voice-btn" class="voice-btn" title="点击开始录音"></button>
+                
+                <!-- 输入框 -->
+                <textarea id="question" placeholder="发送消息给 AI..." required rows="1"></textarea>
+                
+                <!-- 发送按钮 -->
+                <button type="submit" id="send-btn">
+                    <i class="fa-solid fa-paper-plane"></i>
+                </button>
+            </form>
+        </div>
+    </main>
     <script>
         
         let currentSessionId = "temp", tempSession = false;
@@ -367,6 +550,7 @@
         const modelTypeSelect = document.getElementById('modelType');
         const newChatBtn = document.getElementById('newChatBtn');
         const voiceBtn = document.getElementById('voice-btn');
+        const currentModelBadge = document.getElementById('current-model-badge'); // 获取顶部标签元素
 
         let audioContext = null;
         let processor = null;
@@ -376,6 +560,7 @@
         let countdownTimer = null; // 倒计时定时器
         let maxDurationTimer = null; // 30秒强制停止定时器
         const MAX_SECONDS = 30; // 最大录音时长
+        let isInternalNavigation = false; // 标记是否为内部跳转
 
         voiceBtn.addEventListener('click', () => {
             if (isRecording) {
@@ -474,13 +659,11 @@
         function updateUIState(recording, timeLeft = 0) {
             if (recording) {
                 voiceBtn.classList.add('recording');
-                voiceBtn.textContent = "■"; // 变成停止符号
                 voiceBtn.title = "点击停止录音";
                 questionInput.placeholder = `正在聆听... 剩余 ${timeLeft} 秒`;
                 questionInput.disabled = true; // 录音时禁止打字
             } else {
                 voiceBtn.classList.remove('recording');
-                voiceBtn.textContent = "🎤";
                 voiceBtn.title = "点击开始录音";
                 questionInput.placeholder = "请输入你的问题...";
                 questionInput.disabled = false;
@@ -595,6 +778,42 @@
         }
 
         function clearMessages() { chatContainer.innerHTML = ''; }
+        
+        // --- 加载动画控制 ---
+        let loadingMessageDiv = null; // 用于存储当前的加载气泡
+
+        // 显示加载动画
+        function showLoading() {
+            // 防止重复添加
+            if(loadingMessageDiv) return;
+
+            // 创建外层容器 (复用 AI 消息的布局结构)
+            loadingMessageDiv = document.createElement('div');
+            loadingMessageDiv.className = 'message assistant'; // 使用 AI 消息的类名
+            
+            // 动画 HTML 结构
+            const loadingHTML = `
+                <div class="msg-content">
+                    <div class="typing-indicator">
+                        <div class="typing-dot"></div>
+                        <div class="typing-dot"></div>
+                        <div class="typing-dot"></div>
+                    </div>
+                </div>
+            `;
+            
+            loadingMessageDiv.innerHTML = loadingHTML;
+            chatContainer.appendChild(loadingMessageDiv);
+            chatContainer.scrollTop = chatContainer.scrollHeight; // 滚动到底部
+        }
+
+        // 移除加载动画
+        function removeLoading() {
+            if (loadingMessageDiv) {
+                loadingMessageDiv.remove();
+                loadingMessageDiv = null;
+            }
+        }
 
         function renderSessionList() {
             sessionList.innerHTML = '';
@@ -678,6 +897,10 @@
             }
 
             currentSessionId = String(id); tempSession = false; clearMessages();
+
+            const mName = sessions[id].modelType || "阿里百炼";
+            currentModelBadge.textContent = mName;
+            
             document.querySelectorAll('.session-list li').forEach(li => {
                 li.classList.remove('active');
                 if(li.dataset.id === String(id)) li.classList.add('active');
@@ -763,9 +986,10 @@
         //     }
         //     return fullContent;
         // }
-
+        
         // 页面刷新/关闭时自动登出
         window.addEventListener('beforeunload', function () {
+            if (isInternalNavigation) return; 
             const userId = sessionStorage.getItem('userId');
             if (userId) {
                 const data = new Blob([JSON.stringify({ userId: userId, type: 'refresh', gameType: 0 })],
@@ -779,8 +1003,24 @@
             currentSessionId = 'temp';
             tempSession = true;
             clearMessages();
+
+            // 如果是新会话，顶部显示左侧下拉框当前选中的文本
+            updateBadgeFromSelect();
+
             document.querySelectorAll('.session-list li.active').forEach(li => li.classList.remove('active'));
         }
+
+        function updateBadgeFromSelect() {
+            // 获取下拉框选中的 option 的文本内容 (例如 "豆包")
+            const selectedText = modelTypeSelect.options[modelTypeSelect.selectedIndex].text;
+            currentModelBadge.textContent = selectedText;
+        }
+
+        modelTypeSelect.addEventListener('change', () => {
+            if (tempSession) {
+                updateBadgeFromSelect();
+            }
+        });
 
         newChatBtn.addEventListener('click', startNewChatMode);
 
@@ -801,11 +1041,16 @@
             appendMessage('user', question);
 
             submitBtn.disabled = true;
-            submitBtn.textContent = '思考中...';
+            // submitBtn.textContent = '思考中...';
             questionInput.value = ''; // 清空输入框
+            questionInput.disabled = true;
 
+            showLoading();
             if (tempSession) {
-                
+                // 获取下拉框的值(ID)发给后端，获取下拉框的文本(Text)存给前端显示
+                const selectedValue = modelTypeSelect.value; 
+                const selectedText = modelTypeSelect.options[modelTypeSelect.selectedIndex].text;
+
                 try {
                     
                     const response = await fetch('/chat/send-new-session', {
@@ -814,15 +1059,19 @@
                         body: JSON.stringify({ question, modelType: modelTypeSelect.value })
                     });
                     const data = await response.json();
+                    // 请求结束，移除加载动画
+                    removeLoading();
                     if (data.success) {
                         const sessionId = String(data.sessionId);
                         const title = question.length > 10 ? question.substring(0, 10) + '...' : question;
+                        const selectedText = modelTypeSelect.options[modelTypeSelect.selectedIndex].text;
                         sessions[sessionId] = {
                             name: title,
                             messages: [
                                 { role: 'user', content: question },
                                 { role: 'assistant', content: data.information }
-                            ]
+                            ],
+                            modelType: selectedText 
                         };
                         currentSessionId = sessionId;
                         tempSession = false;
@@ -848,6 +1097,8 @@
                         body: JSON.stringify({ question, modelType: modelTypeSelect.value, sessionId: currentSessionId })
                     });
                     const data = await response.json();
+                    removeLoading();
+
                     if (data.success) {
                         appendMessage('assistant', data.information);
                         sessions[currentSessionId].messages.push({ role: 'assistant', content: data.information });
@@ -855,12 +1106,15 @@
                         appendMessage('assistant', '[错误] ' + (data.message || '未知错误'));
                     }
                 } catch (err) {
+                    removeLoading();
                     console.error(err);
                     appendMessage('assistant', '[错误] 无法连接到服务器');
                 } finally {
                     // 恢复按钮
                     submitBtn.disabled = false;
-                    submitBtn.textContent = '发送';
+                    // submitBtn.textContent = '发送';
+                    questionInput.disabled = false;
+                    questionInput.focus();
                 }
             }
 
@@ -993,8 +1247,13 @@
                 if (data.success && Array.isArray(data.sessions)) {
                     data.sessions.forEach(s => {
                         const sid = String(s.sessionId);
-                       
-                        sessions[sid] = { name: s.name || `会话 ${sid}`, messages: [] };
+                        let rawName = s.name || `会话 ${sid}`
+                        if(rawName.length > 20) rawName = rawName.slice(0, 20) + "..."
+                        sessions[sid] = { 
+                            name: rawName, 
+                            messages: [] ,
+                            modelType: s.modelType || "阿里百炼" 
+                        };
                     });
                     renderSessionList();
                 }

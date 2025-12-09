@@ -13,6 +13,7 @@ CMakeFiles/aichat.dir/sylar/main.cpp.o: sylar/chatServer.h
 CMakeFiles/aichat.dir/sylar/main.cpp.o: sylar/config.h
 CMakeFiles/aichat.dir/sylar/main.cpp.o: sylar/daemon.h
 CMakeFiles/aichat.dir/sylar/main.cpp.o: sylar/db/db.h
+CMakeFiles/aichat.dir/sylar/main.cpp.o: sylar/db/fox_thread.h
 CMakeFiles/aichat.dir/sylar/main.cpp.o: sylar/db/mysql.h
 CMakeFiles/aichat.dir/sylar/main.cpp.o: sylar/endian.h
 CMakeFiles/aichat.dir/sylar/main.cpp.o: sylar/env.h
@@ -44,5 +45,6 @@ CMakeFiles/aichat.dir/sylar/main.cpp.o: sylar/thread.h
 CMakeFiles/aichat.dir/sylar/main.cpp.o: sylar/timer.h
 CMakeFiles/aichat.dir/sylar/main.cpp.o: sylar/uri.h
 CMakeFiles/aichat.dir/sylar/main.cpp.o: sylar/util.h
+CMakeFiles/aichat.dir/sylar/main.cpp.o: sylar/util/hash_util.h
 CMakeFiles/aichat.dir/sylar/main.cpp.o: sylar/util/json_util.h
 

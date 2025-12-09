@@ -1,238 +1,197 @@
-2025-11-20 20:02:36 [13ms]	272133	aichat	0	[INFO]	[root]	sylar/config.cpp:84	loading file: /home/gbk/sylar/sylar/conf/config.yml
-2025-11-20 20:02:36 [13ms]	272133	aichat	0	[INFO]	[root]	sylar/main.cpp:55	ChatServer is running. Press Ctrl+C to exit.
-2025-11-20 20:02:36 [712ms]	272133	aichat	14	[INFO]	[root]	sylar/main.cpp:11	Server main coroutine starts.
-2025-11-20 20:02:36 [718ms]	272133	aichat	14	[INFO]	[root]	sylar/main.cpp:30	Server started successfully
-2025-11-20 20:18:03 [17ms]	277756	aichat	0	[INFO]	[root]	sylar/config.cpp:84	loading file: /home/gbk/sylar/sylar/conf/config.yml
-2025-11-20 20:18:03 [18ms]	277756	aichat	0	[INFO]	[root]	sylar/main.cpp:55	ChatServer is running. Press Ctrl+C to exit.
-2025-11-20 20:18:03 [688ms]	277756	aichat	14	[INFO]	[root]	sylar/main.cpp:11	Server main coroutine starts.
-2025-11-20 20:18:03 [699ms]	277756	aichat	14	[INFO]	[root]	sylar/main.cpp:30	Server started successfully
-2025-11-20 20:21:39 [12ms]	279649	aichat	0	[INFO]	[root]	sylar/config.cpp:84	loading file: /home/gbk/sylar/sylar/conf/config.yml
-2025-11-20 20:21:39 [13ms]	279649	aichat	0	[INFO]	[root]	sylar/main.cpp:55	ChatServer is running. Press Ctrl+C to exit.
-2025-11-20 20:21:39 [682ms]	279649	aichat	14	[INFO]	[root]	sylar/main.cpp:11	Server main coroutine starts.
-2025-11-20 20:21:39 [688ms]	279649	aichat	14	[INFO]	[root]	sylar/main.cpp:30	Server started successfully
-2025-11-20 20:39:09 [17ms]	287660	aichat	0	[INFO]	[root]	sylar/config.cpp:84	loading file: /home/gbk/sylar/sylar/conf/config.yml
-2025-11-20 20:39:09 [18ms]	287660	aichat	0	[INFO]	[root]	sylar/main.cpp:55	ChatServer is running. Press Ctrl+C to exit.
-2025-11-20 20:39:10 [688ms]	287660	aichat	14	[INFO]	[root]	sylar/main.cpp:11	Server main coroutine starts.
-2025-11-20 20:39:10 [700ms]	287660	aichat	14	[INFO]	[root]	sylar/main.cpp:30	Server started successfully
-2025-11-20 20:39:17 [14ms]	287764	aichat	0	[INFO]	[root]	sylar/config.cpp:84	loading file: /home/gbk/sylar/sylar/conf/config.yml
-2025-11-20 20:39:17 [14ms]	287764	aichat	0	[INFO]	[root]	sylar/main.cpp:55	ChatServer is running. Press Ctrl+C to exit.
-2025-11-20 20:39:18 [533ms]	287764	aichat	14	[INFO]	[root]	sylar/main.cpp:11	Server main coroutine starts.
-2025-11-20 20:39:18 [660ms]	287764	aichat	14	[INFO]	[root]	sylar/main.cpp:30	Server started successfully
-2025-11-20 20:49:24 [12ms]	291082	aichat	0	[INFO]	[root]	sylar/config.cpp:84	loading file: /home/gbk/sylar/sylar/conf/config.yml
-2025-11-20 20:49:24 [12ms]	291082	aichat	0	[INFO]	[root]	sylar/main.cpp:55	ChatServer is running. Press Ctrl+C to exit.
-2025-11-20 20:49:24 [597ms]	291082	aichat	14	[INFO]	[root]	sylar/main.cpp:11	Server main coroutine starts.
-2025-11-20 20:49:24 [605ms]	291082	aichat	14	[INFO]	[root]	sylar/main.cpp:30	Server started successfully
-2025-11-20 20:57:24 [14ms]	293920	aichat	0	[INFO]	[root]	sylar/config.cpp:84	loading file: /home/gbk/sylar/sylar/conf/config.yml
-2025-11-20 20:57:24 [14ms]	293920	aichat	0	[INFO]	[root]	sylar/main.cpp:55	ChatServer is running. Press Ctrl+C to exit.
-2025-11-20 20:57:25 [615ms]	293920	aichat	14	[INFO]	[root]	sylar/main.cpp:11	Server main coroutine starts.
-2025-11-20 20:57:25 [623ms]	293920	aichat	14	[INFO]	[root]	sylar/main.cpp:30	Server started successfully
-2025-11-20 20:58:33 [13ms]	294362	aichat	0	[INFO]	[root]	sylar/config.cpp:84	loading file: /home/gbk/sylar/sylar/conf/config.yml
-2025-11-20 20:58:33 [14ms]	294362	aichat	0	[INFO]	[root]	sylar/main.cpp:55	ChatServer is running. Press Ctrl+C to exit.
-2025-11-20 20:58:34 [532ms]	294362	aichat	14	[INFO]	[root]	sylar/main.cpp:11	Server main coroutine starts.
-2025-11-20 20:58:34 [574ms]	294362	aichat	14	[INFO]	[root]	sylar/main.cpp:30	Server started successfully
-2025-11-20 20:59:23 [15ms]	294718	aichat	0	[INFO]	[root]	sylar/config.cpp:84	loading file: /home/gbk/sylar/sylar/conf/config.yml
-2025-11-20 20:59:23 [16ms]	294718	aichat	0	[INFO]	[root]	sylar/main.cpp:55	ChatServer is running. Press Ctrl+C to exit.
-2025-11-20 20:59:24 [534ms]	294718	aichat	14	[INFO]	[root]	sylar/main.cpp:11	Server main coroutine starts.
-2025-11-20 20:59:24 [598ms]	294718	aichat	14	[INFO]	[root]	sylar/main.cpp:30	Server started successfully
-2025-11-20 21:04:52 [17ms]	297301	aichat	0	[INFO]	[root]	sylar/config.cpp:84	loading file: /home/gbk/sylar/sylar/conf/config.yml
-2025-11-20 21:04:52 [18ms]	297301	aichat	0	[INFO]	[root]	sylar/main.cpp:55	ChatServer is running. Press Ctrl+C to exit.
-2025-11-20 21:04:52 [711ms]	297301	aichat	14	[INFO]	[root]	sylar/main.cpp:11	Server main coroutine starts.
-2025-11-20 21:04:52 [723ms]	297301	aichat	14	[INFO]	[root]	sylar/main.cpp:30	Server started successfully
-2025-11-21 09:25:02 [35ms]	527037	aichat	0	[INFO]	[root]	sylar/config.cpp:84	loading file: /home/gbk/sylar/sylar/conf/config.yml
-2025-11-21 09:25:02 [37ms]	527037	aichat	0	[INFO]	[root]	sylar/main.cpp:55	ChatServer is running. Press Ctrl+C to exit.
-2025-11-21 09:25:03 [1132ms]	527037	aichat	14	[INFO]	[root]	sylar/main.cpp:11	Server main coroutine starts.
-2025-11-21 09:25:03 [1179ms]	527037	aichat	14	[INFO]	[root]	sylar/main.cpp:30	Server started successfully
-2025-11-21 09:40:10 [19ms]	533163	aichat	0	[INFO]	[root]	sylar/config.cpp:84	loading file: /home/gbk/sylar/sylar/conf/config.yml
-2025-11-21 09:40:10 [20ms]	533163	aichat	0	[INFO]	[root]	sylar/main.cpp:55	ChatServer is running. Press Ctrl+C to exit.
-2025-11-21 09:40:11 [903ms]	533163	aichat	14	[INFO]	[root]	sylar/main.cpp:11	Server main coroutine starts.
-2025-11-21 09:40:11 [915ms]	533163	aichat	14	[INFO]	[root]	sylar/main.cpp:30	Server started successfully
-2025-11-21 09:46:47 [18ms]	536060	aichat	0	[INFO]	[root]	sylar/config.cpp:84	loading file: /home/gbk/sylar/sylar/conf/config.yml
-2025-11-21 09:46:47 [19ms]	536060	aichat	0	[INFO]	[root]	sylar/main.cpp:55	ChatServer is running. Press Ctrl+C to exit.
-2025-11-21 09:46:47 [740ms]	536060	aichat	14	[INFO]	[root]	sylar/main.cpp:11	Server main coroutine starts.
-2025-11-21 09:46:47 [753ms]	536060	aichat	14	[INFO]	[root]	sylar/main.cpp:30	Server started successfully
-2025-11-21 09:50:10 [14ms]	537813	aichat	0	[INFO]	[root]	sylar/config.cpp:84	loading file: /home/gbk/sylar/sylar/conf/config.yml
-2025-11-21 09:50:10 [14ms]	537813	aichat	0	[INFO]	[root]	sylar/main.cpp:55	ChatServer is running. Press Ctrl+C to exit.
-2025-11-21 09:50:10 [607ms]	537813	aichat	14	[INFO]	[root]	sylar/main.cpp:11	Server main coroutine starts.
-2025-11-21 09:50:10 [614ms]	537813	aichat	14	[INFO]	[root]	sylar/main.cpp:30	Server started successfully
-2025-11-21 09:57:25 [17ms]	541072	aichat	0	[INFO]	[root]	sylar/config.cpp:84	loading file: /home/gbk/sylar/sylar/conf/config.yml
-2025-11-21 09:57:25 [17ms]	541072	aichat	0	[INFO]	[root]	sylar/main.cpp:55	ChatServer is running. Press Ctrl+C to exit.
-2025-11-21 09:57:26 [630ms]	541072	aichat	14	[INFO]	[root]	sylar/main.cpp:11	Server main coroutine starts.
-2025-11-21 09:57:26 [640ms]	541072	aichat	14	[INFO]	[root]	sylar/main.cpp:30	Server started successfully
-2025-11-21 10:03:28 [55ms]	544061	aichat	0	[INFO]	[root]	sylar/config.cpp:84	loading file: /home/gbk/sylar/sylar/conf/config.yml
-2025-11-21 10:03:28 [55ms]	544061	aichat	0	[INFO]	[root]	sylar/main.cpp:55	ChatServer is running. Press Ctrl+C to exit.
-2025-11-21 10:03:29 [1141ms]	544061	aichat	14	[INFO]	[root]	sylar/main.cpp:11	Server main coroutine starts.
-2025-11-21 10:03:29 [1186ms]	544061	aichat	14	[INFO]	[root]	sylar/main.cpp:30	Server started successfully
-2025-11-21 10:29:51 [16ms]	553053	aichat	0	[INFO]	[root]	sylar/config.cpp:84	loading file: /home/gbk/sylar/sylar/conf/config.yml
-2025-11-21 10:29:51 [17ms]	553053	aichat	0	[INFO]	[root]	sylar/main.cpp:55	ChatServer is running. Press Ctrl+C to exit.
-2025-11-21 10:29:51 [552ms]	553053	aichat	14	[INFO]	[root]	sylar/main.cpp:11	Server main coroutine starts.
-2025-11-21 10:29:51 [673ms]	553053	aichat	14	[INFO]	[root]	sylar/main.cpp:30	Server started successfully
-2025-11-21 10:55:59 [29ms]	563207	aichat	0	[INFO]	[root]	sylar/config.cpp:84	loading file: /home/gbk/sylar/sylar/conf/config.yml
-2025-11-21 10:55:59 [30ms]	563207	aichat	0	[INFO]	[root]	sylar/main.cpp:55	ChatServer is running. Press Ctrl+C to exit.
-2025-11-21 10:55:59 [575ms]	563207	aichat	14	[INFO]	[root]	sylar/main.cpp:11	Server main coroutine starts.
-2025-11-21 10:56:00 [873ms]	563207	aichat	14	[INFO]	[root]	sylar/main.cpp:30	Server started successfully
-2025-11-21 10:56:29 [30707ms]	563209	IOManager_1	21	[INFO]	[root]	sylar/main.cpp:434	Lookup name=mq.host exists
-2025-11-21 10:56:29 [30707ms]	563209	IOManager_1	21	[INFO]	[root]	sylar/main.cpp:434	Lookup name=mq.port exists
-2025-11-21 10:56:29 [30707ms]	563209	IOManager_1	21	[INFO]	[root]	sylar/main.cpp:434	Lookup name=mq.user exists
-2025-11-21 10:56:29 [30708ms]	563209	IOManager_1	21	[INFO]	[root]	sylar/main.cpp:434	Lookup name=mq.password exists
-2025-11-21 10:56:29 [30708ms]	563209	IOManager_1	21	[INFO]	[root]	sylar/main.cpp:434	Lookup name=mq.vhost exists
-2025-11-21 11:02:43 [18ms]	567919	aichat	0	[INFO]	[root]	sylar/config.cpp:84	loading file: /home/gbk/sylar/sylar/conf/config.yml
-2025-11-21 11:02:43 [19ms]	567919	aichat	0	[INFO]	[root]	sylar/main.cpp:55	ChatServer is running. Press Ctrl+C to exit.
-2025-11-21 11:02:44 [852ms]	567919	aichat	14	[INFO]	[root]	sylar/main.cpp:11	Server main coroutine starts.
-2025-11-21 11:02:44 [870ms]	567919	aichat	14	[INFO]	[root]	sylar/main.cpp:30	Server started successfully
-2025-11-21 19:15:23 [176ms]	720318	aichat	0	[INFO]	[root]	sylar/config.cpp:84	loading file: /home/gbk/sylar/sylar/conf/config.yml
-2025-11-21 19:15:23 [178ms]	720318	aichat	0	[INFO]	[root]	sylar/main.cpp:55	ChatServer is running. Press Ctrl+C to exit.
-2025-11-21 19:15:24 [1345ms]	720318	aichat	14	[INFO]	[root]	sylar/main.cpp:11	Server main coroutine starts.
-2025-11-21 19:15:24 [1413ms]	720318	aichat	14	[INFO]	[root]	sylar/main.cpp:30	Server started successfully
-2025-11-21 19:21:49 [11ms]	723646	aichat	0	[INFO]	[root]	sylar/main.cpp:55	ChatServer is running. Press Ctrl+C to exit.
-2025-11-21 19:24:44 [23ms]	724609	aichat	0	[INFO]	[root]	sylar/main.cpp:55	ChatServer is running. Press Ctrl+C to exit.
-2025-11-21 19:29:38 [15ms]	726884	aichat	0	[INFO]	[root]	sylar/config.cpp:84	loading file: /home/gbk/sylar/sylar/conf/config.yml
-2025-11-21 19:29:38 [15ms]	726884	aichat	0	[INFO]	[root]	sylar/main.cpp:55	ChatServer is running. Press Ctrl+C to exit.
-2025-11-21 19:29:38 [675ms]	726884	aichat	14	[INFO]	[root]	sylar/main.cpp:11	Server main coroutine starts.
-2025-11-21 19:29:38 [690ms]	726884	aichat	14	[INFO]	[root]	sylar/main.cpp:30	Server started successfully
-2025-11-21 19:37:11 [12ms]	730980	aichat	0	[INFO]	[root]	sylar/config.cpp:84	loading file: /home/gbk/sylar/sylar/conf/config.yml
-2025-11-21 19:37:11 [12ms]	730980	aichat	0	[INFO]	[root]	sylar/main.cpp:55	ChatServer is running. Press Ctrl+C to exit.
-2025-11-21 19:37:12 [594ms]	730980	aichat	14	[INFO]	[root]	sylar/main.cpp:11	Server main coroutine starts.
-2025-11-21 19:37:12 [601ms]	730980	aichat	14	[INFO]	[root]	sylar/main.cpp:30	Server started successfully
-2025-11-21 19:39:59 [12ms]	732197	aichat	0	[INFO]	[root]	sylar/config.cpp:84	loading file: /home/gbk/sylar/sylar/conf/config.yml
-2025-11-21 19:39:59 [12ms]	732197	aichat	0	[INFO]	[root]	sylar/main.cpp:55	ChatServer is running. Press Ctrl+C to exit.
-2025-11-21 19:40:00 [664ms]	732197	aichat	14	[INFO]	[root]	sylar/main.cpp:11	Server main coroutine starts.
-2025-11-21 19:40:00 [671ms]	732197	aichat	14	[INFO]	[root]	sylar/main.cpp:30	Server started successfully
-2025-11-21 19:50:09 [17ms]	737062	aichat	0	[INFO]	[root]	sylar/config.cpp:84	loading file: /home/gbk/sylar/sylar/conf/config.yml
-2025-11-21 19:50:09 [18ms]	737062	aichat	0	[INFO]	[root]	sylar/main.cpp:55	ChatServer is running. Press Ctrl+C to exit.
-2025-11-21 19:50:09 [559ms]	737062	aichat	14	[INFO]	[root]	sylar/main.cpp:11	Server main coroutine starts.
-2025-11-21 19:50:09 [640ms]	737062	aichat	14	[INFO]	[root]	sylar/main.cpp:30	Server started successfully
-2025-11-21 19:54:31 [24ms]	739203	aichat	0	[INFO]	[root]	sylar/config.cpp:84	loading file: /home/gbk/sylar/sylar/conf/config.yml
-2025-11-21 19:54:31 [25ms]	739203	aichat	0	[INFO]	[root]	sylar/main.cpp:55	ChatServer is running. Press Ctrl+C to exit.
-2025-11-21 19:54:32 [572ms]	739203	aichat	14	[INFO]	[root]	sylar/main.cpp:11	Server main coroutine starts.
-2025-11-21 19:54:32 [692ms]	739203	aichat	14	[INFO]	[root]	sylar/main.cpp:30	Server started successfully
-2025-11-21 19:57:06 [13ms]	740606	aichat	0	[INFO]	[root]	sylar/config.cpp:84	loading file: /home/gbk/sylar/sylar/conf/config.yml
-2025-11-21 19:57:06 [13ms]	740606	aichat	0	[INFO]	[root]	sylar/main.cpp:55	ChatServer is running. Press Ctrl+C to exit.
-2025-11-21 19:57:07 [533ms]	740606	aichat	14	[INFO]	[root]	sylar/main.cpp:11	Server main coroutine starts.
-2025-11-21 19:57:07 [606ms]	740606	aichat	14	[INFO]	[root]	sylar/main.cpp:30	Server started successfully
-2025-11-21 20:07:02 [15ms]	745300	aichat	0	[INFO]	[root]	sylar/config.cpp:84	loading file: /home/gbk/sylar/sylar/conf/config.yml
-2025-11-21 20:07:02 [15ms]	745300	aichat	0	[INFO]	[root]	sylar/main.cpp:55	ChatServer is running. Press Ctrl+C to exit.
-2025-11-21 20:07:03 [873ms]	745300	aichat	14	[INFO]	[root]	sylar/main.cpp:11	Server main coroutine starts.
-2025-11-21 20:07:03 [891ms]	745300	aichat	14	[INFO]	[root]	sylar/main.cpp:30	Server started successfully
-2025-11-21 20:14:17 [17ms]	748181	aichat	0	[INFO]	[root]	sylar/config.cpp:84	loading file: /home/gbk/sylar/sylar/conf/config.yml
-2025-11-21 20:14:17 [17ms]	748181	aichat	0	[INFO]	[root]	sylar/main.cpp:55	ChatServer is running. Press Ctrl+C to exit.
-2025-11-21 20:14:18 [686ms]	748181	aichat	14	[INFO]	[root]	sylar/main.cpp:11	Server main coroutine starts.
-2025-11-21 20:14:18 [714ms]	748181	aichat	14	[INFO]	[root]	sylar/main.cpp:30	Server started successfully
-2025-11-21 20:16:12 [12ms]	749430	aichat	0	[INFO]	[root]	sylar/config.cpp:84	loading file: /home/gbk/sylar/sylar/conf/config.yml
-2025-11-21 20:16:12 [12ms]	749430	aichat	0	[INFO]	[root]	sylar/main.cpp:55	ChatServer is running. Press Ctrl+C to exit.
-2025-11-21 20:16:12 [604ms]	749430	aichat	14	[INFO]	[root]	sylar/main.cpp:11	Server main coroutine starts.
-2025-11-21 20:16:12 [626ms]	749430	aichat	14	[INFO]	[root]	sylar/main.cpp:30	Server started successfully
-2025-11-21 20:26:14 [11ms]	753137	aichat	0	[INFO]	[root]	sylar/config.cpp:84	loading file: /home/gbk/sylar/sylar/conf/config.yml
-2025-11-21 20:26:14 [12ms]	753137	aichat	0	[INFO]	[root]	sylar/main.cpp:55	ChatServer is running. Press Ctrl+C to exit.
-2025-11-21 20:26:14 [602ms]	753137	aichat	14	[INFO]	[root]	sylar/main.cpp:11	Server main coroutine starts.
-2025-11-21 20:26:14 [616ms]	753137	aichat	14	[INFO]	[root]	sylar/main.cpp:30	Server started successfully
-2025-11-24 10:41:05 [58ms]	1899805	aichat	0	[INFO]	[root]	sylar/config.cpp:84	loading file: /home/gbk/sylar/sylar/conf/config.yml
-2025-11-24 10:41:05 [59ms]	1899805	aichat	0	[INFO]	[root]	sylar/main.cpp:55	ChatServer is running. Press Ctrl+C to exit.
-2025-11-24 10:41:07 [1476ms]	1899805	aichat	14	[INFO]	[root]	sylar/main.cpp:11	Server main coroutine starts.
-2025-11-24 10:41:07 [1527ms]	1899805	aichat	14	[INFO]	[root]	sylar/main.cpp:30	Server started successfully
-2025-11-24 10:43:39 [24ms]	1900879	aichat	0	[INFO]	[root]	sylar/config.cpp:84	loading file: /home/gbk/sylar/sylar/conf/config.yml
-2025-11-24 10:43:39 [25ms]	1900879	aichat	0	[INFO]	[root]	sylar/main.cpp:55	ChatServer is running. Press Ctrl+C to exit.
-2025-11-24 10:43:40 [565ms]	1900879	aichat	14	[INFO]	[root]	sylar/main.cpp:11	Server main coroutine starts.
-2025-11-24 10:43:40 [704ms]	1900879	aichat	14	[INFO]	[root]	sylar/main.cpp:30	Server started successfully
-2025-11-24 11:09:17 [94ms]	1908796	aichat	0	[INFO]	[root]	sylar/config.cpp:84	loading file: /home/gbk/sylar/sylar/conf/config.yml
-2025-11-24 11:09:17 [95ms]	1908796	aichat	0	[INFO]	[root]	sylar/main.cpp:55	ChatServer is running. Press Ctrl+C to exit.
-2025-11-24 11:09:18 [730ms]	1908796	aichat	14	[INFO]	[root]	sylar/main.cpp:11	Server main coroutine starts.
-2025-11-24 11:09:18 [1214ms]	1908796	aichat	14	[INFO]	[root]	sylar/main.cpp:30	Server started successfully
-2025-11-24 15:19:43 [140ms]	1985648	aichat	0	[INFO]	[root]	sylar/config.cpp:84	loading file: /home/gbk/sylar/sylar/conf/config.yml
-2025-11-24 15:19:43 [143ms]	1985648	aichat	0	[INFO]	[root]	sylar/main.cpp:55	ChatServer is running. Press Ctrl+C to exit.
-2025-11-24 15:19:44 [795ms]	1985648	aichat	14	[INFO]	[root]	sylar/main.cpp:11	Server main coroutine starts.
-2025-11-24 15:19:44 [1244ms]	1985648	aichat	14	[INFO]	[root]	sylar/main.cpp:30	Server started successfully
-2025-11-24 15:23:09 [15ms]	1986851	aichat	0	[INFO]	[root]	sylar/config.cpp:84	loading file: /home/gbk/sylar/sylar/conf/config.yml
-2025-11-24 15:23:09 [15ms]	1986851	aichat	0	[INFO]	[root]	sylar/main.cpp:55	ChatServer is running. Press Ctrl+C to exit.
-2025-11-24 15:23:10 [546ms]	1986851	aichat	14	[INFO]	[root]	sylar/main.cpp:11	Server main coroutine starts.
-2025-11-24 15:23:10 [633ms]	1986851	aichat	14	[INFO]	[root]	sylar/main.cpp:30	Server started successfully
-2025-11-24 15:27:18 [13ms]	1988373	aichat	0	[INFO]	[root]	sylar/config.cpp:84	loading file: /home/gbk/sylar/sylar/conf/config.yml
-2025-11-24 15:27:18 [13ms]	1988373	aichat	0	[INFO]	[root]	sylar/main.cpp:55	ChatServer is running. Press Ctrl+C to exit.
-2025-11-24 15:27:19 [743ms]	1988373	aichat	14	[INFO]	[root]	sylar/main.cpp:11	Server main coroutine starts.
-2025-11-24 15:27:19 [754ms]	1988373	aichat	14	[INFO]	[root]	sylar/main.cpp:30	Server started successfully
-2025-11-24 16:20:02 [155ms]	2004817	aichat	0	[INFO]	[root]	sylar/config.cpp:84	loading file: /home/gbk/sylar/sylar/conf/config.yml
-2025-11-24 16:20:02 [159ms]	2004817	aichat	0	[INFO]	[root]	sylar/main.cpp:55	ChatServer is running. Press Ctrl+C to exit.
-2025-11-24 16:20:03 [1630ms]	2004817	aichat	14	[INFO]	[root]	sylar/main.cpp:11	Server main coroutine starts.
-2025-11-24 16:20:03 [1730ms]	2004817	aichat	14	[INFO]	[root]	sylar/main.cpp:30	Server started successfully
-2025-11-24 16:26:54 [23ms]	2007034	aichat	0	[INFO]	[root]	sylar/config.cpp:84	loading file: /home/gbk/sylar/sylar/conf/config.yml
-2025-11-24 16:26:54 [24ms]	2007034	aichat	0	[INFO]	[root]	sylar/main.cpp:55	ChatServer is running. Press Ctrl+C to exit.
-2025-11-24 16:26:55 [754ms]	2007034	aichat	14	[INFO]	[root]	sylar/main.cpp:11	Server main coroutine starts.
-2025-11-24 16:26:55 [773ms]	2007034	aichat	14	[INFO]	[root]	sylar/main.cpp:30	Server started successfully
-2025-11-24 16:37:12 [37ms]	2010339	aichat	0	[INFO]	[root]	sylar/config.cpp:84	loading file: /home/gbk/sylar/sylar/conf/config.yml
-2025-11-24 16:37:12 [37ms]	2010339	aichat	0	[INFO]	[root]	sylar/main.cpp:55	ChatServer is running. Press Ctrl+C to exit.
-2025-11-24 16:37:13 [764ms]	2010339	aichat	14	[INFO]	[root]	sylar/main.cpp:11	Server main coroutine starts.
-2025-11-24 16:37:13 [787ms]	2010339	aichat	14	[INFO]	[root]	sylar/main.cpp:30	Server started successfully
-2025-11-24 17:07:25 [45ms]	2020675	aichat	0	[INFO]	[root]	sylar/config.cpp:84	loading file: /home/gbk/sylar/sylar/conf/config.yml
-2025-11-24 17:07:25 [46ms]	2020675	aichat	0	[INFO]	[root]	sylar/main.cpp:55	ChatServer is running. Press Ctrl+C to exit.
-2025-11-24 17:07:26 [1094ms]	2020675	aichat	14	[INFO]	[root]	sylar/main.cpp:11	Server main coroutine starts.
-2025-11-24 17:07:26 [1129ms]	2020675	aichat	14	[INFO]	[root]	sylar/main.cpp:30	Server started successfully
-2025-11-25 16:45:55 [58ms]	2462271	aichat	0	[INFO]	[root]	sylar/main.cpp:55	ChatServer is running. Press Ctrl+C to exit.
-2025-11-25 16:45:55 [729ms]	2462271	aichat	14	[INFO]	[root]	sylar/main.cpp:11	Server main coroutine starts.
-2025-11-25 16:45:56 [746ms]	2462271	aichat	14	[INFO]	[root]	sylar/main.cpp:30	Server started successfully
-2025-11-25 16:52:07 [10ms]	2464241	aichat	0	[INFO]	[root]	sylar/main.cpp:55	ChatServer is running. Press Ctrl+C to exit.
-2025-11-25 16:52:07 [533ms]	2464241	aichat	14	[INFO]	[root]	sylar/main.cpp:11	Server main coroutine starts.
-2025-11-25 16:52:07 [538ms]	2464241	aichat	14	[INFO]	[root]	sylar/main.cpp:30	Server started successfully
-2025-11-25 17:05:11 [26ms]	6309	aichat	0	[INFO]	[root]	sylar/main.cpp:55	ChatServer is running. Press Ctrl+C to exit.
-2025-11-25 17:05:12 [563ms]	6309	aichat	14	[INFO]	[root]	sylar/main.cpp:11	Server main coroutine starts.
-2025-11-25 17:05:12 [576ms]	6309	aichat	14	[INFO]	[root]	sylar/main.cpp:30	Server started successfully
-2025-11-25 17:07:21 [10ms]	7312	aichat	0	[INFO]	[root]	sylar/main.cpp:55	ChatServer is running. Press Ctrl+C to exit.
-2025-11-25 17:07:22 [532ms]	7312	aichat	14	[INFO]	[root]	sylar/main.cpp:11	Server main coroutine starts.
-2025-11-25 17:07:22 [537ms]	7312	aichat	14	[INFO]	[root]	sylar/main.cpp:30	Server started successfully
-2025-11-25 17:08:24 [13ms]	7822	aichat	0	[INFO]	[root]	sylar/config.cpp:84	loading file: /home/gbk/sylar/sylar/conf/config.yml
-2025-11-25 17:08:24 [13ms]	7822	aichat	0	[INFO]	[root]	sylar/main.cpp:55	ChatServer is running. Press Ctrl+C to exit.
-2025-11-25 17:08:24 [534ms]	7822	aichat	14	[INFO]	[root]	sylar/main.cpp:11	Server main coroutine starts.
-2025-11-25 17:08:25 [992ms]	7822	aichat	14	[INFO]	[root]	sylar/main.cpp:30	Server started successfully
-2025-11-25 17:27:47 [50ms]	14924	aichat	0	[INFO]	[root]	sylar/config.cpp:84	loading file: /home/gbk/sylar/sylar/conf/config.yml
-2025-11-25 17:27:47 [51ms]	14924	aichat	0	[INFO]	[root]	sylar/main.cpp:55	ChatServer is running. Press Ctrl+C to exit.
-2025-11-25 17:27:48 [1042ms]	14924	aichat	14	[INFO]	[root]	sylar/main.cpp:11	Server main coroutine starts.
-2025-11-25 17:27:48 [1075ms]	14924	aichat	14	[INFO]	[root]	sylar/main.cpp:30	Server started successfully
-2025-11-26 11:07:13 [50ms]	342501	aichat	0	[INFO]	[root]	sylar/config.cpp:84	loading file: /home/gbk/sylar/sylar/conf/config.yml
-2025-11-26 11:07:13 [51ms]	342501	aichat	0	[INFO]	[root]	sylar/main.cpp:55	ChatServer is running. Press Ctrl+C to exit.
-2025-11-26 11:07:14 [763ms]	342501	aichat	14	[INFO]	[root]	sylar/main.cpp:11	Server main coroutine starts.
-2025-11-26 11:07:14 [1146ms]	342501	aichat	14	[INFO]	[root]	sylar/main.cpp:30	Server started successfully
-2025-11-26 11:14:34 [14ms]	345871	aichat	0	[INFO]	[root]	sylar/config.cpp:84	loading file: /home/gbk/sylar/sylar/conf/config.yml
-2025-11-26 11:14:34 [15ms]	345871	aichat	0	[INFO]	[root]	sylar/main.cpp:55	ChatServer is running. Press Ctrl+C to exit.
-2025-11-26 11:14:35 [775ms]	345871	aichat	14	[INFO]	[root]	sylar/main.cpp:11	Server main coroutine starts.
-2025-11-26 11:14:35 [795ms]	345871	aichat	14	[INFO]	[root]	sylar/main.cpp:30	Server started successfully
-2025-11-26 11:19:29 [27ms]	348892	aichat	0	[INFO]	[root]	sylar/config.cpp:84	loading file: /home/gbk/sylar/sylar/conf/config.yml
-2025-11-26 11:19:29 [28ms]	348892	aichat	0	[INFO]	[root]	sylar/main.cpp:55	ChatServer is running. Press Ctrl+C to exit.
-2025-11-26 11:19:29 [577ms]	348892	aichat	14	[INFO]	[root]	sylar/main.cpp:11	Server main coroutine starts.
-2025-11-26 11:19:30 [678ms]	348892	aichat	14	[INFO]	[root]	sylar/main.cpp:30	Server started successfully
-2025-11-26 15:18:49 [44ms]	422871	aichat	0	[INFO]	[root]	sylar/config.cpp:84	loading file: /home/gbk/sylar/sylar/conf/config.yml
-2025-11-26 15:18:49 [45ms]	422871	aichat	0	[INFO]	[root]	sylar/main.cpp:55	ChatServer is running. Press Ctrl+C to exit.
-2025-11-26 15:18:50 [915ms]	422871	aichat	14	[INFO]	[root]	sylar/main.cpp:11	Server main coroutine starts.
-2025-11-26 15:18:50 [938ms]	422871	aichat	14	[INFO]	[root]	sylar/main.cpp:30	Server started successfully
-2025-11-26 15:56:11 [19ms]	435901	aichat	0	[INFO]	[root]	sylar/config.cpp:84	loading file: /home/gbk/sylar/sylar/conf/config.yml
-2025-11-26 15:56:11 [20ms]	435901	aichat	0	[INFO]	[root]	sylar/main.cpp:55	ChatServer is running. Press Ctrl+C to exit.
-2025-11-26 15:56:12 [688ms]	435901	aichat	14	[INFO]	[root]	sylar/main.cpp:11	Server main coroutine starts.
-2025-11-26 15:56:12 [698ms]	435901	aichat	14	[INFO]	[root]	sylar/main.cpp:30	Server started successfully
-2025-11-26 16:11:42 [16ms]	441947	aichat	0	[INFO]	[root]	sylar/config.cpp:84	loading file: /home/gbk/sylar/sylar/conf/config.yml
-2025-11-26 16:11:42 [17ms]	441947	aichat	0	[INFO]	[root]	sylar/main.cpp:55	ChatServer is running. Press Ctrl+C to exit.
-2025-11-26 16:11:42 [17ms]	441947	aichat	13	[INFO]	[root]	sylar/main.cpp:11	Server main coroutine starts.
-2025-11-26 16:11:42 [98ms]	441947	aichat	13	[INFO]	[root]	sylar/main.cpp:30	Server started successfully
-2025-11-26 16:19:28 [23ms]	445115	aichat	0	[INFO]	[root]	sylar/config.cpp:84	loading file: /home/gbk/sylar/sylar/conf/config.yml
-2025-11-26 16:19:28 [24ms]	445115	aichat	0	[INFO]	[root]	sylar/main.cpp:55	ChatServer is running. Press Ctrl+C to exit.
-2025-11-26 16:19:28 [24ms]	445115	aichat	14	[INFO]	[root]	sylar/main.cpp:11	Server main coroutine starts.
-2025-11-26 16:19:28 [89ms]	445115	aichat	14	[INFO]	[root]	sylar/main.cpp:30	Server started successfully
-2025-11-26 16:48:38 [12ms]	456172	aichat	0	[INFO]	[root]	sylar/config.cpp:84	loading file: /home/gbk/sylar/sylar/conf/config.yml
-2025-11-26 16:48:38 [13ms]	456172	aichat	0	[INFO]	[root]	sylar/main.cpp:55	ChatServer is running. Press Ctrl+C to exit.
-2025-11-26 16:48:38 [13ms]	456172	aichat	13	[INFO]	[root]	sylar/main.cpp:11	Server main coroutine starts.
-2025-11-26 16:48:38 [66ms]	456172	aichat	13	[INFO]	[root]	sylar/main.cpp:30	Server started successfully
-2025-11-27 10:55:54 [13ms]	793842	aichat	0	[INFO]	[root]	sylar/main.cpp:55	ChatServer is running. Press Ctrl+C to exit.
-2025-11-27 10:55:54 [14ms]	793842	aichat	14	[INFO]	[root]	sylar/main.cpp:11	Server main coroutine starts.
-2025-11-27 10:55:54 [25ms]	793842	aichat	14	[INFO]	[root]	sylar/main.cpp:30	Server started successfully
-2025-11-27 10:56:19 [20ms]	794096	aichat	0	[INFO]	[root]	sylar/config.cpp:84	loading file: /home/gbk/sylar/sylar/conf/config.yml
-2025-11-27 10:56:19 [21ms]	794096	aichat	0	[INFO]	[root]	sylar/main.cpp:55	ChatServer is running. Press Ctrl+C to exit.
-2025-11-27 10:56:19 [21ms]	794096	aichat	14	[INFO]	[root]	sylar/main.cpp:11	Server main coroutine starts.
-2025-11-27 10:56:19 [373ms]	794096	aichat	14	[INFO]	[root]	sylar/main.cpp:30	Server started successfully
-2025-11-27 11:07:49 [13ms]	798022	aichat	0	[INFO]	[root]	sylar/config.cpp:84	loading file: /home/gbk/sylar/sylar/conf/config.yml
-2025-11-27 11:07:49 [14ms]	798022	aichat	0	[INFO]	[root]	sylar/main.cpp:55	ChatServer is running. Press Ctrl+C to exit.
-2025-11-27 11:07:49 [15ms]	798022	aichat	13	[INFO]	[root]	sylar/main.cpp:11	Server main coroutine starts.
-2025-11-27 11:07:49 [84ms]	798022	aichat	13	[INFO]	[root]	sylar/main.cpp:30	Server started successfully
-2025-11-27 16:09:17 [67ms]	893721	aichat	0	[INFO]	[root]	sylar/config.cpp:84	loading file: /home/gbk/sylar/sylar/conf/config.yml
-2025-11-27 16:09:17 [70ms]	893721	aichat	0	[INFO]	[root]	sylar/main.cpp:55	ChatServer is running. Press Ctrl+C to exit.
-2025-11-27 16:09:17 [71ms]	893721	aichat	14	[INFO]	[root]	sylar/main.cpp:11	Server main coroutine starts.
-2025-11-27 16:09:18 [546ms]	893721	aichat	14	[INFO]	[root]	sylar/main.cpp:30	Server started successfully
-2025-11-27 16:31:47 [21ms]	900884	aichat	0	[INFO]	[root]	sylar/config.cpp:84	loading file: /home/gbk/sylar/sylar/conf/config.yml
-2025-11-27 16:31:47 [22ms]	900884	aichat	0	[INFO]	[root]	sylar/main.cpp:55	ChatServer is running. Press Ctrl+C to exit.
-2025-11-27 16:31:47 [28ms]	900884	aichat	14	[INFO]	[root]	sylar/main.cpp:11	Server main coroutine starts.
-2025-11-27 16:31:47 [156ms]	900884	aichat	14	[INFO]	[root]	sylar/main.cpp:30	Server started successfully
+2025-12-04 19:36:38 [26ms]	383980	aichat	0	[INFO]	[root]	sylar/config.cpp:84	loading file: /home/gbk/sylar/sylar/conf/config.yml
+2025-12-04 19:36:38 [27ms]	383980	aichat	0	[INFO]	[root]	sylar/main.cpp:59	ChatServer is running. Press Ctrl+C to exit.
+2025-12-04 19:36:38 [27ms]	383980	aichat	23	[INFO]	[root]	sylar/main.cpp:13	Server main coroutine starts.
+2025-12-04 19:36:38 [122ms]	383980	aichat	23	[INFO]	[root]	sylar/main.cpp:32	Server started successfully
+2025-12-04 19:42:46 [18ms]	385044	aichat	0	[INFO]	[root]	sylar/config.cpp:84	loading file: /home/gbk/sylar/sylar/conf/config.yml
+2025-12-04 19:42:46 [19ms]	385044	aichat	0	[INFO]	[root]	sylar/main.cpp:59	ChatServer is running. Press Ctrl+C to exit.
+2025-12-04 19:42:46 [19ms]	385044	aichat	23	[INFO]	[root]	sylar/main.cpp:13	Server main coroutine starts.
+2025-12-04 19:42:46 [97ms]	385044	aichat	23	[INFO]	[root]	sylar/main.cpp:32	Server started successfully
+2025-12-04 19:49:29 [9ms]	386048	aichat	0	[INFO]	[root]	sylar/config.cpp:84	loading file: /home/gbk/sylar/sylar/conf/config.yml
+2025-12-04 19:49:29 [10ms]	386048	aichat	0	[INFO]	[root]	sylar/main.cpp:59	ChatServer is running. Press Ctrl+C to exit.
+2025-12-04 19:49:29 [10ms]	386048	aichat	24	[INFO]	[root]	sylar/main.cpp:13	Server main coroutine starts.
+2025-12-04 19:49:29 [47ms]	386048	aichat	24	[INFO]	[root]	sylar/main.cpp:32	Server started successfully
+2025-12-04 19:53:34 [9ms]	386894	aichat	0	[INFO]	[root]	sylar/config.cpp:84	loading file: /home/gbk/sylar/sylar/conf/config.yml
+2025-12-04 19:53:34 [9ms]	386894	aichat	0	[INFO]	[root]	sylar/main.cpp:59	ChatServer is running. Press Ctrl+C to exit.
+2025-12-04 19:53:34 [10ms]	386894	aichat	23	[INFO]	[root]	sylar/main.cpp:13	Server main coroutine starts.
+2025-12-04 19:53:34 [34ms]	386894	aichat	23	[INFO]	[root]	sylar/main.cpp:32	Server started successfully
+2025-12-04 19:59:34 [12ms]	387662	aichat	0	[INFO]	[root]	sylar/config.cpp:84	loading file: /home/gbk/sylar/sylar/conf/config.yml
+2025-12-04 19:59:34 [12ms]	387662	aichat	0	[INFO]	[root]	sylar/main.cpp:59	ChatServer is running. Press Ctrl+C to exit.
+2025-12-04 19:59:34 [12ms]	387662	aichat	24	[INFO]	[root]	sylar/main.cpp:13	Server main coroutine starts.
+2025-12-04 19:59:34 [43ms]	387662	aichat	24	[INFO]	[root]	sylar/main.cpp:32	Server started successfully
+2025-12-04 20:03:34 [10ms]	388658	aichat	0	[INFO]	[root]	sylar/config.cpp:84	loading file: /home/gbk/sylar/sylar/conf/config.yml
+2025-12-04 20:03:34 [10ms]	388658	aichat	0	[INFO]	[root]	sylar/main.cpp:59	ChatServer is running. Press Ctrl+C to exit.
+2025-12-04 20:03:34 [10ms]	388658	aichat	23	[INFO]	[root]	sylar/main.cpp:13	Server main coroutine starts.
+2025-12-04 20:03:34 [40ms]	388658	aichat	23	[INFO]	[root]	sylar/main.cpp:32	Server started successfully
+2025-12-04 20:05:28 [13ms]	389159	aichat	0	[INFO]	[root]	sylar/config.cpp:84	loading file: /home/gbk/sylar/sylar/conf/config.yml
+2025-12-04 20:05:28 [13ms]	389159	aichat	0	[INFO]	[root]	sylar/main.cpp:59	ChatServer is running. Press Ctrl+C to exit.
+2025-12-04 20:05:28 [14ms]	389159	aichat	24	[INFO]	[root]	sylar/main.cpp:13	Server main coroutine starts.
+2025-12-04 20:05:28 [44ms]	389159	aichat	24	[INFO]	[root]	sylar/main.cpp:32	Server started successfully
+2025-12-04 20:11:42 [12ms]	390339	aichat	0	[INFO]	[root]	sylar/config.cpp:84	loading file: /home/gbk/sylar/sylar/conf/config.yml
+2025-12-04 20:11:42 [12ms]	390339	aichat	0	[INFO]	[root]	sylar/main.cpp:59	ChatServer is running. Press Ctrl+C to exit.
+2025-12-04 20:11:42 [12ms]	390339	aichat	23	[INFO]	[root]	sylar/main.cpp:13	Server main coroutine starts.
+2025-12-04 20:11:42 [43ms]	390339	aichat	23	[INFO]	[root]	sylar/main.cpp:32	Server started successfully
+2025-12-04 20:14:28 [10ms]	391136	aichat	0	[INFO]	[root]	sylar/config.cpp:84	loading file: /home/gbk/sylar/sylar/conf/config.yml
+2025-12-04 20:14:28 [11ms]	391136	aichat	0	[INFO]	[root]	sylar/main.cpp:59	ChatServer is running. Press Ctrl+C to exit.
+2025-12-04 20:14:28 [11ms]	391136	aichat	24	[INFO]	[root]	sylar/main.cpp:13	Server main coroutine starts.
+2025-12-04 20:14:28 [37ms]	391136	aichat	24	[INFO]	[root]	sylar/main.cpp:32	Server started successfully
+2025-12-04 20:19:15 [37ms]	392017	aichat	0	[INFO]	[root]	sylar/config.cpp:84	loading file: /home/gbk/sylar/sylar/conf/config.yml
+2025-12-04 20:19:15 [38ms]	392017	aichat	0	[INFO]	[root]	sylar/main.cpp:59	ChatServer is running. Press Ctrl+C to exit.
+2025-12-04 20:19:15 [38ms]	392017	aichat	23	[INFO]	[root]	sylar/main.cpp:13	Server main coroutine starts.
+2025-12-04 20:19:15 [128ms]	392017	aichat	23	[INFO]	[root]	sylar/main.cpp:32	Server started successfully
+2025-12-04 20:22:37 [9ms]	393030	aichat	0	[INFO]	[root]	sylar/config.cpp:84	loading file: /home/gbk/sylar/sylar/conf/config.yml
+2025-12-04 20:22:37 [10ms]	393030	aichat	0	[INFO]	[root]	sylar/main.cpp:59	ChatServer is running. Press Ctrl+C to exit.
+2025-12-04 20:22:37 [10ms]	393030	aichat	24	[INFO]	[root]	sylar/main.cpp:13	Server main coroutine starts.
+2025-12-04 20:22:37 [48ms]	393030	aichat	24	[INFO]	[root]	sylar/main.cpp:32	Server started successfully
+2025-12-04 20:24:45 [11ms]	394138	aichat	0	[INFO]	[root]	sylar/config.cpp:84	loading file: /home/gbk/sylar/sylar/conf/config.yml
+2025-12-04 20:24:45 [11ms]	394138	aichat	0	[INFO]	[root]	sylar/main.cpp:59	ChatServer is running. Press Ctrl+C to exit.
+2025-12-04 20:24:45 [12ms]	394138	aichat	24	[INFO]	[root]	sylar/main.cpp:13	Server main coroutine starts.
+2025-12-04 20:24:45 [41ms]	394138	aichat	24	[INFO]	[root]	sylar/main.cpp:32	Server started successfully
+2025-12-04 20:26:41 [10ms]	394796	aichat	0	[INFO]	[root]	sylar/config.cpp:84	loading file: /home/gbk/sylar/sylar/conf/config.yml
+2025-12-04 20:26:41 [11ms]	394796	aichat	0	[INFO]	[root]	sylar/main.cpp:59	ChatServer is running. Press Ctrl+C to exit.
+2025-12-04 20:26:41 [11ms]	394796	aichat	24	[INFO]	[root]	sylar/main.cpp:13	Server main coroutine starts.
+2025-12-04 20:26:41 [47ms]	394796	aichat	24	[INFO]	[root]	sylar/main.cpp:32	Server started successfully
+2025-12-04 20:34:18 [15ms]	396319	aichat	0	[INFO]	[root]	sylar/config.cpp:84	loading file: /home/gbk/sylar/sylar/conf/config.yml
+2025-12-04 20:34:18 [16ms]	396319	aichat	0	[INFO]	[root]	sylar/main.cpp:59	ChatServer is running. Press Ctrl+C to exit.
+2025-12-04 20:34:18 [16ms]	396319	aichat	23	[INFO]	[root]	sylar/main.cpp:13	Server main coroutine starts.
+2025-12-04 20:34:19 [100ms]	396319	aichat	23	[INFO]	[root]	sylar/main.cpp:32	Server started successfully
+2025-12-04 20:37:14 [10ms]	396865	aichat	0	[INFO]	[root]	sylar/config.cpp:84	loading file: /home/gbk/sylar/sylar/conf/config.yml
+2025-12-04 20:37:14 [10ms]	396865	aichat	0	[INFO]	[root]	sylar/main.cpp:59	ChatServer is running. Press Ctrl+C to exit.
+2025-12-04 20:37:14 [11ms]	396865	aichat	23	[INFO]	[root]	sylar/main.cpp:13	Server main coroutine starts.
+2025-12-04 20:37:14 [40ms]	396865	aichat	23	[INFO]	[root]	sylar/main.cpp:32	Server started successfully
+2025-12-05 09:36:25 [71ms]	443094	aichat	0	[INFO]	[root]	sylar/main.cpp:59	ChatServer is running. Press Ctrl+C to exit.
+2025-12-05 09:36:25 [73ms]	443094	aichat	24	[INFO]	[root]	sylar/main.cpp:13	Server main coroutine starts.
+2025-12-05 09:36:25 [100ms]	443094	aichat	24	[INFO]	[root]	sylar/main.cpp:32	Server started successfully
+2025-12-05 09:36:45 [10ms]	443247	aichat	0	[INFO]	[root]	sylar/main.cpp:59	ChatServer is running. Press Ctrl+C to exit.
+2025-12-05 09:36:45 [10ms]	443247	aichat	24	[INFO]	[root]	sylar/main.cpp:13	Server main coroutine starts.
+2025-12-05 09:36:45 [11ms]	443247	aichat	24	[INFO]	[root]	sylar/main.cpp:32	Server started successfully
+2025-12-05 09:37:03 [12ms]	443306	aichat	0	[INFO]	[root]	sylar/main.cpp:59	ChatServer is running. Press Ctrl+C to exit.
+2025-12-05 09:37:03 [12ms]	443306	aichat	24	[INFO]	[root]	sylar/main.cpp:13	Server main coroutine starts.
+2025-12-05 09:37:03 [16ms]	443306	aichat	24	[INFO]	[root]	sylar/main.cpp:32	Server started successfully
+2025-12-05 09:37:31 [44ms]	443411	aichat	0	[INFO]	[root]	sylar/config.cpp:84	loading file: /home/gbk/sylar/sylar/conf/config.yml
+2025-12-05 09:37:31 [44ms]	443411	aichat	0	[INFO]	[root]	sylar/main.cpp:59	ChatServer is running. Press Ctrl+C to exit.
+2025-12-05 09:37:31 [46ms]	443411	aichat	24	[INFO]	[root]	sylar/main.cpp:13	Server main coroutine starts.
+2025-12-05 09:37:31 [345ms]	443411	aichat	24	[INFO]	[root]	sylar/main.cpp:32	Server started successfully
+2025-12-05 09:50:27 [21ms]	445403	aichat	0	[INFO]	[root]	sylar/config.cpp:84	loading file: /home/gbk/sylar/sylar/conf/config.yml
+2025-12-05 09:50:27 [22ms]	445403	aichat	0	[INFO]	[root]	sylar/main.cpp:59	ChatServer is running. Press Ctrl+C to exit.
+2025-12-05 09:50:27 [23ms]	445403	aichat	24	[INFO]	[root]	sylar/main.cpp:13	Server main coroutine starts.
+2025-12-05 09:50:27 [124ms]	445403	aichat	24	[INFO]	[root]	sylar/main.cpp:32	Server started successfully
+2025-12-05 14:55:34 [44ms]	464822	aichat	0	[INFO]	[root]	sylar/config.cpp:84	loading file: /home/gbk/sylar/sylar/conf/config.yml
+2025-12-05 14:55:34 [46ms]	464822	aichat	0	[INFO]	[root]	sylar/main.cpp:59	ChatServer is running. Press Ctrl+C to exit.
+2025-12-05 14:55:34 [46ms]	464822	aichat	24	[INFO]	[root]	sylar/main.cpp:13	Server main coroutine starts.
+2025-12-05 14:55:35 [658ms]	464822	aichat	24	[INFO]	[root]	sylar/main.cpp:32	Server started successfully
+2025-12-05 15:03:26 [15ms]	466165	aichat	0	[INFO]	[root]	sylar/config.cpp:84	loading file: /home/gbk/sylar/sylar/conf/config.yml
+2025-12-05 15:03:26 [16ms]	466165	aichat	0	[INFO]	[root]	sylar/main.cpp:59	ChatServer is running. Press Ctrl+C to exit.
+2025-12-05 15:03:26 [17ms]	466165	aichat	24	[INFO]	[root]	sylar/main.cpp:13	Server main coroutine starts.
+2025-12-05 15:03:26 [128ms]	466165	aichat	24	[INFO]	[root]	sylar/main.cpp:32	Server started successfully
+2025-12-05 15:08:17 [22ms]	466874	aichat	0	[INFO]	[root]	sylar/config.cpp:84	loading file: /home/gbk/sylar/sylar/conf/config.yml
+2025-12-05 15:08:17 [22ms]	466874	aichat	0	[INFO]	[root]	sylar/main.cpp:59	ChatServer is running. Press Ctrl+C to exit.
+2025-12-05 15:08:17 [22ms]	466874	aichat	23	[INFO]	[root]	sylar/main.cpp:13	Server main coroutine starts.
+2025-12-05 15:08:17 [119ms]	466874	aichat	23	[INFO]	[root]	sylar/main.cpp:32	Server started successfully
+2025-12-05 15:28:10 [30ms]	468395	aichat	0	[INFO]	[root]	sylar/config.cpp:84	loading file: /home/gbk/sylar/sylar/conf/config.yml
+2025-12-05 15:28:10 [32ms]	468395	aichat	0	[INFO]	[root]	sylar/main.cpp:59	ChatServer is running. Press Ctrl+C to exit.
+2025-12-05 15:28:10 [32ms]	468395	aichat	24	[INFO]	[root]	sylar/main.cpp:13	Server main coroutine starts.
+2025-12-05 15:28:10 [129ms]	468395	aichat	24	[INFO]	[root]	sylar/main.cpp:32	Server started successfully
+2025-12-07 10:27:11 [104ms]	650365	aichat	0	[INFO]	[root]	sylar/config.cpp:84	loading file: /home/gbk/sylar/sylar/conf/config.yml
+2025-12-07 10:27:11 [106ms]	650365	aichat	0	[INFO]	[root]	sylar/main.cpp:59	ChatServer is running. Press Ctrl+C to exit.
+2025-12-07 10:27:11 [107ms]	650365	aichat	23	[INFO]	[root]	sylar/main.cpp:13	Server main coroutine starts.
+2025-12-07 10:27:11 [725ms]	650365	aichat	23	[INFO]	[root]	sylar/main.cpp:32	Server started successfully
+2025-12-07 10:28:20 [13ms]	650794	aichat	0	[INFO]	[root]	sylar/config.cpp:84	loading file: /home/gbk/sylar/sylar/conf/config.yml
+2025-12-07 10:28:20 [13ms]	650794	aichat	0	[INFO]	[root]	sylar/main.cpp:59	ChatServer is running. Press Ctrl+C to exit.
+2025-12-07 10:28:20 [13ms]	650794	aichat	23	[INFO]	[root]	sylar/main.cpp:13	Server main coroutine starts.
+2025-12-07 10:28:20 [111ms]	650794	aichat	23	[INFO]	[root]	sylar/main.cpp:32	Server started successfully
+2025-12-07 10:36:57 [18ms]	655239	aichat	0	[INFO]	[root]	sylar/config.cpp:84	loading file: /home/gbk/sylar/sylar/conf/config.yml
+2025-12-07 10:36:57 [19ms]	655239	aichat	0	[INFO]	[root]	sylar/main.cpp:59	ChatServer is running. Press Ctrl+C to exit.
+2025-12-07 10:36:57 [19ms]	655239	aichat	24	[INFO]	[root]	sylar/main.cpp:13	Server main coroutine starts.
+2025-12-07 10:36:57 [142ms]	655239	aichat	24	[INFO]	[root]	sylar/main.cpp:32	Server started successfully
+2025-12-07 10:46:09 [16ms]	658445	aichat	0	[INFO]	[root]	sylar/config.cpp:84	loading file: /home/gbk/sylar/sylar/conf/config.yml
+2025-12-07 10:46:09 [16ms]	658445	aichat	0	[INFO]	[root]	sylar/main.cpp:59	ChatServer is running. Press Ctrl+C to exit.
+2025-12-07 10:46:09 [16ms]	658445	aichat	23	[INFO]	[root]	sylar/main.cpp:13	Server main coroutine starts.
+2025-12-07 10:46:10 [49ms]	658445	aichat	23	[INFO]	[root]	sylar/main.cpp:32	Server started successfully
+2025-12-07 10:46:22 [10ms]	658777	aichat	0	[INFO]	[root]	sylar/config.cpp:84	loading file: /home/gbk/sylar/sylar/conf/config.yml
+2025-12-07 10:46:22 [10ms]	658777	aichat	0	[INFO]	[root]	sylar/main.cpp:59	ChatServer is running. Press Ctrl+C to exit.
+2025-12-07 10:46:22 [11ms]	658777	aichat	24	[INFO]	[root]	sylar/main.cpp:13	Server main coroutine starts.
+2025-12-07 10:46:22 [42ms]	658777	aichat	24	[INFO]	[root]	sylar/main.cpp:32	Server started successfully
+2025-12-07 10:49:43 [10ms]	659945	aichat	0	[INFO]	[root]	sylar/config.cpp:84	loading file: /home/gbk/sylar/sylar/conf/config.yml
+2025-12-07 10:49:43 [10ms]	659945	aichat	0	[INFO]	[root]	sylar/main.cpp:59	ChatServer is running. Press Ctrl+C to exit.
+2025-12-07 10:49:43 [10ms]	659945	aichat	24	[INFO]	[root]	sylar/main.cpp:13	Server main coroutine starts.
+2025-12-07 10:49:43 [43ms]	659945	aichat	24	[INFO]	[root]	sylar/main.cpp:32	Server started successfully
+2025-12-07 10:59:45 [17ms]	663496	aichat	0	[INFO]	[root]	sylar/config.cpp:84	loading file: /home/gbk/sylar/sylar/conf/config.yml
+2025-12-07 10:59:45 [18ms]	663496	aichat	0	[INFO]	[root]	sylar/main.cpp:59	ChatServer is running. Press Ctrl+C to exit.
+2025-12-07 10:59:45 [18ms]	663496	aichat	23	[INFO]	[root]	sylar/main.cpp:13	Server main coroutine starts.
+2025-12-07 10:59:45 [88ms]	663496	aichat	23	[INFO]	[root]	sylar/main.cpp:32	Server started successfully
+2025-12-08 09:43:04 [92ms]	1147399	aichat	0	[INFO]	[root]	sylar/config.cpp:84	loading file: /home/gbk/sylar/sylar/conf/config.yml
+2025-12-08 09:43:04 [94ms]	1147399	aichat	0	[INFO]	[root]	sylar/main.cpp:59	ChatServer is running. Press Ctrl+C to exit.
+2025-12-08 09:43:04 [95ms]	1147399	aichat	24	[INFO]	[root]	sylar/main.cpp:13	Server main coroutine starts.
+2025-12-08 09:43:05 [615ms]	1147399	aichat	24	[INFO]	[root]	sylar/main.cpp:32	Server started successfully
+2025-12-08 09:47:03 [29ms]	1149875	aichat	0	[INFO]	[root]	sylar/config.cpp:84	loading file: /home/gbk/sylar/sylar/conf/config.yml
+2025-12-08 09:47:03 [30ms]	1149875	aichat	0	[INFO]	[root]	sylar/main.cpp:59	ChatServer is running. Press Ctrl+C to exit.
+2025-12-08 09:47:03 [30ms]	1149875	aichat	23	[INFO]	[root]	sylar/main.cpp:13	Server main coroutine starts.
+2025-12-08 09:47:04 [143ms]	1149875	aichat	23	[INFO]	[root]	sylar/main.cpp:32	Server started successfully
+2025-12-08 11:00:53 [53ms]	1174762	aichat	0	[INFO]	[root]	sylar/config.cpp:84	loading file: /home/gbk/sylar/sylar/conf/config.yml
+2025-12-08 11:00:53 [55ms]	1174762	aichat	0	[INFO]	[root]	sylar/main.cpp:59	ChatServer is running. Press Ctrl+C to exit.
+2025-12-08 11:00:53 [55ms]	1174762	aichat	23	[INFO]	[root]	sylar/main.cpp:13	Server main coroutine starts.
+2025-12-08 11:00:53 [636ms]	1174762	aichat	23	[INFO]	[root]	sylar/main.cpp:32	Server started successfully
+2025-12-08 11:13:52 [19ms]	1179326	aichat	0	[INFO]	[root]	sylar/config.cpp:84	loading file: /home/gbk/sylar/sylar/conf/config.yml
+2025-12-08 11:13:52 [20ms]	1179326	aichat	0	[INFO]	[root]	sylar/main.cpp:59	ChatServer is running. Press Ctrl+C to exit.
+2025-12-08 11:13:52 [20ms]	1179326	aichat	23	[INFO]	[root]	sylar/main.cpp:13	Server main coroutine starts.
+2025-12-08 11:13:52 [121ms]	1179326	aichat	23	[INFO]	[root]	sylar/main.cpp:32	Server started successfully
+2025-12-08 11:18:32 [9ms]	1181494	aichat	0	[INFO]	[root]	sylar/config.cpp:84	loading file: /home/gbk/sylar/sylar/conf/config.yml
+2025-12-08 11:18:32 [10ms]	1181494	aichat	0	[INFO]	[root]	sylar/main.cpp:59	ChatServer is running. Press Ctrl+C to exit.
+2025-12-08 11:18:32 [10ms]	1181494	aichat	24	[INFO]	[root]	sylar/main.cpp:13	Server main coroutine starts.
+2025-12-08 11:18:32 [84ms]	1181494	aichat	24	[INFO]	[root]	sylar/main.cpp:32	Server started successfully
+2025-12-08 15:23:34 [155ms]	1258505	aichat	0	[INFO]	[root]	sylar/config.cpp:84	loading file: /home/gbk/sylar/sylar/conf/config.yml
+2025-12-08 15:23:34 [158ms]	1258505	aichat	0	[INFO]	[root]	sylar/main.cpp:59	ChatServer is running. Press Ctrl+C to exit.
+2025-12-08 15:23:34 [158ms]	1258505	aichat	23	[INFO]	[root]	sylar/main.cpp:13	Server main coroutine starts.
+2025-12-08 15:23:34 [740ms]	1258505	aichat	23	[INFO]	[root]	sylar/main.cpp:32	Server started successfully
+2025-12-08 15:37:49 [31ms]	1263268	aichat	0	[INFO]	[root]	sylar/config.cpp:84	loading file: /home/gbk/sylar/sylar/conf/config.yml
+2025-12-08 15:37:49 [31ms]	1263268	aichat	0	[INFO]	[root]	sylar/main.cpp:59	ChatServer is running. Press Ctrl+C to exit.
+2025-12-08 15:37:49 [32ms]	1263268	aichat	23	[INFO]	[root]	sylar/main.cpp:13	Server main coroutine starts.
+2025-12-08 15:37:49 [175ms]	1263268	aichat	23	[INFO]	[root]	sylar/main.cpp:32	Server started successfully
+2025-12-08 15:48:18 [21ms]	1267445	aichat	0	[INFO]	[root]	sylar/config.cpp:84	loading file: /home/gbk/sylar/sylar/conf/config.yml
+2025-12-08 15:48:18 [21ms]	1267445	aichat	0	[INFO]	[root]	sylar/main.cpp:59	ChatServer is running. Press Ctrl+C to exit.
+2025-12-08 15:48:18 [22ms]	1267445	aichat	23	[INFO]	[root]	sylar/main.cpp:13	Server main coroutine starts.
+2025-12-08 15:48:18 [104ms]	1267445	aichat	23	[INFO]	[root]	sylar/main.cpp:32	Server started successfully
+2025-12-08 16:05:09 [12ms]	1273731	aichat	0	[INFO]	[root]	sylar/config.cpp:84	loading file: /home/gbk/sylar/sylar/conf/config.yml
+2025-12-08 16:05:09 [13ms]	1273731	aichat	0	[INFO]	[root]	sylar/main.cpp:59	ChatServer is running. Press Ctrl+C to exit.
+2025-12-08 16:05:09 [13ms]	1273731	aichat	24	[INFO]	[root]	sylar/main.cpp:13	Server main coroutine starts.
+2025-12-08 16:05:09 [66ms]	1273731	aichat	24	[INFO]	[root]	sylar/main.cpp:32	Server started successfully
+2025-12-08 16:06:12 [9ms]	1274138	aichat	0	[INFO]	[root]	sylar/config.cpp:84	loading file: /home/gbk/sylar/sylar/conf/config.yml
+2025-12-08 16:06:12 [9ms]	1274138	aichat	0	[INFO]	[root]	sylar/main.cpp:59	ChatServer is running. Press Ctrl+C to exit.
+2025-12-08 16:06:12 [9ms]	1274138	aichat	23	[INFO]	[root]	sylar/main.cpp:13	Server main coroutine starts.
+2025-12-08 16:06:12 [39ms]	1274138	aichat	23	[INFO]	[root]	sylar/main.cpp:32	Server started successfully
+2025-12-08 16:25:21 [19ms]	1281147	aichat	0	[INFO]	[root]	sylar/config.cpp:84	loading file: /home/gbk/sylar/sylar/conf/config.yml
+2025-12-08 16:25:21 [19ms]	1281147	aichat	0	[INFO]	[root]	sylar/main.cpp:59	ChatServer is running. Press Ctrl+C to exit.
+2025-12-08 16:25:21 [20ms]	1281147	aichat	23	[INFO]	[root]	sylar/main.cpp:13	Server main coroutine starts.
+2025-12-08 16:25:21 [79ms]	1281147	aichat	23	[INFO]	[root]	sylar/main.cpp:32	Server started successfully
+2025-12-08 17:15:01 [124ms]	1298873	aichat	0	[INFO]	[root]	sylar/config.cpp:84	loading file: /home/gbk/sylar/sylar/conf/config.yml
+2025-12-08 17:15:01 [126ms]	1298873	aichat	0	[INFO]	[root]	sylar/main.cpp:59	ChatServer is running. Press Ctrl+C to exit.
+2025-12-08 17:15:01 [127ms]	1298873	aichat	23	[INFO]	[root]	sylar/main.cpp:13	Server main coroutine starts.
+2025-12-08 17:15:02 [641ms]	1298873	aichat	23	[INFO]	[root]	sylar/main.cpp:32	Server started successfully
+2025-12-08 17:22:53 [25ms]	1301613	aichat	0	[INFO]	[root]	sylar/config.cpp:84	loading file: /home/gbk/sylar/sylar/conf/config.yml
+2025-12-08 17:22:53 [25ms]	1301613	aichat	0	[INFO]	[root]	sylar/main.cpp:59	ChatServer is running. Press Ctrl+C to exit.
+2025-12-08 17:22:53 [26ms]	1301613	aichat	23	[INFO]	[root]	sylar/main.cpp:13	Server main coroutine starts.
+2025-12-08 17:22:53 [123ms]	1301613	aichat	23	[INFO]	[root]	sylar/main.cpp:32	Server started successfully
+2025-12-08 19:36:29 [138ms]	1343692	aichat	0	[INFO]	[root]	sylar/config.cpp:84	loading file: /home/gbk/sylar/sylar/conf/config.yml
+2025-12-08 19:36:29 [142ms]	1343692	aichat	0	[INFO]	[root]	sylar/main.cpp:59	ChatServer is running. Press Ctrl+C to exit.
+2025-12-08 19:36:29 [143ms]	1343692	aichat	23	[INFO]	[root]	sylar/main.cpp:13	Server main coroutine starts.
+2025-12-08 19:36:29 [673ms]	1343692	aichat	23	[INFO]	[root]	sylar/main.cpp:32	Server started successfully
+2025-12-08 20:19:55 [36ms]	1360292	aichat	0	[INFO]	[root]	sylar/config.cpp:84	loading file: /home/gbk/sylar/sylar/conf/config.yml
+2025-12-08 20:19:55 [40ms]	1360292	aichat	0	[INFO]	[root]	sylar/main.cpp:59	ChatServer is running. Press Ctrl+C to exit.
+2025-12-08 20:19:55 [40ms]	1360292	aichat	23	[INFO]	[root]	sylar/main.cpp:13	Server main coroutine starts.
+2025-12-08 20:19:55 [224ms]	1360292	aichat	23	[INFO]	[root]	sylar/main.cpp:32	Server started successfully
+2025-12-08 20:23:20 [10ms]	1361476	aichat	0	[INFO]	[root]	sylar/config.cpp:84	loading file: /home/gbk/sylar/sylar/conf/config.yml
+2025-12-08 20:23:20 [11ms]	1361476	aichat	0	[INFO]	[root]	sylar/main.cpp:59	ChatServer is running. Press Ctrl+C to exit.
+2025-12-08 20:23:20 [11ms]	1361476	aichat	24	[INFO]	[root]	sylar/main.cpp:13	Server main coroutine starts.
+2025-12-08 20:23:21 [65ms]	1361476	aichat	24	[INFO]	[root]	sylar/main.cpp:32	Server started successfully
+2025-12-08 20:31:23 [12ms]	1365767	aichat	0	[INFO]	[root]	sylar/config.cpp:84	loading file: /home/gbk/sylar/sylar/conf/config.yml
+2025-12-08 20:31:23 [15ms]	1365767	aichat	0	[INFO]	[root]	sylar/main.cpp:59	ChatServer is running. Press Ctrl+C to exit.
+2025-12-08 20:31:23 [15ms]	1365767	aichat	23	[INFO]	[root]	sylar/main.cpp:13	Server main coroutine starts.
+2025-12-08 20:31:23 [69ms]	1365767	aichat	23	[INFO]	[root]	sylar/main.cpp:32	Server started successfully
+2025-12-08 21:00:16 [15ms]	1375658	aichat	0	[INFO]	[root]	sylar/config.cpp:84	loading file: /home/gbk/sylar/sylar/conf/config.yml
+2025-12-08 21:00:16 [16ms]	1375658	aichat	0	[INFO]	[root]	sylar/main.cpp:59	ChatServer is running. Press Ctrl+C to exit.
+2025-12-08 21:00:16 [16ms]	1375658	aichat	24	[INFO]	[root]	sylar/main.cpp:13	Server main coroutine starts.
+2025-12-08 21:00:16 [67ms]	1375658	aichat	24	[INFO]	[root]	sylar/main.cpp:32	Server started successfully
+2025-12-09 09:52:46 [66ms]	62268	aichat	0	[INFO]	[root]	sylar/config.cpp:84	loading file: /home/gbk/sylar/sylar/conf/config.yml
+2025-12-09 09:52:46 [71ms]	62268	aichat	0	[INFO]	[root]	sylar/main.cpp:59	ChatServer is running. Press Ctrl+C to exit.
+2025-12-09 09:52:46 [71ms]	62268	aichat	23	[INFO]	[root]	sylar/main.cpp:13	Server main coroutine starts.
+2025-12-09 09:52:47 [639ms]	62268	aichat	23	[INFO]	[root]	sylar/main.cpp:32	Server started successfully

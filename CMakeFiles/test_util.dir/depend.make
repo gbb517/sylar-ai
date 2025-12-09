@@ -34,4 +34,6 @@ CMakeFiles/test_util.dir/tests/test_util.cpp.o: sylar/thread.h
 CMakeFiles/test_util.dir/tests/test_util.cpp.o: sylar/timer.h
 CMakeFiles/test_util.dir/tests/test_util.cpp.o: sylar/uri.h
 CMakeFiles/test_util.dir/tests/test_util.cpp.o: sylar/util.h
+CMakeFiles/test_util.dir/tests/test_util.cpp.o: sylar/util/hash_util.h
+CMakeFiles/test_util.dir/tests/test_util.cpp.o: sylar/util/json_util.h
 

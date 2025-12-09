@@ -26,17 +26,35 @@ int32_t http::ChatSessionsServlet::handle(HttpRequest::ptr request,
         int userid = userinfo.user_id;
 
         // 2. 从服务器状态中获取该用户的所有对话 sessionId
-        std::vector<std::pair<std::string, std::string>> sid_ques;
+        struct SessionInfo {
+            std::string sid;
+            std::string question;
+            std::string modelType; 
+        };
+        std::vector<SessionInfo> sessionList;
         {
             // 直接访问 m_chatInformation 获取用户所有会话id
             MutexType::Lock lock(m_server->m_mutexForChatInfomation);
             // 防止在 sessionsIdsMap 中获取，保证数据一致性
             auto it = m_server->m_chatInfomation.find(userid);
+            if(it == m_server->m_chatInfomation.end() || it->second.empty()){
+                lock.unlock();
+                // 内存中没有数据，尝试从数据库加载
+                m_server->loadSessionsFromDB(userid);
+                SYLAR_LOG_INFO(g_logger) << "Memory cache miss for user " << userid << ", try loading from DB (Not Implemented yet)";
+                lock.lock(); // 重新加锁
+                // 重新获取信息
+                it = m_server->m_chatInfomation.find(userid); 
+            }
             if(it != m_server->m_chatInfomation.end()){
                 for(const auto& session : it->second){
-                    // {sid, first.question}
-                    sid_ques.push_back({session.first, session.second->getMessages().front().first});
+                    std::string sid = session.first;
+                    auto aihelper = session.second;
+                    std::string firstQuestion = aihelper->getMessages().front().first;
+                    std::string modelType = aihelper->getModelType();
+                    sessionList.push_back({sid, firstQuestion, modelType});
                 }
+                
             }
         }
 
@@ -44,11 +62,12 @@ int32_t http::ChatSessionsServlet::handle(HttpRequest::ptr request,
         Json::Value successResp;
         successResp["success"] = true;
         Json::Value sessionArray(Json::arrayValue);
-        for(const auto& session : sid_ques){
+        for(const auto& session : sessionList){
             Json::Value s;
-            s["sessionId"] = session.first;
+            s["sessionId"] = session.sid;
             // s["name"] = "会话 " + sid; 
-            s["name"] = session.second.length() > 20 ? session.second.substr(0, 20) + "..." : session.second;
+            s["name"] = session.question;
+            s["modelType"] = session.modelType;
             sessionArray.append(s);
         }
         successResp["sessions"] = sessionArray;

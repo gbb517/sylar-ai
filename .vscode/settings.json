@@ -75,7 +75,9 @@
         "typeindex": "cpp",
         "bitset": "cpp",
         "regex": "cpp",
-        "shared_mutex": "cpp"
+        "shared_mutex": "cpp",
+        "codecvt": "cpp",
+        "forward_list": "cpp"
     },
     "C_Cpp.codeAnalysis.clangTidy.checks.disabled": [
         // "clang-diagnostic-error"

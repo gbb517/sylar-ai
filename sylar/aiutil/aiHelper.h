@@ -50,6 +50,9 @@ public:
     // 发送删除会话sql
     static void pushDeleteMessageToMysql(int userid, const std::string& sessionid);
 
+    // 获取模型类型名称
+    std::string getModelType() const;
+
 private:
     // std::string escapeString(const std::string& input);
 
@@ -62,6 +65,8 @@ private:
 private:
     /// 模型
     AIStrategy::ptr strategy;
+
+    std::string m_modelType = "阿里百炼";;
 
     //一个用户针对一个AIHelper，messages存放用户的历史对话
     //偶数下标代表用户的信息，奇数下标是ai返回的内容
