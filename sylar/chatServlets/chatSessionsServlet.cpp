@@ -68,6 +68,7 @@ int32_t http::ChatSessionsServlet::handle(HttpRequest::ptr request,
             // s["name"] = "会话 " + sid; 
             s["name"] = session.question;
             s["modelType"] = session.modelType;
+            SYLAR_LOG_INFO(g_logger) << "Switch session: " << session.sid << " , name: " << session.question << " , modelType: " << session.modelType;
             sessionArray.append(s);
         }
         successResp["sessions"] = sessionArray;

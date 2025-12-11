@@ -72,7 +72,7 @@ void ChatServer::loadChatHistoryFromDB(){
     SYLAR_LOG_INFO(g_logger) << "Loading chat history from database...";
 
     // 查询--内部会自动登录,使用连接池连接mysql
-    auto res = MySQLUtil::Query("aichat", "SELECT id, username,session_id, is_user, content, ts FROM chat_message ORDER BY ts ASC, id ASC");
+    auto res = MySQLUtil::Query("aichat", "SELECT id, username, session_id, is_user, content, ts, modelType FROM chat_message ORDER BY ts ASC, id ASC");
 
     if (!res) {
         SYLAR_LOG_ERROR(g_logger) << "Failed to load chat history from MySQL.";
@@ -86,6 +86,7 @@ void ChatServer::loadChatHistoryFromDB(){
         std::string sessionid = res->getString(2);
         std::string content = res->getString(4);
         int64_t ts = res->getInt64(5);
+        std::string modelType = res->getString(6);
         SYLAR_LOG_INFO(g_logger) << count << "th [" << userid << "]-[ " << sessionid << "]: " << content;
         // 写入chat消息
         MutexType::Lock lock(m_mutexForChatInfomation);
@@ -95,11 +96,14 @@ void ChatServer::loadChatHistoryFromDB(){
 
         AIHelper::ptr helper;
         auto itsession = usersessions.find(sessionid);
+        
         if(itsession == usersessions.end()){
             helper = std::make_shared<AIHelper>();
+            helper->setModelType(modelType);
             usersessions[sessionid] = helper;
         }else{
             helper = itsession->second;
+            helper->setModelType(modelType);
         }
 
         // map存入会话记录
@@ -147,9 +151,11 @@ void ChatServer::loadSessionsFromDB(int userid){
         if(tempSessions.find(sessionid) == tempSessions.end()){
             auto helper = std::make_shared<AIHelper>();
             // if(!modelType.empty()) helper->strategy->getModel(); // 恢复模型类型
+            
             tempSessions[sessionid] = helper;
         }
         tempSessions[sessionid]->restoreMessage(content, ts);
+        tempSessions[sessionid]->setModelType(modelType);
         count++;
     }
     // 批量写入全局内存 (只加一次锁)
@@ -218,7 +224,7 @@ AIHelper::ptr ChatServer::loadHistoryForSession(int userId, std::string& session
     }
 
     // 使用预处理语句查询
-    auto res = db->queryStmt("SELECT content, ts FROM chat_message WHERE id = ? AND session_id = ? ORDER BY ts ASC", 
+    auto res = db->queryStmt("SELECT content, ts, modelType FROM chat_message WHERE id = ? AND session_id = ? ORDER BY ts ASC", 
                              userId, sessionId);
     if (!res) {
         SYLAR_LOG_ERROR(g_logger) << "Query chat history failed: " << db->getErrStr();
@@ -229,7 +235,9 @@ AIHelper::ptr ChatServer::loadHistoryForSession(int userId, std::string& session
     while(res->next()){
         std::string content = res->getString(0);
         long long ts = res->getInt64(1);
+        std::string modelType = res->getString(2);
         aiHelper->restoreMessage(content, ts);
+        // aiHelper->setModelType(modelType);
     }
 
     SYLAR_LOG_INFO(g_logger) << "Loaded " << aiHelper->getMessages().size() 

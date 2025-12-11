@@ -26,7 +26,7 @@ void AIHelper::addMessage(int userid, const std::string& username, bool is_user,
     // 消息, 时间戳
     messages.push_back({userinput, ms});
     // 消息队列异步入库
-    pushMessageToMysql(userid, username, is_user, userinput, ms, sessionid);
+    pushMessageToMysql(userid, username, is_user, userinput, ms, sessionid, getModelType());
 }
 
 void AIHelper::restoreMessage(const std::string& userinput, long long ms){
@@ -38,7 +38,7 @@ std::string AIHelper::chat(int userid, const std::string& username, const std::s
                         const std::string& userquestion, const std::string& modeltype){
     // 设置策略
     setStrategy(StrategyFactoryMgr::GetInstance()->create(modeltype));
-
+    
     if(false == strategy->m_isMCPModel){
         // 添加用户问题
         addMessage(userid, username, true, userquestion, sessionid);
@@ -416,7 +416,7 @@ void AIHelper::executeCurlStream(const Json::Value& payload, std::function<bool(
 }
 
 // 生产者：创建描述sql的Json消息
-void AIHelper::pushMessageToMysql(int userid, const std::string& username, bool is_user, const std::string& userinput, long long ms, const std::string& sessionid){
+void AIHelper::pushMessageToMysql(int userid, const std::string& username, bool is_user, const std::string& userinput, long long ms, const std::string& sessionid, std::string modeltype){
     // SQL 语句模板，使用 '?'作为占位符——消费者的sql语句
     // const std::string sql = "INSERT INTO chat_message (id, username, session_id, is_user, content, ts) "
     //                         "VALUES (?, ?, ?, ?, ?, ?)";
@@ -432,6 +432,7 @@ void AIHelper::pushMessageToMysql(int userid, const std::string& username, bool 
     data["username"] = username;
     data["session_id"] = sessionid;
     data["is_user"] = is_user;
+    data["modelType"] = modeltype;
     data["content"] = userinput;
     data["ts"] = (Json::Int64)ms; // 显式转换为 Json::Int64 以保证类型正确
     task_payload["data"] = data;
@@ -461,21 +462,3 @@ void AIHelper::pushDeleteMessageToMysql(int userid, const std::string& sessionid
     MQMgr::GetInstance()->publish("sql_queue", message_body);
 }
 
-std::string AIHelper::getModelType() const{
-    if(strategy){
-        std::string mode_type = strategy->getModel();
-        if(mode_type == "qwen-plus") {
-            return "阿里百炼";
-        } 
-        else if(mode_type == "doubao-seed-1-6-thinking-250715"){
-            return "豆包";
-        }
-        else if(mode_type == "qwen-plus-RAG"){
-            return "阿里百炼RAG";
-        }
-        else if(mode_type == "qwen-plus-Mcp"){
-            return "阿里百炼Mcp";
-        }
-    }
-    return "阿里百炼";
-}

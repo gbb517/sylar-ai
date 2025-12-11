@@ -45,13 +45,48 @@ public:
     std::vector<std::pair<std::string, long long>> getMessages();
 
     // 加入到mysql的接口（提供加入到线程池的接口，线程池做异步mysql更新操作）
-    static void pushMessageToMysql(int userid, const std::string& username, bool is_user, const std::string& userinput, long long ms, const std::string& sessionid);
+    static void pushMessageToMysql(int userid, const std::string& username, bool is_user, const std::string& userinput, long long ms, const std::string& sessionid, std::string modeltype);
 
     // 发送删除会话sql
     static void pushDeleteMessageToMysql(int userid, const std::string& sessionid);
 
     // 获取模型类型名称
-    std::string getModelType() const;
+    std::string getModelType() const { 
+        if(!m_modelType.empty()){
+            if(m_modelType == "1") {
+                return "阿里百炼";
+            } 
+            else if(m_modelType == "2"){
+                return "豆包";
+            }
+            else if(m_modelType == "3"){
+                return "阿里百炼RAG";
+            }
+            else if(m_modelType == "4"){
+                return "阿里百炼Mcp";
+            }
+        }
+        return "阿里百炼";
+    }
+    void setModelType(std::string model) { m_modelType = model; }
+    //std::string AIHelper::getModelType() const{
+    //     if(strategy){
+    //         std::string mode_type = strategy->getModel();
+    //         if(mode_type == "qwen-plus") {
+    //             return "阿里百炼";
+    //         } 
+    //         else if(mode_type == "doubao-seed-1-6-thinking-250715"){
+    //             return "豆包";
+    //         }
+    //         else if(mode_type == "qwen-plus-RAG"){
+    //             return "阿里百炼RAG";
+    //         }
+    //         else if(mode_type == "qwen-plus-Mcp"){
+    //             return "阿里百炼Mcp";
+    //         }
+    //     }
+    //     return "阿里百炼";
+    // }
 
 private:
     // std::string escapeString(const std::string& input);
@@ -66,7 +101,7 @@ private:
     /// 模型
     AIStrategy::ptr strategy;
 
-    std::string m_modelType = "阿里百炼";;
+    std::string m_modelType = "1"; // 默认 阿里百炼
 
     //一个用户针对一个AIHelper，messages存放用户的历史对话
     //偶数下标代表用户的信息，奇数下标是ai返回的内容

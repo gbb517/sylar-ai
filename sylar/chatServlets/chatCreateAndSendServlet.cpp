@@ -54,7 +54,8 @@ int32_t http::ChatCreateAndSendServlet::handle(HttpRequest::ptr request,
 
         // 3b. 创建一个新的 AIHelper 实例并存入缓存
         auto aiHelper = std::make_shared<AIHelper>();
-
+        // 第一次聊天时更新
+        aiHelper->setModelType(modelType);
         {
             MutexType::Lock lock(m_server->m_mutexForChatInfomation);
             // 直接插入，无需检查是否存在，因为ID是新生成的

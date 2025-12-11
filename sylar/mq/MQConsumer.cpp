@@ -101,7 +101,7 @@ void MQConsumer::executeMysql(const std::string& message_body){
     // sql 操作
     if(op_type == "INSERT_MESSAGE"){
         // 预处理语句
-        const char* sql = "INSERT INTO chat_message (id, username, session_id, is_user, content, ts) "
+        const char* sql = "INSERT INTO chat_message (id, username, session_id, is_user, content, ts, modelType) "
                         "VALUES (?, ?, ?, ?, ?, ?)";
         rt = db->execStmt(sql, 
                             JsonUtil::GetInt32(data, "id"),
@@ -109,7 +109,8 @@ void MQConsumer::executeMysql(const std::string& message_body){
                             JsonUtil::GetString(data, "session_id"),
                             data.isMember("is_user") && data["is_user"].asBool() ? 1 : 0,
                             JsonUtil::GetString(data, "content"),
-                            JsonUtil::GetInt64(data, "ts"));
+                            JsonUtil::GetInt64(data, "ts"),
+                            JsonUtil::GetString(data, "modelType"));
         SYLAR_LOG_INFO(g_logger) << "Executed INSERT_MESSAGE. sessionId=" 
                                  << JsonUtil::GetString(data, "session_id") 
                                  << ", userId=" << JsonUtil::GetInt32(data, "id");

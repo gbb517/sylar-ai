@@ -898,7 +898,8 @@
 
             currentSessionId = String(id); tempSession = false; clearMessages();
 
-            const mName = sessions[id].modelType || "阿里百炼";
+            const mName = sessions[id].modelType || "未知";
+            // const mName = "未知";
             currentModelBadge.textContent = mName;
             
             document.querySelectorAll('.session-list li').forEach(li => {
@@ -1252,8 +1253,9 @@
                         sessions[sid] = { 
                             name: rawName, 
                             messages: [] ,
-                            modelType: s.modelType || "阿里百炼" 
+                            modelType: s.modelType || "未知" 
                         };
+                        console.log("Switching to session:", id, "Model:", sessions[id].modelType);
                     });
                     renderSessionList();
                 }
