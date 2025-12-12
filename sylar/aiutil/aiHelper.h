@@ -64,6 +64,8 @@ public:
             }
             else if(m_modelType == "4"){
                 return "阿里百炼Mcp";
+            }else{
+                return m_modelType;
             }
         }
         return "阿里百炼";

@@ -64,14 +64,25 @@ std::string AIHelper::chat(int userid, const std::string& username, const std::s
 
     // 根据 messages 创建请求
     Json::Value firstReq = strategy->buildRequest(messages);
+    SYLAR_LOG_INFO(g_logger) << "MCP Request Payload: " << JsonUtil::ToString(firstReq);
     // 执行请求
     Json::Value firstResq = executeCurl(firstReq);
+    SYLAR_LOG_INFO(g_logger) << "MCP Raw Response: " << JsonUtil::ToString(firstResq);
     // 模型回答--返回需要调用工具及参数
     std::string aiResult = strategy->parserResponse(firstResq);
     // 用完立即移除MCP提示词
     messages.pop_back();
 
     SYLAR_LOG_INFO(g_logger) <<  "aiResult is " << aiResult;
+
+    // 如果模型返回空，直接返回错误提示
+    if (aiResult.empty()) {
+        std::string errMsg = "抱歉，模型未返回有效内容。";
+        addMessage(userid, username, true, userquestion, sessionid);
+        addMessage(userid, username, false, errMsg, sessionid);
+        return errMsg;
+    }
+
     // 解析AI响应（是否工具调用）
     AIToolCall call = config.parseAIResponse(aiResult);
 

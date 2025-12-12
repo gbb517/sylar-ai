@@ -102,7 +102,7 @@ void MQConsumer::executeMysql(const std::string& message_body){
     if(op_type == "INSERT_MESSAGE"){
         // 预处理语句
         const char* sql = "INSERT INTO chat_message (id, username, session_id, is_user, content, ts, modelType) "
-                        "VALUES (?, ?, ?, ?, ?, ?)";
+                        "VALUES (?, ?, ?, ?, ?, ?, ?)";
         rt = db->execStmt(sql, 
                             JsonUtil::GetInt32(data, "id"),
                             JsonUtil::GetString(data, "username"),

@@ -58,7 +58,7 @@ int32_t http::ChatSpeechServlet::handle(HttpRequest::ptr request,
             throw std::runtime_error("Failed to initialize speech processor (get access token).");
         }
         std::string speechUrl;
-        if(text_to_synthesize.size() <= 60){
+        if(text_to_synthesize.size() <= 100){
             speechUrl = speechProcessor.synthesize_short(text_to_synthesize);
         }else{
             speechUrl = speechProcessor.synthesize(text_to_synthesize);

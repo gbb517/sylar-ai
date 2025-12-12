@@ -187,7 +187,7 @@ std::string AliyunMcpStrategy::getApiKey() const {
 }
 
 std::string AliyunMcpStrategy::getModel() const {
-    return "qwen-plus-Mcp";
+    return "qwen-plus";
 }
 
 Json::Value AliyunMcpStrategy::buildRequest(const std::vector<std::pair<std::string, long long>>& messages) const{

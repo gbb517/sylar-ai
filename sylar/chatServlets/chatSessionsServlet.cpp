@@ -2,6 +2,7 @@
 #include "sylar/util/json_util.h"
 #include "sylar/log.h"
 
+
 static Logger::ptr g_logger = SYLAR_LOG_NAME("system");
 
 http::ChatSessionsServlet::ChatSessionsServlet(ChatServer* server)
@@ -52,6 +53,7 @@ int32_t http::ChatSessionsServlet::handle(HttpRequest::ptr request,
                     auto aihelper = session.second;
                     std::string firstQuestion = aihelper->getMessages().front().first;
                     std::string modelType = aihelper->getModelType();
+                    // std::string modelType = "1"; // 默认模型类型，因为DB中未存储模型类型
                     sessionList.push_back({sid, firstQuestion, modelType});
                 }
                 

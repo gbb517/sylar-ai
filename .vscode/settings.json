@@ -91,6 +91,7 @@
     "terminal.integrated.mouseWheelZoom": true,
     "remote.SSH.remoteServerListenOnSocket": true,
     "github.copilot.editor.enableAutoCompletions": true,
+    "remote.tunnels.tunnelCredentialCommand": null,
     // "C_Cpp.default.intelliSenseMode": "linux-gcc-x64",
     // "C_Cpp.errorSquiggles": "enabled",
     // "editor.inlineSuggest.syntaxHighlightingEnabled": true,
