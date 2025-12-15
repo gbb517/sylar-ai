@@ -1,5 +1,5 @@
 chatserver:
-    port : 8881
+    port : 8888
 
 tcp_server:
     read_timeout : 120000

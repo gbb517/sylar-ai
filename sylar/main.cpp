@@ -6,7 +6,7 @@
 
 static Logger::ptr g_logger = SYLAR_LOG_ROOT();
 IOManager::ptr worker;
-static ConfigVar<int>::ptr g_server_port = Config::Lookup<int>("chatserver.port", 8881, "ChatServer Port");
+static ConfigVar<int>::ptr g_server_port = Config::Lookup<int>("chatserver.port", 8888, "ChatServer Port");
 static std::string mq_host = Config::Lookup<std::string>("mq.host", "localhost", "RabbitMQ Host")->getValue();
 static std::string mq_queue = Config::Lookup<std::string>("mq.queue_name", "sql_queue", "SQL Queue Name")->getValue();
 void run_server(){

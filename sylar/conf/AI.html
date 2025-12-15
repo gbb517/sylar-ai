@@ -222,6 +222,30 @@
             transition: all 0.3s;
         }
 
+        /* 退出按钮 */
+        .logout-btn-header {
+            position: absolute;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: transparent;
+            border: 1px solid var(--border-color);
+            color: var(--text-secondary);
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 13px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.2s;
+        }
+        .logout-btn-header:hover {
+            background: #fee2e2;
+            color: #ef4444;
+            border-color: #fecaca;
+        }
+
         /* 消息容器 */
         #chat-container {
             flex: 1;
@@ -618,9 +642,13 @@
          <header class="chat-header">
             AI 智能助手
             <span id="current-model-badge" class="model-badge">阿里百炼</span>
+
+            <button class="logout-btn-header" onclick="logout()">
+                <i class="fa-solid fa-power-off"></i> 退出
+            </button>
         </header>
 
-        <!-- 新增：欢迎界面容器 -->
+        <!-- 欢迎界面容器 -->
         <div id="welcome-screen">
             <i class="fa-regular fa-comments"></i>
             <h2>欢迎使用 AI 助手</h2>
@@ -1415,6 +1443,25 @@
             } catch (err) {
                 console.error('获取会话列表失败', err);
             }
+        }
+
+        function logout() {
+            if(!confirm("确定要退出登录吗？")) return;
+
+            const userId = sessionStorage.getItem('userId');
+            
+            // 发送请求给后端清理 Session (使用 sendBeacon 确保页面跳转前请求发出)
+            if (userId) {
+                const data = new Blob([JSON.stringify({ userId: userId })], { type: 'application/json' });
+                navigator.sendBeacon('/user/logout', data);
+            }
+
+            // 清理本地存储
+            sessionStorage.clear();
+            localStorage.clear();
+
+            // 跳转回登录页
+            window.location.href = '/entry';
         }
 
         // 初始化函数

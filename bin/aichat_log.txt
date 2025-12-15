@@ -262,3 +262,31 @@
 2025-12-12 15:21:03 [9ms]	393648	aichat	0	[INFO]	[root]	sylar/main.cpp:59	ChatServer is running. Press Ctrl+C to exit.
 2025-12-12 15:21:03 [9ms]	393648	aichat	23	[INFO]	[root]	sylar/main.cpp:13	Server main coroutine starts.
 2025-12-12 15:21:03 [53ms]	393648	aichat	23	[INFO]	[root]	sylar/main.cpp:32	Server started successfully
+2025-12-15 10:09:24 [24ms]	1299641	aichat	0	[INFO]	[root]	sylar/config.cpp:84	loading file: /home/gbk/sylar/sylar/conf/config.yml
+2025-12-15 10:09:24 [26ms]	1299641	aichat	0	[INFO]	[root]	sylar/main.cpp:59	ChatServer is running. Press Ctrl+C to exit.
+2025-12-15 10:09:24 [26ms]	1299641	aichat	24	[INFO]	[root]	sylar/main.cpp:13	Server main coroutine starts.
+2025-12-15 10:09:24 [28ms]	1299641	aichat	24	[ERROR]	[root]	sylar/main.cpp:23	Failed to bind address: 0.0.0.0:8881
+2025-12-15 10:09:35 [11ms]	1299765	aichat	0	[INFO]	[root]	sylar/config.cpp:84	loading file: /home/gbk/sylar/sylar/conf/config.yml
+2025-12-15 10:09:35 [12ms]	1299765	aichat	0	[INFO]	[root]	sylar/main.cpp:59	ChatServer is running. Press Ctrl+C to exit.
+2025-12-15 10:09:35 [12ms]	1299765	aichat	24	[INFO]	[root]	sylar/main.cpp:13	Server main coroutine starts.
+2025-12-15 10:09:35 [13ms]	1299765	aichat	24	[ERROR]	[root]	sylar/main.cpp:23	Failed to bind address: 0.0.0.0:8881
+2025-12-15 10:11:30 [10ms]	1300755	aichat	0	[INFO]	[root]	sylar/config.cpp:84	loading file: /home/gbk/sylar/sylar/conf/config.yml
+2025-12-15 10:11:30 [10ms]	1300755	aichat	0	[INFO]	[root]	sylar/main.cpp:59	ChatServer is running. Press Ctrl+C to exit.
+2025-12-15 10:11:30 [11ms]	1300755	aichat	24	[INFO]	[root]	sylar/main.cpp:13	Server main coroutine starts.
+2025-12-15 10:11:30 [11ms]	1300755	aichat	24	[ERROR]	[root]	sylar/main.cpp:23	Failed to bind address: 0.0.0.0:8881
+2025-12-15 10:15:06 [28ms]	1302135	aichat	0	[INFO]	[root]	sylar/config.cpp:84	loading file: /home/gbk/sylar/sylar/conf/config.yml
+2025-12-15 10:15:06 [28ms]	1302135	aichat	0	[INFO]	[root]	sylar/main.cpp:59	ChatServer is running. Press Ctrl+C to exit.
+2025-12-15 10:15:06 [29ms]	1302135	aichat	23	[INFO]	[root]	sylar/main.cpp:13	Server main coroutine starts.
+2025-12-15 10:15:06 [31ms]	1302135	aichat	23	[ERROR]	[root]	sylar/main.cpp:23	Failed to bind address: 0.0.0.0:8881
+2025-12-15 10:17:20 [25ms]	1303038	aichat	0	[INFO]	[root]	sylar/config.cpp:84	loading file: /home/gbk/sylar/sylar/conf/config.yml
+2025-12-15 10:17:20 [26ms]	1303038	aichat	0	[INFO]	[root]	sylar/main.cpp:59	ChatServer is running. Press Ctrl+C to exit.
+2025-12-15 10:17:20 [27ms]	1303038	aichat	24	[INFO]	[root]	sylar/main.cpp:13	Server main coroutine starts.
+2025-12-15 10:17:21 [191ms]	1303038	aichat	24	[INFO]	[root]	sylar/main.cpp:32	Server started successfully
+2025-12-15 10:20:41 [32ms]	1304324	aichat	0	[INFO]	[root]	sylar/config.cpp:84	loading file: /home/gbk/sylar/sylar/conf/config.yml
+2025-12-15 10:20:41 [33ms]	1304324	aichat	0	[INFO]	[root]	sylar/main.cpp:59	ChatServer is running. Press Ctrl+C to exit.
+2025-12-15 10:20:41 [33ms]	1304324	aichat	23	[INFO]	[root]	sylar/main.cpp:13	Server main coroutine starts.
+2025-12-15 10:20:41 [133ms]	1304324	aichat	23	[INFO]	[root]	sylar/main.cpp:32	Server started successfully
+2025-12-15 10:26:39 [9ms]	1306552	aichat	0	[INFO]	[root]	sylar/config.cpp:84	loading file: /home/gbk/sylar/sylar/conf/config.yml
+2025-12-15 10:26:39 [9ms]	1306552	aichat	0	[INFO]	[root]	sylar/main.cpp:59	ChatServer is running. Press Ctrl+C to exit.
+2025-12-15 10:26:39 [9ms]	1306552	aichat	24	[INFO]	[root]	sylar/main.cpp:13	Server main coroutine starts.
+2025-12-15 10:26:39 [36ms]	1306552	aichat	24	[INFO]	[root]	sylar/main.cpp:32	Server started successfully

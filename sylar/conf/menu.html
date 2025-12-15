@@ -76,7 +76,8 @@
         /* 卡片容器 */
         .grid-container {
             display: grid;
-            grid-template-columns: repeat(2, 1fr);
+            /* grid-template-columns: repeat(2, 1fr); */
+            grid-template-columns: 1fr; 
             gap: 30px;
             max-width: 800px;
             width: 100%;
@@ -97,8 +98,8 @@
             display: flex;
             flex-direction: column;
             align-items: flex-start;
-            text-decoration: none; /* 如果是用a标签 */
-            color: inherit;
+            text-decoration: none; 
+            color: inherit; 
         }
 
         .feature-card:hover {
@@ -225,8 +226,8 @@
         </div>
 
         <!-- 卡片 2: 图像识别 -->
-        <div class="feature-card" onclick="window.location.href='/upload'">
-            <div class="icon-wrapper" style="background: #f0fdf4; color: #16a34a;"> <!-- 绿色主题 -->
+        <!-- <div class="feature-card" onclick="window.location.href='/upload'">
+            <div class="icon-wrapper" style="background: #f0fdf4; color: #16a34a;"> 
                 <i class="fa-solid fa-image"></i>
             </div>
             <div class="card-title">AI 图像识别</div>
@@ -234,7 +235,7 @@
             <div class="arrow-icon">
                 <i class="fa-solid fa-arrow-right"></i>
             </div>
-        </div>
+        </div> -->
     </div>
 
     <div class="logout-container">
@@ -265,19 +266,19 @@
             window.location.href = '/user/logout';
         }
 
-        // 卡片 2 的 Hover 效果修正 (为了让绿色图标变色正确)
-        // 我们可以通过内联 style 覆盖，或者单独写个 class
-        const imgCard = document.querySelectorAll('.feature-card')[1];
-        const imgIcon = imgCard.querySelector('.icon-wrapper');
+        // // 卡片 2 的 Hover 效果修正 (为了让绿色图标变色正确)
+        // // 我们可以通过内联 style 覆盖，或者单独写个 class
+        // const imgCard = document.querySelectorAll('.feature-card')[1];
+        // const imgIcon = imgCard.querySelector('.icon-wrapper');
         
-        imgCard.addEventListener('mouseenter', () => {
-            imgIcon.style.background = '#16a34a';
-            imgIcon.style.color = 'white';
-        });
-        imgCard.addEventListener('mouseleave', () => {
-            imgIcon.style.background = '#f0fdf4';
-            imgIcon.style.color = '#16a34a';
-        });
+        // imgCard.addEventListener('mouseenter', () => {
+        //     imgIcon.style.background = '#16a34a';
+        //     imgIcon.style.color = 'white';
+        // });
+        // imgCard.addEventListener('mouseleave', () => {
+        //     imgIcon.style.background = '#f0fdf4';
+        //     imgIcon.style.color = '#16a34a';
+        // });
 
     </script>
 </body>
