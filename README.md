@@ -53,3 +53,125 @@ sylar/
     ├── tests/ (全面测试套件)
     └── sample/ (示例应用程序)
 ```
+## 压测
+```
+ab -n 1000000 -c 500 http://127.0.0.1:8020/
+```
+结果
+```
+root@LAPTOP-924FN92U:~/sylar# ab -n 1000000 -c 500 http://127.0.0.1:8020/
+This is ApacheBench, Version 2.3 <$Revision: 1903618 $>
+Copyright 1996 Adam Twiss, Zeus Technology Ltd, http://www.zeustech.net/
+Licensed to The Apache Software Foundation, http://www.apache.org/
+
+Benchmarking 127.0.0.1 (be patient)
+Completed 100000 requests
+Completed 200000 requests
+Completed 300000 requests
+Completed 400000 requests
+Completed 500000 requests
+Completed 600000 requests
+Completed 700000 requests
+Completed 800000 requests
+Completed 900000 requests
+Completed 1000000 requests
+Finished 1000000 requests
+
+
+Server Software:        sylar/1.0.0
+Server Hostname:        127.0.0.1
+Server Port:            8020
+
+Document Path:          /
+Document Length:        2 bytes
+
+Concurrency Level:      500
+Time taken for tests:   112.338 seconds
+Complete requests:      1000000
+Failed requests:        0
+Total transferred:      121000000 bytes
+HTML transferred:       2000000 bytes
+Requests per second:    8901.70 [#/sec] (mean)
+Time per request:       56.169 [ms] (mean)
+Time per request:       0.112 [ms] (mean, across all concurrent requests)
+Transfer rate:          1051.86 [Kbytes/sec] received
+
+Connection Times (ms)
+              min  mean[+/-sd] median   max
+Connect:        0   27  15.4     26     541
+Processing:     7   29  13.6     28     553
+Waiting:        1   21  12.5     20     531
+Total:         34   56  20.8     54     591
+
+Percentage of the requests served within a certain time (ms)
+  50%     54
+  66%     56
+  75%     57
+  80%     59
+  90%     63
+  95%     69
+  98%     87
+  99%     95
+ 100%    591 (longest request)
+```
+## 对比Nginx
+```
+ab -n 1000000 -c 500 http://127.0.0.1:80
+```
+结果
+```
+root@LAPTOP-924FN92U:~/sylar# ab -n 1000000 -c 500 http://127.0.0.1:80/
+This is ApacheBench, Version 2.3 <$Revision: 1903618 $>
+Copyright 1996 Adam Twiss, Zeus Technology Ltd, http://www.zeustech.net/
+Licensed to The Apache Software Foundation, http://www.apache.org/
+
+Benchmarking 127.0.0.1 (be patient)
+Completed 100000 requests
+Completed 200000 requests
+Completed 300000 requests
+Completed 400000 requests
+Completed 500000 requests
+Completed 600000 requests
+Completed 700000 requests
+Completed 800000 requests
+Completed 900000 requests
+Completed 1000000 requests
+Finished 1000000 requests
+
+
+Server Software:        nginx/1.24.0
+Server Hostname:        127.0.0.1
+Server Port:            80
+
+Document Path:          /
+Document Length:        615 bytes
+
+Concurrency Level:      500
+Time taken for tests:   129.556 seconds
+Complete requests:      1000000
+Failed requests:        0
+Total transferred:      857000000 bytes
+HTML transferred:       615000000 bytes
+Requests per second:    7718.69 [#/sec] (mean)
+Time per request:       64.778 [ms] (mean)
+Time per request:       0.130 [ms] (mean, across all concurrent requests)
+Transfer rate:          6459.88 [Kbytes/sec] received
+
+Connection Times (ms)
+              min  mean[+/-sd] median   max
+Connect:        1   30  18.7     29     645
+Processing:     9   35  20.6     34     651
+Waiting:        5   16  15.6     10     624
+Total:         26   65  23.0     63     666
+
+Percentage of the requests served within a certain time (ms)
+  50%     63
+  66%     64
+  75%     64
+  80%     65
+  90%     68
+  95%     74
+  98%     93
+  99%    100
+ 100%    666 (longest request)
+```
