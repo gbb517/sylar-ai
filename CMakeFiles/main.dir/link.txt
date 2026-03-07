@@ -1,1 +1,0 @@
-/usr/bin/c++    -rdynamic CMakeFiles/main.dir/src/config.cpp.o CMakeFiles/main.dir/src/env.cpp.o CMakeFiles/main.dir/src/log.cpp.o CMakeFiles/main.dir/src/mutex.cpp.o CMakeFiles/main.dir/src/test.cpp.o CMakeFiles/main.dir/src/test_log.cpp.o CMakeFiles/main.dir/src/thread.cpp.o CMakeFiles/main.dir/src/util.cpp.o  -o bin/main 
