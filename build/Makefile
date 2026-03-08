@@ -457,6 +457,19 @@ aichat/fast:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/aichat.dir/build.make CMakeFiles/aichat.dir/build
 .PHONY : aichat/fast
 
+#=============================================================================
+# Target rules for targets named mcp_tool_server
+
+# Build rule for target.
+mcp_tool_server: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 mcp_tool_server
+.PHONY : mcp_tool_server
+
+# fast build rule for target.
+mcp_tool_server/fast:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/mcp_tool_server.dir/build.make CMakeFiles/mcp_tool_server.dir/build
+.PHONY : mcp_tool_server/fast
+
 sample/ab_http_server.o: sample/ab_http_server.cc.o
 .PHONY : sample/ab_http_server.o
 
@@ -672,6 +685,126 @@ sylar/aiutil/aiToolRegistry.s: sylar/aiutil/aiToolRegistry.cpp.s
 sylar/aiutil/aiToolRegistry.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/sylar.dir/build.make CMakeFiles/sylar.dir/sylar/aiutil/aiToolRegistry.cpp.s
 .PHONY : sylar/aiutil/aiToolRegistry.cpp.s
+
+sylar/aiutil/mcp/mcp_local_client.o: sylar/aiutil/mcp/mcp_local_client.cpp.o
+.PHONY : sylar/aiutil/mcp/mcp_local_client.o
+
+# target to build an object file
+sylar/aiutil/mcp/mcp_local_client.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/sylar.dir/build.make CMakeFiles/sylar.dir/sylar/aiutil/mcp/mcp_local_client.cpp.o
+.PHONY : sylar/aiutil/mcp/mcp_local_client.cpp.o
+
+sylar/aiutil/mcp/mcp_local_client.i: sylar/aiutil/mcp/mcp_local_client.cpp.i
+.PHONY : sylar/aiutil/mcp/mcp_local_client.i
+
+# target to preprocess a source file
+sylar/aiutil/mcp/mcp_local_client.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/sylar.dir/build.make CMakeFiles/sylar.dir/sylar/aiutil/mcp/mcp_local_client.cpp.i
+.PHONY : sylar/aiutil/mcp/mcp_local_client.cpp.i
+
+sylar/aiutil/mcp/mcp_local_client.s: sylar/aiutil/mcp/mcp_local_client.cpp.s
+.PHONY : sylar/aiutil/mcp/mcp_local_client.s
+
+# target to generate assembly for a file
+sylar/aiutil/mcp/mcp_local_client.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/sylar.dir/build.make CMakeFiles/sylar.dir/sylar/aiutil/mcp/mcp_local_client.cpp.s
+.PHONY : sylar/aiutil/mcp/mcp_local_client.cpp.s
+
+sylar/aiutil/mcp/mcp_schema.o: sylar/aiutil/mcp/mcp_schema.cpp.o
+.PHONY : sylar/aiutil/mcp/mcp_schema.o
+
+# target to build an object file
+sylar/aiutil/mcp/mcp_schema.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/sylar.dir/build.make CMakeFiles/sylar.dir/sylar/aiutil/mcp/mcp_schema.cpp.o
+.PHONY : sylar/aiutil/mcp/mcp_schema.cpp.o
+
+sylar/aiutil/mcp/mcp_schema.i: sylar/aiutil/mcp/mcp_schema.cpp.i
+.PHONY : sylar/aiutil/mcp/mcp_schema.i
+
+# target to preprocess a source file
+sylar/aiutil/mcp/mcp_schema.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/sylar.dir/build.make CMakeFiles/sylar.dir/sylar/aiutil/mcp/mcp_schema.cpp.i
+.PHONY : sylar/aiutil/mcp/mcp_schema.cpp.i
+
+sylar/aiutil/mcp/mcp_schema.s: sylar/aiutil/mcp/mcp_schema.cpp.s
+.PHONY : sylar/aiutil/mcp/mcp_schema.s
+
+# target to generate assembly for a file
+sylar/aiutil/mcp/mcp_schema.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/sylar.dir/build.make CMakeFiles/sylar.dir/sylar/aiutil/mcp/mcp_schema.cpp.s
+.PHONY : sylar/aiutil/mcp/mcp_schema.cpp.s
+
+sylar/aiutil/mcp/mcp_stdio_client.o: sylar/aiutil/mcp/mcp_stdio_client.cpp.o
+.PHONY : sylar/aiutil/mcp/mcp_stdio_client.o
+
+# target to build an object file
+sylar/aiutil/mcp/mcp_stdio_client.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/sylar.dir/build.make CMakeFiles/sylar.dir/sylar/aiutil/mcp/mcp_stdio_client.cpp.o
+.PHONY : sylar/aiutil/mcp/mcp_stdio_client.cpp.o
+
+sylar/aiutil/mcp/mcp_stdio_client.i: sylar/aiutil/mcp/mcp_stdio_client.cpp.i
+.PHONY : sylar/aiutil/mcp/mcp_stdio_client.i
+
+# target to preprocess a source file
+sylar/aiutil/mcp/mcp_stdio_client.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/sylar.dir/build.make CMakeFiles/sylar.dir/sylar/aiutil/mcp/mcp_stdio_client.cpp.i
+.PHONY : sylar/aiutil/mcp/mcp_stdio_client.cpp.i
+
+sylar/aiutil/mcp/mcp_stdio_client.s: sylar/aiutil/mcp/mcp_stdio_client.cpp.s
+.PHONY : sylar/aiutil/mcp/mcp_stdio_client.s
+
+# target to generate assembly for a file
+sylar/aiutil/mcp/mcp_stdio_client.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/sylar.dir/build.make CMakeFiles/sylar.dir/sylar/aiutil/mcp/mcp_stdio_client.cpp.s
+.PHONY : sylar/aiutil/mcp/mcp_stdio_client.cpp.s
+
+sylar/aiutil/mcp/mcp_stdio_server.o: sylar/aiutil/mcp/mcp_stdio_server.cpp.o
+.PHONY : sylar/aiutil/mcp/mcp_stdio_server.o
+
+# target to build an object file
+sylar/aiutil/mcp/mcp_stdio_server.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/sylar.dir/build.make CMakeFiles/sylar.dir/sylar/aiutil/mcp/mcp_stdio_server.cpp.o
+.PHONY : sylar/aiutil/mcp/mcp_stdio_server.cpp.o
+
+sylar/aiutil/mcp/mcp_stdio_server.i: sylar/aiutil/mcp/mcp_stdio_server.cpp.i
+.PHONY : sylar/aiutil/mcp/mcp_stdio_server.i
+
+# target to preprocess a source file
+sylar/aiutil/mcp/mcp_stdio_server.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/sylar.dir/build.make CMakeFiles/sylar.dir/sylar/aiutil/mcp/mcp_stdio_server.cpp.i
+.PHONY : sylar/aiutil/mcp/mcp_stdio_server.cpp.i
+
+sylar/aiutil/mcp/mcp_stdio_server.s: sylar/aiutil/mcp/mcp_stdio_server.cpp.s
+.PHONY : sylar/aiutil/mcp/mcp_stdio_server.s
+
+# target to generate assembly for a file
+sylar/aiutil/mcp/mcp_stdio_server.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/sylar.dir/build.make CMakeFiles/sylar.dir/sylar/aiutil/mcp/mcp_stdio_server.cpp.s
+.PHONY : sylar/aiutil/mcp/mcp_stdio_server.cpp.s
+
+sylar/aiutil/mcp/mcp_tool_adapter.o: sylar/aiutil/mcp/mcp_tool_adapter.cpp.o
+.PHONY : sylar/aiutil/mcp/mcp_tool_adapter.o
+
+# target to build an object file
+sylar/aiutil/mcp/mcp_tool_adapter.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/sylar.dir/build.make CMakeFiles/sylar.dir/sylar/aiutil/mcp/mcp_tool_adapter.cpp.o
+.PHONY : sylar/aiutil/mcp/mcp_tool_adapter.cpp.o
+
+sylar/aiutil/mcp/mcp_tool_adapter.i: sylar/aiutil/mcp/mcp_tool_adapter.cpp.i
+.PHONY : sylar/aiutil/mcp/mcp_tool_adapter.i
+
+# target to preprocess a source file
+sylar/aiutil/mcp/mcp_tool_adapter.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/sylar.dir/build.make CMakeFiles/sylar.dir/sylar/aiutil/mcp/mcp_tool_adapter.cpp.i
+.PHONY : sylar/aiutil/mcp/mcp_tool_adapter.cpp.i
+
+sylar/aiutil/mcp/mcp_tool_adapter.s: sylar/aiutil/mcp/mcp_tool_adapter.cpp.s
+.PHONY : sylar/aiutil/mcp/mcp_tool_adapter.s
+
+# target to generate assembly for a file
+sylar/aiutil/mcp/mcp_tool_adapter.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/sylar.dir/build.make CMakeFiles/sylar.dir/sylar/aiutil/mcp/mcp_tool_adapter.cpp.s
+.PHONY : sylar/aiutil/mcp/mcp_tool_adapter.cpp.s
 
 sylar/bytearray.o: sylar/bytearray.cpp.o
 .PHONY : sylar/bytearray.o
@@ -1392,6 +1525,30 @@ sylar/main.s: sylar/main.cpp.s
 sylar/main.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/aichat.dir/build.make CMakeFiles/aichat.dir/sylar/main.cpp.s
 .PHONY : sylar/main.cpp.s
+
+sylar/mcp_server_main/mcp_tool_server_main.o: sylar/mcp_server_main/mcp_tool_server_main.cpp.o
+.PHONY : sylar/mcp_server_main/mcp_tool_server_main.o
+
+# target to build an object file
+sylar/mcp_server_main/mcp_tool_server_main.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/mcp_tool_server.dir/build.make CMakeFiles/mcp_tool_server.dir/sylar/mcp_server_main/mcp_tool_server_main.cpp.o
+.PHONY : sylar/mcp_server_main/mcp_tool_server_main.cpp.o
+
+sylar/mcp_server_main/mcp_tool_server_main.i: sylar/mcp_server_main/mcp_tool_server_main.cpp.i
+.PHONY : sylar/mcp_server_main/mcp_tool_server_main.i
+
+# target to preprocess a source file
+sylar/mcp_server_main/mcp_tool_server_main.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/mcp_tool_server.dir/build.make CMakeFiles/mcp_tool_server.dir/sylar/mcp_server_main/mcp_tool_server_main.cpp.i
+.PHONY : sylar/mcp_server_main/mcp_tool_server_main.cpp.i
+
+sylar/mcp_server_main/mcp_tool_server_main.s: sylar/mcp_server_main/mcp_tool_server_main.cpp.s
+.PHONY : sylar/mcp_server_main/mcp_tool_server_main.s
+
+# target to generate assembly for a file
+sylar/mcp_server_main/mcp_tool_server_main.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/mcp_tool_server.dir/build.make CMakeFiles/mcp_tool_server.dir/sylar/mcp_server_main/mcp_tool_server_main.cpp.s
+.PHONY : sylar/mcp_server_main/mcp_tool_server_main.cpp.s
 
 sylar/mq/MQConsumer.o: sylar/mq/MQConsumer.cpp.o
 .PHONY : sylar/mq/MQConsumer.o
@@ -2267,6 +2424,7 @@ help:
 	@echo "... rebuild_cache"
 	@echo "... ab_http_server"
 	@echo "... aichat"
+	@echo "... mcp_tool_server"
 	@echo "... sylar"
 	@echo "... test_address"
 	@echo "... test_bytearray"
@@ -2318,6 +2476,21 @@ help:
 	@echo "... sylar/aiutil/aiToolRegistry.o"
 	@echo "... sylar/aiutil/aiToolRegistry.i"
 	@echo "... sylar/aiutil/aiToolRegistry.s"
+	@echo "... sylar/aiutil/mcp/mcp_local_client.o"
+	@echo "... sylar/aiutil/mcp/mcp_local_client.i"
+	@echo "... sylar/aiutil/mcp/mcp_local_client.s"
+	@echo "... sylar/aiutil/mcp/mcp_schema.o"
+	@echo "... sylar/aiutil/mcp/mcp_schema.i"
+	@echo "... sylar/aiutil/mcp/mcp_schema.s"
+	@echo "... sylar/aiutil/mcp/mcp_stdio_client.o"
+	@echo "... sylar/aiutil/mcp/mcp_stdio_client.i"
+	@echo "... sylar/aiutil/mcp/mcp_stdio_client.s"
+	@echo "... sylar/aiutil/mcp/mcp_stdio_server.o"
+	@echo "... sylar/aiutil/mcp/mcp_stdio_server.i"
+	@echo "... sylar/aiutil/mcp/mcp_stdio_server.s"
+	@echo "... sylar/aiutil/mcp/mcp_tool_adapter.o"
+	@echo "... sylar/aiutil/mcp/mcp_tool_adapter.i"
+	@echo "... sylar/aiutil/mcp/mcp_tool_adapter.s"
 	@echo "... sylar/bytearray.o"
 	@echo "... sylar/bytearray.i"
 	@echo "... sylar/bytearray.s"
@@ -2408,6 +2581,9 @@ help:
 	@echo "... sylar/main.o"
 	@echo "... sylar/main.i"
 	@echo "... sylar/main.s"
+	@echo "... sylar/mcp_server_main/mcp_tool_server_main.o"
+	@echo "... sylar/mcp_server_main/mcp_tool_server_main.i"
+	@echo "... sylar/mcp_server_main/mcp_tool_server_main.s"
 	@echo "... sylar/mq/MQConsumer.o"
 	@echo "... sylar/mq/MQConsumer.i"
 	@echo "... sylar/mq/MQConsumer.s"

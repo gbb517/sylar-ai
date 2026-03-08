@@ -3,6 +3,8 @@
 #include "sylar/http/http_connection.h"
 #include "sylar/log.h"
 #include "sylar/db/mysql.h"
+#include "sylar/config.h"
+#include "mcp/mcp_stdio_client.h"
 
 #include <chrono>
 
@@ -60,71 +62,96 @@ std::string AIHelper::chat(int userid, const std::string &username, const std::s
         addMessage(userid, username, false, answer, sessionid);
         return answer.empty() ? "[Error] 无法解析响应" : answer;
     }
-    // 说明支持MCP
+    // 说明支持MCP：走“模型决定工具 + MCP 执行 + 再补全”流程
     AIConfig config;
-    config.loadFromFile("/config.json");
-    // 构建MCP提示词
+    if (!config.loadFromFile("/config.json"))
+    {
+        std::string err = "[配置加载失败] /config.json";
+        addMessage(userid, username, true, userquestion, sessionid);
+        addMessage(userid, username, false, err, sessionid);
+        return err;
+    }
+
+    // 1) 给模型的首次提问，包含工具列表的提示词
     std::string tempUserQuestion = config.buildPrompt(userquestion);
     SYLAR_LOG_INFO(g_logger) << "tempUserQuestion is " << tempUserQuestion;
     messages.push_back({tempUserQuestion, 0});
 
-    // 根据 messages 创建请求
     Json::Value firstReq = strategy->buildRequest(messages);
-    // 执行请求
     Json::Value firstResq = executeCurl(firstReq);
-    // 模型回答--返回需要调用工具及参数
     std::string aiResult = strategy->parserResponse(firstResq);
-    // 用完立即移除MCP提示词
     messages.pop_back();
 
     SYLAR_LOG_INFO(g_logger) << "aiResult is " << aiResult;
-    // 解析AI响应（是否工具调用）
     AIToolCall call = config.parseAIResponse(aiResult);
 
-    // 情况1：AI 不调用工具
+    // 无工具调用，直接返回
     if (!call.isToolCall)
     {
-        // 直接存入 问题 和 回答
         addMessage(userid, username, true, userquestion, sessionid);
         addMessage(userid, username, false, aiResult, sessionid);
-
         SYLAR_LOG_INFO(g_logger) << "No tools required";
         return aiResult;
     }
 
-    // 情况2：AI 调用工具
-    Json::Value toolResult;
-    AIToolRegistry registry;
-    try
+    // 2) 通过 MCP stdio 子进程调用工具
+    static ConfigVar<std::string>::ptr g_mcp_cmd =
+        Config::Lookup("mcp.server_cmd", std::string("bin/mcp_tool_server"), "MCP stdio server command");
+
+    MCPStdioClient mcp;
+    if (!mcp.start(g_mcp_cmd->getValue()))
     {
-        // 调用工具函数返回结果
-        toolResult = registry.invoke(call.toolName, call.args);
-        SYLAR_LOG_INFO(g_logger) << "Tool call success";
-    }
-    catch (const std::exception &e)
-    {
-        // 报错
-        std::string err = "[工具调用失败] " + std::string(e.what());
+        std::string err = "[工具调用失败] mcp server start failed";
         addMessage(userid, username, true, userquestion, sessionid);
         addMessage(userid, username, false, err, sessionid);
-
-        SYLAR_LOG_INFO(g_logger) << "Tool call failed: " << std::string(e.what());
+        SYLAR_LOG_ERROR(g_logger) << err;
         return err;
     }
 
-    // 第二次调用 用同样的 prompt_template，但说明工具执行过
-    std::string secondPrompt = config.buildToolResultPrompt(userquestion, call.toolName, call.args, toolResult);
+    // 可选：预热 tools/list，失败不终止，仅记录
+    try
+    {
+        mcp.listTools();
+    }
+    catch (const std::exception &e)
+    {
+        SYLAR_LOG_WARN(g_logger) << "listTools warning: " << e.what();
+    }
 
+    Json::Value toolResult;
+    try
+    {
+        toolResult = mcp.callTool(call.toolName, call.args);
+        SYLAR_LOG_INFO(g_logger) << "Tool call success via MCP";
+    }
+    catch (const std::exception &e)
+    {
+        std::string err = "[工具调用失败] " + std::string(e.what());
+        addMessage(userid, username, true, userquestion, sessionid);
+        addMessage(userid, username, false, err, sessionid);
+        SYLAR_LOG_INFO(g_logger) << "Tool call failed: " << e.what();
+        return err;
+    }
+
+    // 提取文本结果，供日志或兜底
+    std::string toolText;
+    if (toolResult.isMember("content") && toolResult["content"].isArray() && !toolResult["content"].empty())
+    {
+        toolText = JsonUtil::GetString(toolResult["content"][0], "text", JsonUtil::ToString(toolResult));
+    }
+    else
+    {
+        toolText = JsonUtil::ToString(toolResult);
+    }
+
+    // 3) 构造第二轮补全提示，把工具结果告知模型
+    std::string secondPrompt = config.buildToolResultPrompt(userquestion, call.toolName, call.args, toolResult);
     SYLAR_LOG_INFO(g_logger) << "secondPrompt is " << secondPrompt;
     messages.push_back({secondPrompt, 0});
 
-    // 根据 messages 创建请求
     Json::Value secondReq = strategy->buildRequest(messages);
-    // 执行请求
     Json::Value secondResq = executeCurl(secondReq);
-    // 解析响应
     std::string finalAnswer = strategy->parserResponse(secondResq);
-    // 删除包含提示词的信息
     messages.pop_back();
 
     SYLAR_LOG_INFO(g_logger) << "finalAnswer is " << finalAnswer;

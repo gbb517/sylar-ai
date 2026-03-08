@@ -772,6 +772,76 @@ CMakeFiles/sylar.dir/sylar/chatServlets/chatSpeechServlet.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/sylar.dir/sylar/chatServlets/chatSpeechServlet.cpp.s"
 	/usr/bin/c++ $(CXX_DEFINES) -D__FILE__=\"sylar/chatServlets/chatSpeechServlet.cpp\" $(CXX_INCLUDES) $(CXX_FLAGS) -S /root/sylar/sylar/chatServlets/chatSpeechServlet.cpp -o CMakeFiles/sylar.dir/sylar/chatServlets/chatSpeechServlet.cpp.s
 
+CMakeFiles/sylar.dir/sylar/aiutil/mcp/mcp_local_client.cpp.o: CMakeFiles/sylar.dir/flags.make
+CMakeFiles/sylar.dir/sylar/aiutil/mcp/mcp_local_client.cpp.o: /root/sylar/sylar/aiutil/mcp/mcp_local_client.cpp
+CMakeFiles/sylar.dir/sylar/aiutil/mcp/mcp_local_client.cpp.o: CMakeFiles/sylar.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/root/sylar/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_51) "Building CXX object CMakeFiles/sylar.dir/sylar/aiutil/mcp/mcp_local_client.cpp.o"
+	/usr/bin/c++ $(CXX_DEFINES) -D__FILE__=\"sylar/aiutil/mcp/mcp_local_client.cpp\" $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/sylar.dir/sylar/aiutil/mcp/mcp_local_client.cpp.o -MF CMakeFiles/sylar.dir/sylar/aiutil/mcp/mcp_local_client.cpp.o.d -o CMakeFiles/sylar.dir/sylar/aiutil/mcp/mcp_local_client.cpp.o -c /root/sylar/sylar/aiutil/mcp/mcp_local_client.cpp
+
+CMakeFiles/sylar.dir/sylar/aiutil/mcp/mcp_local_client.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/sylar.dir/sylar/aiutil/mcp/mcp_local_client.cpp.i"
+	/usr/bin/c++ $(CXX_DEFINES) -D__FILE__=\"sylar/aiutil/mcp/mcp_local_client.cpp\" $(CXX_INCLUDES) $(CXX_FLAGS) -E /root/sylar/sylar/aiutil/mcp/mcp_local_client.cpp > CMakeFiles/sylar.dir/sylar/aiutil/mcp/mcp_local_client.cpp.i
+
+CMakeFiles/sylar.dir/sylar/aiutil/mcp/mcp_local_client.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/sylar.dir/sylar/aiutil/mcp/mcp_local_client.cpp.s"
+	/usr/bin/c++ $(CXX_DEFINES) -D__FILE__=\"sylar/aiutil/mcp/mcp_local_client.cpp\" $(CXX_INCLUDES) $(CXX_FLAGS) -S /root/sylar/sylar/aiutil/mcp/mcp_local_client.cpp -o CMakeFiles/sylar.dir/sylar/aiutil/mcp/mcp_local_client.cpp.s
+
+CMakeFiles/sylar.dir/sylar/aiutil/mcp/mcp_schema.cpp.o: CMakeFiles/sylar.dir/flags.make
+CMakeFiles/sylar.dir/sylar/aiutil/mcp/mcp_schema.cpp.o: /root/sylar/sylar/aiutil/mcp/mcp_schema.cpp
+CMakeFiles/sylar.dir/sylar/aiutil/mcp/mcp_schema.cpp.o: CMakeFiles/sylar.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/root/sylar/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_52) "Building CXX object CMakeFiles/sylar.dir/sylar/aiutil/mcp/mcp_schema.cpp.o"
+	/usr/bin/c++ $(CXX_DEFINES) -D__FILE__=\"sylar/aiutil/mcp/mcp_schema.cpp\" $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/sylar.dir/sylar/aiutil/mcp/mcp_schema.cpp.o -MF CMakeFiles/sylar.dir/sylar/aiutil/mcp/mcp_schema.cpp.o.d -o CMakeFiles/sylar.dir/sylar/aiutil/mcp/mcp_schema.cpp.o -c /root/sylar/sylar/aiutil/mcp/mcp_schema.cpp
+
+CMakeFiles/sylar.dir/sylar/aiutil/mcp/mcp_schema.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/sylar.dir/sylar/aiutil/mcp/mcp_schema.cpp.i"
+	/usr/bin/c++ $(CXX_DEFINES) -D__FILE__=\"sylar/aiutil/mcp/mcp_schema.cpp\" $(CXX_INCLUDES) $(CXX_FLAGS) -E /root/sylar/sylar/aiutil/mcp/mcp_schema.cpp > CMakeFiles/sylar.dir/sylar/aiutil/mcp/mcp_schema.cpp.i
+
+CMakeFiles/sylar.dir/sylar/aiutil/mcp/mcp_schema.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/sylar.dir/sylar/aiutil/mcp/mcp_schema.cpp.s"
+	/usr/bin/c++ $(CXX_DEFINES) -D__FILE__=\"sylar/aiutil/mcp/mcp_schema.cpp\" $(CXX_INCLUDES) $(CXX_FLAGS) -S /root/sylar/sylar/aiutil/mcp/mcp_schema.cpp -o CMakeFiles/sylar.dir/sylar/aiutil/mcp/mcp_schema.cpp.s
+
+CMakeFiles/sylar.dir/sylar/aiutil/mcp/mcp_stdio_client.cpp.o: CMakeFiles/sylar.dir/flags.make
+CMakeFiles/sylar.dir/sylar/aiutil/mcp/mcp_stdio_client.cpp.o: /root/sylar/sylar/aiutil/mcp/mcp_stdio_client.cpp
+CMakeFiles/sylar.dir/sylar/aiutil/mcp/mcp_stdio_client.cpp.o: CMakeFiles/sylar.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/root/sylar/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_53) "Building CXX object CMakeFiles/sylar.dir/sylar/aiutil/mcp/mcp_stdio_client.cpp.o"
+	/usr/bin/c++ $(CXX_DEFINES) -D__FILE__=\"sylar/aiutil/mcp/mcp_stdio_client.cpp\" $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/sylar.dir/sylar/aiutil/mcp/mcp_stdio_client.cpp.o -MF CMakeFiles/sylar.dir/sylar/aiutil/mcp/mcp_stdio_client.cpp.o.d -o CMakeFiles/sylar.dir/sylar/aiutil/mcp/mcp_stdio_client.cpp.o -c /root/sylar/sylar/aiutil/mcp/mcp_stdio_client.cpp
+
+CMakeFiles/sylar.dir/sylar/aiutil/mcp/mcp_stdio_client.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/sylar.dir/sylar/aiutil/mcp/mcp_stdio_client.cpp.i"
+	/usr/bin/c++ $(CXX_DEFINES) -D__FILE__=\"sylar/aiutil/mcp/mcp_stdio_client.cpp\" $(CXX_INCLUDES) $(CXX_FLAGS) -E /root/sylar/sylar/aiutil/mcp/mcp_stdio_client.cpp > CMakeFiles/sylar.dir/sylar/aiutil/mcp/mcp_stdio_client.cpp.i
+
+CMakeFiles/sylar.dir/sylar/aiutil/mcp/mcp_stdio_client.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/sylar.dir/sylar/aiutil/mcp/mcp_stdio_client.cpp.s"
+	/usr/bin/c++ $(CXX_DEFINES) -D__FILE__=\"sylar/aiutil/mcp/mcp_stdio_client.cpp\" $(CXX_INCLUDES) $(CXX_FLAGS) -S /root/sylar/sylar/aiutil/mcp/mcp_stdio_client.cpp -o CMakeFiles/sylar.dir/sylar/aiutil/mcp/mcp_stdio_client.cpp.s
+
+CMakeFiles/sylar.dir/sylar/aiutil/mcp/mcp_stdio_server.cpp.o: CMakeFiles/sylar.dir/flags.make
+CMakeFiles/sylar.dir/sylar/aiutil/mcp/mcp_stdio_server.cpp.o: /root/sylar/sylar/aiutil/mcp/mcp_stdio_server.cpp
+CMakeFiles/sylar.dir/sylar/aiutil/mcp/mcp_stdio_server.cpp.o: CMakeFiles/sylar.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/root/sylar/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_54) "Building CXX object CMakeFiles/sylar.dir/sylar/aiutil/mcp/mcp_stdio_server.cpp.o"
+	/usr/bin/c++ $(CXX_DEFINES) -D__FILE__=\"sylar/aiutil/mcp/mcp_stdio_server.cpp\" $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/sylar.dir/sylar/aiutil/mcp/mcp_stdio_server.cpp.o -MF CMakeFiles/sylar.dir/sylar/aiutil/mcp/mcp_stdio_server.cpp.o.d -o CMakeFiles/sylar.dir/sylar/aiutil/mcp/mcp_stdio_server.cpp.o -c /root/sylar/sylar/aiutil/mcp/mcp_stdio_server.cpp
+
+CMakeFiles/sylar.dir/sylar/aiutil/mcp/mcp_stdio_server.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/sylar.dir/sylar/aiutil/mcp/mcp_stdio_server.cpp.i"
+	/usr/bin/c++ $(CXX_DEFINES) -D__FILE__=\"sylar/aiutil/mcp/mcp_stdio_server.cpp\" $(CXX_INCLUDES) $(CXX_FLAGS) -E /root/sylar/sylar/aiutil/mcp/mcp_stdio_server.cpp > CMakeFiles/sylar.dir/sylar/aiutil/mcp/mcp_stdio_server.cpp.i
+
+CMakeFiles/sylar.dir/sylar/aiutil/mcp/mcp_stdio_server.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/sylar.dir/sylar/aiutil/mcp/mcp_stdio_server.cpp.s"
+	/usr/bin/c++ $(CXX_DEFINES) -D__FILE__=\"sylar/aiutil/mcp/mcp_stdio_server.cpp\" $(CXX_INCLUDES) $(CXX_FLAGS) -S /root/sylar/sylar/aiutil/mcp/mcp_stdio_server.cpp -o CMakeFiles/sylar.dir/sylar/aiutil/mcp/mcp_stdio_server.cpp.s
+
+CMakeFiles/sylar.dir/sylar/aiutil/mcp/mcp_tool_adapter.cpp.o: CMakeFiles/sylar.dir/flags.make
+CMakeFiles/sylar.dir/sylar/aiutil/mcp/mcp_tool_adapter.cpp.o: /root/sylar/sylar/aiutil/mcp/mcp_tool_adapter.cpp
+CMakeFiles/sylar.dir/sylar/aiutil/mcp/mcp_tool_adapter.cpp.o: CMakeFiles/sylar.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/root/sylar/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_55) "Building CXX object CMakeFiles/sylar.dir/sylar/aiutil/mcp/mcp_tool_adapter.cpp.o"
+	/usr/bin/c++ $(CXX_DEFINES) -D__FILE__=\"sylar/aiutil/mcp/mcp_tool_adapter.cpp\" $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/sylar.dir/sylar/aiutil/mcp/mcp_tool_adapter.cpp.o -MF CMakeFiles/sylar.dir/sylar/aiutil/mcp/mcp_tool_adapter.cpp.o.d -o CMakeFiles/sylar.dir/sylar/aiutil/mcp/mcp_tool_adapter.cpp.o -c /root/sylar/sylar/aiutil/mcp/mcp_tool_adapter.cpp
+
+CMakeFiles/sylar.dir/sylar/aiutil/mcp/mcp_tool_adapter.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/sylar.dir/sylar/aiutil/mcp/mcp_tool_adapter.cpp.i"
+	/usr/bin/c++ $(CXX_DEFINES) -D__FILE__=\"sylar/aiutil/mcp/mcp_tool_adapter.cpp\" $(CXX_INCLUDES) $(CXX_FLAGS) -E /root/sylar/sylar/aiutil/mcp/mcp_tool_adapter.cpp > CMakeFiles/sylar.dir/sylar/aiutil/mcp/mcp_tool_adapter.cpp.i
+
+CMakeFiles/sylar.dir/sylar/aiutil/mcp/mcp_tool_adapter.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/sylar.dir/sylar/aiutil/mcp/mcp_tool_adapter.cpp.s"
+	/usr/bin/c++ $(CXX_DEFINES) -D__FILE__=\"sylar/aiutil/mcp/mcp_tool_adapter.cpp\" $(CXX_INCLUDES) $(CXX_FLAGS) -S /root/sylar/sylar/aiutil/mcp/mcp_tool_adapter.cpp -o CMakeFiles/sylar.dir/sylar/aiutil/mcp/mcp_tool_adapter.cpp.s
+
 # Object files for target sylar
 sylar_OBJECTS = \
 "CMakeFiles/sylar.dir/sylar/log.cpp.o" \
@@ -823,7 +893,12 @@ sylar_OBJECTS = \
 "CMakeFiles/sylar.dir/sylar/chatServlets/chatSendServlet.cpp.o" \
 "CMakeFiles/sylar.dir/sylar/chatServlets/chatServlet.cpp.o" \
 "CMakeFiles/sylar.dir/sylar/chatServlets/chatSessionsServlet.cpp.o" \
-"CMakeFiles/sylar.dir/sylar/chatServlets/chatSpeechServlet.cpp.o"
+"CMakeFiles/sylar.dir/sylar/chatServlets/chatSpeechServlet.cpp.o" \
+"CMakeFiles/sylar.dir/sylar/aiutil/mcp/mcp_local_client.cpp.o" \
+"CMakeFiles/sylar.dir/sylar/aiutil/mcp/mcp_schema.cpp.o" \
+"CMakeFiles/sylar.dir/sylar/aiutil/mcp/mcp_stdio_client.cpp.o" \
+"CMakeFiles/sylar.dir/sylar/aiutil/mcp/mcp_stdio_server.cpp.o" \
+"CMakeFiles/sylar.dir/sylar/aiutil/mcp/mcp_tool_adapter.cpp.o"
 
 # External object files for target sylar
 sylar_EXTERNAL_OBJECTS =
@@ -878,9 +953,14 @@ sylar_EXTERNAL_OBJECTS =
 /root/sylar/lib/libsylar.so: CMakeFiles/sylar.dir/sylar/chatServlets/chatServlet.cpp.o
 /root/sylar/lib/libsylar.so: CMakeFiles/sylar.dir/sylar/chatServlets/chatSessionsServlet.cpp.o
 /root/sylar/lib/libsylar.so: CMakeFiles/sylar.dir/sylar/chatServlets/chatSpeechServlet.cpp.o
+/root/sylar/lib/libsylar.so: CMakeFiles/sylar.dir/sylar/aiutil/mcp/mcp_local_client.cpp.o
+/root/sylar/lib/libsylar.so: CMakeFiles/sylar.dir/sylar/aiutil/mcp/mcp_schema.cpp.o
+/root/sylar/lib/libsylar.so: CMakeFiles/sylar.dir/sylar/aiutil/mcp/mcp_stdio_client.cpp.o
+/root/sylar/lib/libsylar.so: CMakeFiles/sylar.dir/sylar/aiutil/mcp/mcp_stdio_server.cpp.o
+/root/sylar/lib/libsylar.so: CMakeFiles/sylar.dir/sylar/aiutil/mcp/mcp_tool_adapter.cpp.o
 /root/sylar/lib/libsylar.so: CMakeFiles/sylar.dir/build.make
 /root/sylar/lib/libsylar.so: CMakeFiles/sylar.dir/link.txt
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=/root/sylar/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_51) "Linking CXX shared library /root/sylar/lib/libsylar.so"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=/root/sylar/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_56) "Linking CXX shared library /root/sylar/lib/libsylar.so"
 	$(CMAKE_COMMAND) -E cmake_link_script CMakeFiles/sylar.dir/link.txt --verbose=$(VERBOSE)
 
 # Rule to build all files generated by this target.

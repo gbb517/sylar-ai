@@ -796,7 +796,9 @@ CMakeFiles/sylar.dir/sylar/chatServlets/chatLoginServlet.cpp.o: \
  /usr/include/jsoncpp/json/value.h /usr/include/c++/11/deque \
  /usr/include/c++/11/bits/stl_deque.h /usr/include/c++/11/bits/deque.tcc \
  /usr/include/c++/11/stack /usr/include/c++/11/bits/stl_stack.h \
- /usr/include/jsoncpp/json/writer.h /root/sylar/./sylar/aiutil/aiConfig.h \
+ /usr/include/jsoncpp/json/writer.h \
+ /root/sylar/./sylar/aiutil/mcp/mcp_stdio_client.h \
+ /usr/include/c++/11/optional /root/sylar/./sylar/aiutil/aiConfig.h \
  /usr/include/c++/11/regex /usr/include/c++/11/bitset \
  /usr/include/c++/11/bits/regex_constants.h \
  /usr/include/c++/11/bits/regex_error.h \

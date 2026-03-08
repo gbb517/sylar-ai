@@ -796,8 +796,10 @@ CMakeFiles/sylar.dir/sylar/chatServlets/chatServlet.cpp.o: \
  /usr/include/mysql/plugin_auth_common.h \
  /usr/include/mysql/mysql_version.h /usr/include/mysql/mysql_time.h \
  /usr/include/mysql/errmsg.h /root/sylar/./sylar/db/db.h \
- /root/sylar/./sylar/aiutil/aiConfig.h /usr/include/c++/11/regex \
- /usr/include/c++/11/bitset /usr/include/c++/11/bits/regex_constants.h \
+ /root/sylar/./sylar/aiutil/mcp/mcp_stdio_client.h \
+ /usr/include/c++/11/optional /root/sylar/./sylar/aiutil/aiConfig.h \
+ /usr/include/c++/11/regex /usr/include/c++/11/bitset \
+ /usr/include/c++/11/bits/regex_constants.h \
  /usr/include/c++/11/bits/regex_error.h \
  /usr/include/c++/11/bits/regex_automaton.h \
  /usr/include/c++/11/bits/regex_automaton.tcc \

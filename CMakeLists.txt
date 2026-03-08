@@ -87,6 +87,12 @@ set(LIB_SRC
     sylar/chatServlets/chatServlet.cpp
     sylar/chatServlets/chatSessionsServlet.cpp
     sylar/chatServlets/chatSpeechServlet.cpp
+
+    sylar/aiutil/mcp/mcp_local_client.cpp
+    sylar/aiutil/mcp/mcp_schema.cpp
+    sylar/aiutil/mcp/mcp_stdio_client.cpp
+    sylar/aiutil/mcp/mcp_stdio_server.cpp
+    sylar/aiutil/mcp/mcp_tool_adapter.cpp
     )
 
 add_library(sylar SHARED ${LIB_SRC})
@@ -131,6 +137,7 @@ if(BUILD_TEST)
     sylar_add_executable(ab_http_server "sample/ab_http_server.cc" sylar "${LIBS}")
     sylar_add_executable(test_mysql "tests/test_mysql.cc" sylar "${LIBS}")
     sylar_add_executable(aichat "sylar/main.cpp" sylar "${LIBS}")
+    sylar_add_executable(mcp_tool_server "sylar/mcp_server_main/mcp_tool_server_main.cpp" sylar "${LIBS}")
 endif()
 
 set(EXECUTABLE_OUTPUT_PATH ${PROJECT_SOURCE_DIR}/bin)

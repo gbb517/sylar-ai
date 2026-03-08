@@ -24,5 +24,6 @@
 /root/sylar/build/CMakeFiles/ab_http_server.dir
 /root/sylar/build/CMakeFiles/test_mysql.dir
 /root/sylar/build/CMakeFiles/aichat.dir
+/root/sylar/build/CMakeFiles/mcp_tool_server.dir
 /root/sylar/build/CMakeFiles/edit_cache.dir
 /root/sylar/build/CMakeFiles/rebuild_cache.dir

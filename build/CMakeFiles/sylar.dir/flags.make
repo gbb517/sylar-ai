@@ -115,3 +115,13 @@ CXX_FLAGS =  -std=c++20 -O0 -ggdb -Wall -Werror -rdynamic -fPIC -Wno-unused-func
 
 # Custom defines: CMakeFiles/sylar.dir/sylar/chatServlets/chatSpeechServlet.cpp.o_DEFINES = __FILE__="sylar/chatServlets/chatSpeechServlet.cpp"
 
+# Custom defines: CMakeFiles/sylar.dir/sylar/aiutil/mcp/mcp_local_client.cpp.o_DEFINES = __FILE__="sylar/aiutil/mcp/mcp_local_client.cpp"
+
+# Custom defines: CMakeFiles/sylar.dir/sylar/aiutil/mcp/mcp_schema.cpp.o_DEFINES = __FILE__="sylar/aiutil/mcp/mcp_schema.cpp"
+
+# Custom defines: CMakeFiles/sylar.dir/sylar/aiutil/mcp/mcp_stdio_client.cpp.o_DEFINES = __FILE__="sylar/aiutil/mcp/mcp_stdio_client.cpp"
+
+# Custom defines: CMakeFiles/sylar.dir/sylar/aiutil/mcp/mcp_stdio_server.cpp.o_DEFINES = __FILE__="sylar/aiutil/mcp/mcp_stdio_server.cpp"
+
+# Custom defines: CMakeFiles/sylar.dir/sylar/aiutil/mcp/mcp_tool_adapter.cpp.o_DEFINES = __FILE__="sylar/aiutil/mcp/mcp_tool_adapter.cpp"
+
