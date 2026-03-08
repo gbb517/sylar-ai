@@ -5,6 +5,7 @@
 #include "sylar/log.h"
 #include "sylar/env.h"
 #include "sylar/util/json_util.h"
+#include "sylar/config.h"
 
 #include <fstream>
 #include <vector>
@@ -62,6 +63,11 @@ static bool LoadSchemasFromFile(const std::string &path, std::vector<MCPToolSche
 
 int main(int argc, char *argv[])
 {
+    // Disable stdout logging to keep MCP stdio protocol clean
+    auto root_logger = SYLAR_LOG_ROOT();
+    root_logger->clearAppenders();
+    g_logger->clearAppenders();
+
     // 1) 准备工具注册表（含实际实现）
     AIToolRegistry registry;
 
@@ -69,7 +75,11 @@ int main(int argc, char *argv[])
     auto adapter = std::make_shared<MCPToolAdapter>(&registry);
 
     std::vector<MCPToolSchema> schemas;
+
+    EnvMgr::GetInstance()->init(argc, argv);
+    Config::LoadFromConfDir(EnvMgr::GetInstance()->getConfigPath());
     std::string cfg_path = EnvMgr::GetInstance()->getConfigPath() + "/mcp_tools.json";
+
     if (!LoadSchemasFromFile(cfg_path, schemas))
     {
         SYLAR_LOG_WARN(g_logger) << "Load mcp_tools.json failed, use default schemas";

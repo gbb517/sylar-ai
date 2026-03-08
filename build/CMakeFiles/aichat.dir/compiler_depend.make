@@ -8,6 +8,7 @@ CMakeFiles/aichat.dir/sylar/main.cpp.o: /root/sylar/sylar/main.cpp \
   /root/sylar/sylar/aiutil/aiHelper.h \
   /root/sylar/sylar/aiutil/aiStrategy.h \
   /root/sylar/sylar/aiutil/aiToolRegistry.h \
+  /root/sylar/sylar/aiutil/mcp/mcp_stdio_client.h \
   /root/sylar/sylar/bytearray.h \
   /root/sylar/sylar/chatServer.h \
   /root/sylar/sylar/config.h \
@@ -928,6 +929,7 @@ CMakeFiles/aichat.dir/sylar/main.cpp.o: /root/sylar/sylar/main.cpp \
   /usr/include/c++/11/memory \
   /usr/include/c++/11/new \
   /usr/include/c++/11/numbers \
+  /usr/include/c++/11/optional \
   /usr/include/c++/11/ostream \
   /usr/include/c++/11/pstl/execution_defs.h \
   /usr/include/c++/11/pstl/glue_algorithm_defs.h \
@@ -1371,8 +1373,6 @@ CMakeFiles/aichat.dir/sylar/main.cpp.o: /root/sylar/sylar/main.cpp \
 
 /usr/include/x86_64-linux-gnu/curl/header.h:
 
-/usr/include/x86_64-linux-gnu/curl/easy.h:
-
 /usr/include/x86_64-linux-gnu/curl/curl.h:
 
 /usr/include/x86_64-linux-gnu/c++/11/bits/messages_members.h:
@@ -1525,6 +1525,8 @@ CMakeFiles/aichat.dir/sylar/main.cpp.o: /root/sylar/sylar/main.cpp \
 
 /usr/include/x86_64-linux-gnu/bits/flt-eval-method.h:
 
+/usr/include/x86_64-linux-gnu/bits/floatn-common.h:
+
 /root/sylar/sylar/macro.h:
 
 /usr/include/boost/preprocessor/variadic/detail/has_opt.hpp:
@@ -1634,6 +1636,10 @@ CMakeFiles/aichat.dir/sylar/main.cpp.o: /root/sylar/sylar/main.cpp \
 /usr/include/boost/mpl/aux_/numeric_op.hpp:
 
 /usr/include/boost/mpl/list/aux_/pop_front.hpp:
+
+/usr/include/x86_64-linux-gnu/bits/floatn.h:
+
+/usr/include/boost/preprocessor/comparison/limits/not_equal_256.hpp:
 
 /usr/include/boost/preprocessor/arithmetic/detail/is_minimum_number.hpp:
 
@@ -1963,6 +1969,10 @@ CMakeFiles/aichat.dir/sylar/main.cpp.o: /root/sylar/sylar/main.cpp \
 
 /usr/include/boost/mpl/aux_/preprocessed/gcc/fold_impl.hpp:
 
+/usr/include/x86_64-linux-gnu/curl/easy.h:
+
+/root/sylar/sylar/aiutil/mcp/mcp_stdio_client.h:
+
 /usr/include/boost/preprocessor/inc.hpp:
 
 /usr/include/boost/preprocessor/array/size.hpp:
@@ -2163,17 +2173,15 @@ CMakeFiles/aichat.dir/sylar/main.cpp.o: /root/sylar/sylar/main.cpp \
 
 /usr/include/boost/smart_ptr/detail/spinlock_pool.hpp:
 
-/root/sylar/sylar/iomanager.h:
+/usr/include/x86_64-linux-gnu/asm/socket.h:
 
-/usr/include/boost/mpl/aux_/preprocessed/gcc/less.hpp:
+/usr/include/boost/mpl/distance_fwd.hpp:
 
-/usr/include/c++/11/exception:
+/usr/include/boost/iterator/interoperable.hpp:
 
-/usr/include/alloca.h:
+/usr/include/boost/config/compiler/gcc.hpp:
 
-/usr/include/boost/lexical_cast/bad_lexical_cast.hpp:
-
-/root/sylar/sylar/bytearray.h:
+/usr/include/boost/type_traits/enable_if.hpp:
 
 /usr/include/boost/mpl/pop_front_fwd.hpp:
 
@@ -2183,6 +2191,10 @@ CMakeFiles/aichat.dir/sylar/main.cpp.o: /root/sylar/sylar/main.cpp \
 
 /usr/include/boost/type_traits/is_reference.hpp:
 
+/root/sylar/sylar/bytearray.h:
+
+/usr/include/boost/lexical_cast/bad_lexical_cast.hpp:
+
 /usr/include/boost/preprocessor/repetition/detail/for.hpp:
 
 /usr/include/x86_64-linux-gnu/c++/11/bits/time_members.h:
@@ -2190,8 +2202,6 @@ CMakeFiles/aichat.dir/sylar/main.cpp.o: /root/sylar/sylar/main.cpp \
 /root/sylar/sylar/db/db.h:
 
 /usr/include/boost/type_traits/is_signed.hpp:
-
-/usr/include/boost/mpl/apply.hpp:
 
 /usr/include/boost/mpl/empty.hpp:
 
@@ -2221,6 +2231,16 @@ CMakeFiles/aichat.dir/sylar/main.cpp.o: /root/sylar/sylar/main.cpp \
 
 /root/sylar/sylar/aiutil/aiToolRegistry.h:
 
+/root/sylar/sylar/hook.h:
+
+/usr/include/x86_64-linux-gnu/bits/types/clock_t.h:
+
+/usr/include/boost/iterator/detail/config_undef.hpp:
+
+/usr/include/boost/mpl/aux_/config/ttp.hpp:
+
+/usr/include/boost/smart_ptr/detail/sp_has_gcc_intrinsics.hpp:
+
 /root/sylar/sylar/stream.h:
 
 /usr/include/boost/preprocessor/detail/check.hpp:
@@ -2232,10 +2252,6 @@ CMakeFiles/aichat.dir/sylar/main.cpp.o: /root/sylar/sylar/main.cpp \
 /usr/include/boost/throw_exception.hpp:
 
 /usr/include/boost/mpl/begin_end_fwd.hpp:
-
-/usr/include/boost/preprocessor/comparison/limits/not_equal_256.hpp:
-
-/usr/include/x86_64-linux-gnu/bits/floatn.h:
 
 /root/sylar/sylar/address.h:
 
@@ -2261,15 +2277,31 @@ CMakeFiles/aichat.dir/sylar/main.cpp.o: /root/sylar/sylar/main.cpp \
 
 /root/sylar/sylar/aiutil/aiStrategy.h:
 
-/usr/include/x86_64-linux-gnu/curl/options.h:
+/usr/include/x86_64-linux-gnu/bits/wchar.h:
 
-/usr/include/boost/mpl/aux_/preprocessor/enum.hpp:
+/usr/include/boost/preprocessor/repetition/enum_shifted_params.hpp:
 
-/usr/include/boost/config/workaround.hpp:
+/usr/include/boost/blank.hpp:
 
-/usr/include/openssl/async.h:
+/usr/include/openssl/symhacks.h:
 
-/usr/include/boost/mpl/aux_/config/gpu.hpp:
+/usr/include/boost/preprocessor/slot/slot.hpp:
+
+/usr/include/boost/lexical_cast/detail/converter_numeric.hpp:
+
+/root/sylar/sylar/endian.h:
+
+/usr/include/boost/type_traits/has_plus_assign.hpp:
+
+/usr/include/boost/preprocessor/iteration/iterate.hpp:
+
+/usr/include/boost/mpl/lambda_fwd.hpp:
+
+/root/sylar/sylar/tcp_server.h:
+
+/usr/include/boost/mpl/aux_/config/static_constant.hpp:
+
+/usr/include/alloca.h:
 
 /usr/include/boost/mpl/push_front.hpp:
 
@@ -2287,12 +2319,6 @@ CMakeFiles/aichat.dir/sylar/main.cpp.o: /root/sylar/sylar/main.cpp \
 
 /root/sylar/sylar/main.cpp:
 
-/usr/include/boost/preprocessor/stringize.hpp:
-
-/usr/include/boost/cstdint.hpp:
-
-/usr/include/boost/mpl/list/list0.hpp:
-
 /usr/include/boost/mpl/numeric_cast.hpp:
 
 /usr/include/boost/mpl/is_sequence.hpp:
@@ -2300,14 +2326,6 @@ CMakeFiles/aichat.dir/sylar/main.cpp.o: /root/sylar/sylar/main.cpp \
 /usr/include/boost/preprocessor/facilities/is_empty_variadic.hpp:
 
 /usr/include/boost/core/demangle.hpp:
-
-/root/sylar/sylar/log.h:
-
-/usr/include/boost/config/detail/select_compiler_config.hpp:
-
-/root/sylar/sylar/aiutil/aiConfig.h:
-
-/usr/include/boost/detail/select_type.hpp:
 
 /usr/include/boost/mpl/aux_/lambda_support.hpp:
 
@@ -2327,32 +2345,6 @@ CMakeFiles/aichat.dir/sylar/main.cpp.o: /root/sylar/sylar/main.cpp \
 
 /usr/include/boost/mpl/apply_fwd.hpp:
 
-/usr/include/boost/preprocessor/slot/slot.hpp:
-
-/usr/include/boost/lexical_cast/detail/converter_numeric.hpp:
-
-/root/sylar/sylar/endian.h:
-
-/usr/include/boost/type_traits/has_plus_assign.hpp:
-
-/usr/include/boost/preprocessor/iteration/iterate.hpp:
-
-/usr/include/boost/mpl/lambda_fwd.hpp:
-
-/root/sylar/sylar/tcp_server.h:
-
-/usr/include/boost/mpl/aux_/config/static_constant.hpp:
-
-/usr/include/boost/mpl/aux_/config/ttp.hpp:
-
-/usr/include/boost/smart_ptr/detail/sp_has_gcc_intrinsics.hpp:
-
-/root/sylar/sylar/hook.h:
-
-/usr/include/x86_64-linux-gnu/bits/types/clock_t.h:
-
-/usr/include/boost/iterator/detail/config_undef.hpp:
-
 /root/sylar/sylar/http/http_parser.h:
 
 /root/sylar/sylar/config.h:
@@ -2371,6 +2363,38 @@ CMakeFiles/aichat.dir/sylar/main.cpp.o: /root/sylar/sylar/main.cpp \
 
 /root/sylar/sylar/aiutil/aiFactory.h:
 
+/usr/include/boost/mpl/apply.hpp:
+
+/usr/include/boost/preprocessor/arithmetic/limits/inc_256.hpp:
+
+/usr/include/boost/mpl/aux_/arity.hpp:
+
+/usr/include/boost/iterator/iterator_concepts.hpp:
+
+/usr/include/boost/mpl/aux_/config/overload_resolution.hpp:
+
+/usr/include/boost/mpl/and.hpp:
+
+/root/sylar/sylar/iomanager.h:
+
+/usr/include/boost/preprocessor/stringize.hpp:
+
+/usr/include/boost/mpl/list/list0.hpp:
+
+/usr/include/boost/cstdint.hpp:
+
+/usr/include/boost/mpl/aux_/preprocessed/gcc/less.hpp:
+
+/root/sylar/sylar/aiutil/aiConfig.h:
+
+/usr/include/boost/detail/select_type.hpp:
+
+/usr/include/boost/config/detail/select_compiler_config.hpp:
+
+/root/sylar/sylar/log.h:
+
+/usr/include/c++/11/exception:
+
 /usr/include/boost/mpl/list/aux_/clear.hpp:
 
 /usr/include/boost/concept/assert.hpp:
@@ -2388,8 +2412,6 @@ CMakeFiles/aichat.dir/sylar/main.cpp.o: /root/sylar/sylar/main.cpp \
 /usr/include/openssl/dh.h:
 
 /usr/include/boost/preprocessor/arithmetic/detail/is_1_number.hpp:
-
-/usr/include/x86_64-linux-gnu/bits/floatn-common.h:
 
 /usr/include/boost/mpl/aux_/begin_end_impl.hpp:
 
@@ -2439,6 +2461,12 @@ CMakeFiles/aichat.dir/sylar/main.cpp.o: /root/sylar/sylar/main.cpp \
 
 /usr/include/c++/11/clocale:
 
+/usr/include/c++/11/bits/streambuf.tcc:
+
+/usr/include/boost/mpl/O1_size.hpp:
+
+/usr/include/c++/11/bits/locale_facets.h:
+
 /usr/include/x86_64-linux-gnu/openssl/configuration.h:
 
 /usr/include/boost/preprocessor/arithmetic/inc.hpp:
@@ -2463,12 +2491,6 @@ CMakeFiles/aichat.dir/sylar/main.cpp.o: /root/sylar/sylar/main.cpp \
 
 /usr/include/asm-generic/posix_types.h:
 
-/usr/include/boost/mpl/aux_/arity.hpp:
-
-/usr/include/boost/iterator/iterator_concepts.hpp:
-
-/usr/include/boost/preprocessor/arithmetic/limits/inc_256.hpp:
-
 /usr/include/boost/preprocessor/facilities/empty.hpp:
 
 /usr/include/c++/11/bits/basic_ios.tcc:
@@ -2491,23 +2513,15 @@ CMakeFiles/aichat.dir/sylar/main.cpp.o: /root/sylar/sylar/main.cpp \
 
 /usr/include/boost/preprocessor/facilities/overload.hpp:
 
-/usr/include/x86_64-linux-gnu/bits/wchar.h:
+/usr/include/x86_64-linux-gnu/curl/options.h:
 
-/usr/include/boost/preprocessor/repetition/enum_shifted_params.hpp:
+/usr/include/boost/mpl/aux_/preprocessor/enum.hpp:
 
-/usr/include/openssl/symhacks.h:
+/usr/include/boost/config/workaround.hpp:
 
-/usr/include/boost/blank.hpp:
+/usr/include/openssl/async.h:
 
-/usr/include/x86_64-linux-gnu/asm/socket.h:
-
-/usr/include/boost/mpl/distance_fwd.hpp:
-
-/usr/include/boost/iterator/interoperable.hpp:
-
-/usr/include/boost/config/compiler/gcc.hpp:
-
-/usr/include/boost/type_traits/enable_if.hpp:
+/usr/include/boost/mpl/aux_/config/gpu.hpp:
 
 /usr/include/boost/core/alloc_construct.hpp:
 
@@ -2611,10 +2625,6 @@ CMakeFiles/aichat.dir/sylar/main.cpp.o: /root/sylar/sylar/main.cpp \
 
 /usr/include/c++/11/set:
 
-/usr/include/boost/mpl/and.hpp:
-
-/usr/include/boost/mpl/aux_/config/overload_resolution.hpp:
-
 /usr/include/asm-generic/ioctls.h:
 
 /usr/include/boost/mpl/aux_/config/forwarding.hpp:
@@ -2640,12 +2650,6 @@ CMakeFiles/aichat.dir/sylar/main.cpp.o: /root/sylar/sylar/main.cpp \
 /usr/include/boost/move/detail/workaround.hpp:
 
 /usr/include/boost/move/utility_core.hpp:
-
-/usr/include/c++/11/bits/streambuf.tcc:
-
-/usr/include/boost/mpl/O1_size.hpp:
-
-/usr/include/c++/11/bits/locale_facets.h:
 
 /usr/include/boost/integer.hpp:
 
@@ -3289,9 +3293,9 @@ CMakeFiles/aichat.dir/sylar/main.cpp.o: /root/sylar/sylar/main.cpp \
 
 /usr/include/boost/mpl/aux_/has_apply.hpp:
 
-/usr/include/boost/mpl/aux_/clear_impl.hpp:
-
 /usr/include/boost/mpl/insert.hpp:
+
+/usr/include/boost/mpl/aux_/clear_impl.hpp:
 
 /usr/include/boost/variant/variant_fwd.hpp:
 
@@ -3598,6 +3602,8 @@ CMakeFiles/aichat.dir/sylar/main.cpp.o: /root/sylar/sylar/main.cpp \
 /usr/local/include/SimpleAmqpClient/AmqpException.h:
 
 /usr/include/locale.h:
+
+/usr/include/c++/11/optional:
 
 /usr/include/boost/mpl/clear.hpp:
 

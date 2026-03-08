@@ -27,6 +27,11 @@ public:
 
     void setStrategy(AIStrategy::ptr strat);
 
+    AIStrategy::ptr getStrategy()
+    {
+        return strategy;
+    }
+
     // 添加消息
     void addMessage(int userid, const std::string &username, bool is_user, const std::string &userinput, const std::string &sessionid);
 

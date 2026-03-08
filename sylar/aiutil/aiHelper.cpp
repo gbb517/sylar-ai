@@ -9,6 +9,8 @@
 #include <chrono>
 
 static Logger::ptr g_logger = SYLAR_LOG_NAME("system");
+// Optional MQ forwarding; disabled by default to avoid broker dependency during tests
+static ConfigVar<bool>::ptr g_mq_enable = Config::Lookup("mq.enable", false, "enable mq publish");
 
 AIHelper::AIHelper()
 {
@@ -121,7 +123,8 @@ std::string AIHelper::chat(int userid, const std::string &username, const std::s
     Json::Value toolResult;
     try
     {
-        toolResult = mcp.callTool(call.toolName, call.args);
+        // Allow more time for tools (e.g., external HTTP) to respond
+        toolResult = mcp.callTool(call.toolName, call.args, 20000);
         SYLAR_LOG_INFO(g_logger) << "Tool call success via MCP";
     }
     catch (const std::exception &e)
@@ -191,6 +194,11 @@ Json::Value AIHelper::executeCurl(const Json::Value &payload)
     // 1. 获取 URL 和 API Key
     std::string url = strategy->getApiUrl();
     std::string api_key = strategy->getApiKey();
+
+    if (api_key.empty())
+    {
+        throw std::runtime_error("API key missing; please set api_keys.aliyun in config");
+    }
 
     // 2. 准备 Headers
     std::map<std::string, std::string> headers;
@@ -262,5 +270,17 @@ void AIHelper::pushMessageToMysql(int userid, const std::string &username, bool 
     std::string message_body = JsonUtil::ToString(task_payload);
     SYLAR_LOG_INFO(g_logger) << "[" + username + "] pushMessage :" + message_body;
     // 4. 将序列化后的 JSON 字符串发布到消息队列 -- 消费者来拼接sql
-    MQMgr::GetInstance()->publish("sql_queue", message_body);
+    if (!g_mq_enable->getValue())
+    {
+        SYLAR_LOG_DEBUG(g_logger) << "MQ disabled, skip publish";
+        return;
+    }
+    try
+    {
+        MQMgr::GetInstance()->publish("sql_queue", message_body);
+    }
+    catch (const std::exception &e)
+    {
+        SYLAR_LOG_WARN(g_logger) << "MQ publish failed: " << e.what();
+    }
 }

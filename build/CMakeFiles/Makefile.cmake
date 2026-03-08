@@ -79,4 +79,6 @@ set(CMAKE_DEPEND_INFO_FILES
   "CMakeFiles/test_mysql.dir/DependInfo.cmake"
   "CMakeFiles/aichat.dir/DependInfo.cmake"
   "CMakeFiles/mcp_tool_server.dir/DependInfo.cmake"
+  "CMakeFiles/mcp_tool_client_llm_test.dir/DependInfo.cmake"
+  "CMakeFiles/mcp_tool_client_test.dir/DependInfo.cmake"
   )

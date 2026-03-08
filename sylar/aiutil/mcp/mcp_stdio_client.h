@@ -22,7 +22,7 @@ public:
     Json::Value listTools(int ttl_ms = 60000);
 
     // 调用工具
-    Json::Value callTool(const std::string &name, const Json::Value &args, int timeout_ms = 5000);
+    Json::Value callTool(const std::string &name, const Json::Value &args, int timeout_ms = 20000);
 
     bool running() const { return running_; }
 

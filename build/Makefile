@@ -470,6 +470,32 @@ mcp_tool_server/fast:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/mcp_tool_server.dir/build.make CMakeFiles/mcp_tool_server.dir/build
 .PHONY : mcp_tool_server/fast
 
+#=============================================================================
+# Target rules for targets named mcp_tool_client_llm_test
+
+# Build rule for target.
+mcp_tool_client_llm_test: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 mcp_tool_client_llm_test
+.PHONY : mcp_tool_client_llm_test
+
+# fast build rule for target.
+mcp_tool_client_llm_test/fast:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/mcp_tool_client_llm_test.dir/build.make CMakeFiles/mcp_tool_client_llm_test.dir/build
+.PHONY : mcp_tool_client_llm_test/fast
+
+#=============================================================================
+# Target rules for targets named mcp_tool_client_test
+
+# Build rule for target.
+mcp_tool_client_test: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 mcp_tool_client_test
+.PHONY : mcp_tool_client_test
+
+# fast build rule for target.
+mcp_tool_client_test/fast:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/mcp_tool_client_test.dir/build.make CMakeFiles/mcp_tool_client_test.dir/build
+.PHONY : mcp_tool_client_test/fast
+
 sample/ab_http_server.o: sample/ab_http_server.cc.o
 .PHONY : sample/ab_http_server.o
 
@@ -1790,6 +1816,54 @@ sylar/timer.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/sylar.dir/build.make CMakeFiles/sylar.dir/sylar/timer.cpp.s
 .PHONY : sylar/timer.cpp.s
 
+sylar/tools/mcp_tool_client_llm_test.o: sylar/tools/mcp_tool_client_llm_test.cpp.o
+.PHONY : sylar/tools/mcp_tool_client_llm_test.o
+
+# target to build an object file
+sylar/tools/mcp_tool_client_llm_test.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/mcp_tool_client_llm_test.dir/build.make CMakeFiles/mcp_tool_client_llm_test.dir/sylar/tools/mcp_tool_client_llm_test.cpp.o
+.PHONY : sylar/tools/mcp_tool_client_llm_test.cpp.o
+
+sylar/tools/mcp_tool_client_llm_test.i: sylar/tools/mcp_tool_client_llm_test.cpp.i
+.PHONY : sylar/tools/mcp_tool_client_llm_test.i
+
+# target to preprocess a source file
+sylar/tools/mcp_tool_client_llm_test.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/mcp_tool_client_llm_test.dir/build.make CMakeFiles/mcp_tool_client_llm_test.dir/sylar/tools/mcp_tool_client_llm_test.cpp.i
+.PHONY : sylar/tools/mcp_tool_client_llm_test.cpp.i
+
+sylar/tools/mcp_tool_client_llm_test.s: sylar/tools/mcp_tool_client_llm_test.cpp.s
+.PHONY : sylar/tools/mcp_tool_client_llm_test.s
+
+# target to generate assembly for a file
+sylar/tools/mcp_tool_client_llm_test.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/mcp_tool_client_llm_test.dir/build.make CMakeFiles/mcp_tool_client_llm_test.dir/sylar/tools/mcp_tool_client_llm_test.cpp.s
+.PHONY : sylar/tools/mcp_tool_client_llm_test.cpp.s
+
+sylar/tools/mcp_tool_client_test.o: sylar/tools/mcp_tool_client_test.cpp.o
+.PHONY : sylar/tools/mcp_tool_client_test.o
+
+# target to build an object file
+sylar/tools/mcp_tool_client_test.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/mcp_tool_client_test.dir/build.make CMakeFiles/mcp_tool_client_test.dir/sylar/tools/mcp_tool_client_test.cpp.o
+.PHONY : sylar/tools/mcp_tool_client_test.cpp.o
+
+sylar/tools/mcp_tool_client_test.i: sylar/tools/mcp_tool_client_test.cpp.i
+.PHONY : sylar/tools/mcp_tool_client_test.i
+
+# target to preprocess a source file
+sylar/tools/mcp_tool_client_test.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/mcp_tool_client_test.dir/build.make CMakeFiles/mcp_tool_client_test.dir/sylar/tools/mcp_tool_client_test.cpp.i
+.PHONY : sylar/tools/mcp_tool_client_test.cpp.i
+
+sylar/tools/mcp_tool_client_test.s: sylar/tools/mcp_tool_client_test.cpp.s
+.PHONY : sylar/tools/mcp_tool_client_test.s
+
+# target to generate assembly for a file
+sylar/tools/mcp_tool_client_test.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/mcp_tool_client_test.dir/build.make CMakeFiles/mcp_tool_client_test.dir/sylar/tools/mcp_tool_client_test.cpp.s
+.PHONY : sylar/tools/mcp_tool_client_test.cpp.s
+
 sylar/uri.o: sylar/uri.cpp.o
 .PHONY : sylar/uri.o
 
@@ -2424,6 +2498,8 @@ help:
 	@echo "... rebuild_cache"
 	@echo "... ab_http_server"
 	@echo "... aichat"
+	@echo "... mcp_tool_client_llm_test"
+	@echo "... mcp_tool_client_test"
 	@echo "... mcp_tool_server"
 	@echo "... sylar"
 	@echo "... test_address"
@@ -2614,6 +2690,12 @@ help:
 	@echo "... sylar/timer.o"
 	@echo "... sylar/timer.i"
 	@echo "... sylar/timer.s"
+	@echo "... sylar/tools/mcp_tool_client_llm_test.o"
+	@echo "... sylar/tools/mcp_tool_client_llm_test.i"
+	@echo "... sylar/tools/mcp_tool_client_llm_test.s"
+	@echo "... sylar/tools/mcp_tool_client_test.o"
+	@echo "... sylar/tools/mcp_tool_client_test.i"
+	@echo "... sylar/tools/mcp_tool_client_test.s"
 	@echo "... sylar/uri.o"
 	@echo "... sylar/uri.i"
 	@echo "... sylar/uri.s"

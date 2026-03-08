@@ -14,6 +14,6 @@ AIStrategy::ptr StrategyFactory::create(const std::string& name){
     if(it == m_creators.end()){
         SYLAR_LOG_ERROR(g_logger) << "Unknown strategy: " + name ;
     }
-    SYLAR_LOG_ERROR(g_logger) << "Create strategy: " << name;
+    SYLAR_LOG_INFO(g_logger) << "Create strategy: " << name;
     return it->second(); // 调用注册
 }

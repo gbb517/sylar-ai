@@ -138,6 +138,8 @@ if(BUILD_TEST)
     sylar_add_executable(test_mysql "tests/test_mysql.cc" sylar "${LIBS}")
     sylar_add_executable(aichat "sylar/main.cpp" sylar "${LIBS}")
     sylar_add_executable(mcp_tool_server "sylar/mcp_server_main/mcp_tool_server_main.cpp" sylar "${LIBS}")
+    sylar_add_executable(mcp_tool_client_llm_test "sylar/tools/mcp_tool_client_llm_test.cpp" sylar "${LIBS}")
+    sylar_add_executable(mcp_tool_client_test "sylar/tools/mcp_tool_client_test.cpp" sylar "${LIBS}")
 endif()
 
 set(EXECUTABLE_OUTPUT_PATH ${PROJECT_SOURCE_DIR}/bin)

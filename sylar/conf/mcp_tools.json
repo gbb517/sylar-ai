@@ -1,0 +1,19 @@
+[
+    {
+        "name": "get_time",
+        "desc": "Get current time",
+        "params": []
+    },
+    {
+        "name": "get_weather",
+        "desc": "Get weather by city",
+        "params": [
+            {
+                "name": "city",
+                "type": "string",
+                "desc": "City name",
+                "required": true
+            }
+        ]
+    }
+]

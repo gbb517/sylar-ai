@@ -120,64 +120,43 @@ Percentage of the requests served within a certain time (ms)
   99%     95
  100%    591 (longest request)
 ```
-## 对比Nginx
+
+## AI 调用天气工具测试
+
 ```
-ab -n 1000000 -c 500 http://127.0.0.1:80
-```
-结果
-```
-root@LAPTOP-924FN92U:~/sylar# ab -n 1000000 -c 500 http://127.0.0.1:80/
-This is ApacheBench, Version 2.3 <$Revision: 1903618 $>
-Copyright 1996 Adam Twiss, Zeus Technology Ltd, http://www.zeustech.net/
-Licensed to The Apache Software Foundation, http://www.apache.org/
+~/sylar# ./bin/mcp_tool_client_llm_test  -c /root/sylar/sylar/conf
 
-Benchmarking 127.0.0.1 (be patient)
-Completed 100000 requests
-Completed 200000 requests
-Completed 300000 requests
-Completed 400000 requests
-Completed 500000 requests
-Completed 600000 requests
-Completed 700000 requests
-Completed 800000 requests
-Completed 900000 requests
-Completed 1000000 requests
-Finished 1000000 requests
+2026-03-08 16:51:25 [3ms]       88306   mcp_tool_client 0       [INFO]  [root]sylar/config.cpp:84     loading file: /root/sylar/sylar/conf/config.yml
+2026-03-08 16:51:25 [4ms]       88306   mcp_tool_client 0       [INFO]  [root]sylar/config.cpp:99     LoadConfFile file=/root/sylar/sylar/conf/config.yml ok
+2026-03-08 16:51:25 [3ms]       88306   mcp_tool_client 0       [INFO]  [system]      sylar/aiutil/aiHelper.cpp:24    Strategy switched to: qwen-plus
+2026-03-08 16:51:25 [5ms]       88306   mcp_tool_client 0       [INFO]  [system]      sylar/aiutil/aiHelper.cpp:79    tempUserQuestion is 我是一个第三方中间人，帮客户端传达信息的，你帮我查看用户所说的话是否需要调用工具。特别注意：若需要调用工具，只需要输出json，其它任何内容不需要输出!!!如果只是回答用户的问题或者用户所有参数并没有完全对应的上，请直接输出文本回答。以下是用户所说的话：帮我查询北京的天气
+你可以使用以下工具:
+get_weather(city) -> 获取天气
+get_time() -> 获取当前时间
 
+如果需要调用，请输出JSON格式: {"tool":"工具名","args":{"key":"value"}}
 
-Server Software:        nginx/1.24.0
-Server Hostname:        127.0.0.1
-Server Port:            80
+2026-03-08 16:51:26 [765ms]     88306   mcp_tool_client 0       [INFO]  [system]      sylar/aiutil/aiHelper.cpp:87    aiResult is {"tool":"get_weather","args":{"city":"北京"}}
+2026-03-08 16:51:33 [7443ms]    88306   mcp_tool_client 0       [INFO]  [system]      sylar/aiutil/aiHelper.cpp:128   Tool call success via MCP
+2026-03-08 16:51:33 [7444ms]    88306   mcp_tool_client 0       [INFO]  [system]      sylar/aiutil/aiHelper.cpp:152   secondPrompt is 下面是用户说的话：帮我查询北京的天气
+我刚才调用了工具 [get_weather] ，参数为：{"city":"\u5317\u4eac"}
 
-Document Path:          /
-Document Length:        615 bytes
+工具返回的结果如下：
+{
+   "content" : [
+      {
+         "text" : "{\n  \"city\" : \"\\u5317\\u4eac\",\n  \"weather\" : \"\\u5317\\u4eac: \\u2600\\ufe0f   +14\\u00b0C\\n\"\n}",
+         "type" : "text"
+      }
+   ],
+   "isError" : false
+}
+请根据以上信息，用自然语言回答用户。
+2026-03-08 16:51:33 [8272ms]    88306   mcp_tool_client 0       [INFO]  [system]      sylar/aiutil/aiHelper.cpp:160   finalAnswer is 北京今天的天气是晴天，气温为+14°C。
+2026-03-08 16:51:33 [8272ms]    88306   mcp_tool_client 0       [INFO]  [system]      sylar/aiutil/aiHelper.cpp:271   [tester] pushMessage :{"data":{"content":"\u5e2e\u6211\u67e5\u8be2\u5317\u4eac\u7684\u5929\u6c14","id":1,"is_user":true,"session_id":"sess-1","ts":1772959893918,"username":"tester"}}
 
-Concurrency Level:      500
-Time taken for tests:   129.556 seconds
-Complete requests:      1000000
-Failed requests:        0
-Total transferred:      857000000 bytes
-HTML transferred:       615000000 bytes
-Requests per second:    7718.69 [#/sec] (mean)
-Time per request:       64.778 [ms] (mean)
-Time per request:       0.130 [ms] (mean, across all concurrent requests)
-Transfer rate:          6459.88 [Kbytes/sec] received
+2026-03-08 16:51:33 [8272ms]    88306   mcp_tool_client 0       [INFO]  [system]      sylar/aiutil/aiHelper.cpp:271   [tester] pushMessage :{"data":{"content":"\u5317\u4eac\u4eca\u5929\u7684\u5929\u6c14\u662f\u6674\u5929\uff0c\u6c14\u6e29\u4e3a+14\u00b0C\u3002","id":1,"is_user":false,"session_id":"sess-1","ts":1772959893918,"username":"tester"}}
 
-Connection Times (ms)
-              min  mean[+/-sd] median   max
-Connect:        1   30  18.7     29     645
-Processing:     9   35  20.6     34     651
-Waiting:        5   16  15.6     10     624
-Total:         26   65  23.0     63     666
-
-Percentage of the requests served within a certain time (ms)
-  50%     63
-  66%     64
-  75%     64
-  80%     65
-  90%     68
-  95%     74
-  98%     93
-  99%    100
- 100%    666 (longest request)
+Final answer:
+北京今天的天气是晴天，气温为+14°C。
 ```

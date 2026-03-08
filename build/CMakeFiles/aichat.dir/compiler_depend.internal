@@ -9,6 +9,7 @@ CMakeFiles/aichat.dir/sylar/main.cpp.o
  /root/sylar/sylar/aiutil/aiHelper.h
  /root/sylar/sylar/aiutil/aiStrategy.h
  /root/sylar/sylar/aiutil/aiToolRegistry.h
+ /root/sylar/sylar/aiutil/mcp/mcp_stdio_client.h
  /root/sylar/sylar/bytearray.h
  /root/sylar/sylar/chatServer.h
  /root/sylar/sylar/config.h
@@ -929,6 +930,7 @@ CMakeFiles/aichat.dir/sylar/main.cpp.o
  /usr/include/c++/11/memory
  /usr/include/c++/11/new
  /usr/include/c++/11/numbers
+ /usr/include/c++/11/optional
  /usr/include/c++/11/ostream
  /usr/include/c++/11/pstl/execution_defs.h
  /usr/include/c++/11/pstl/glue_algorithm_defs.h
