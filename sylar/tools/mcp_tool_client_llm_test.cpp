@@ -47,8 +47,8 @@ int main(int argc, char *argv[])
 
     // 业务测试：走 AIHelper 的 MCP 分支（首轮 -> 工具 -> 二次补全）
     AIHelper helper;
-    std::cout << helper.getStrategy()->getModel() << std::endl;
-    std::cout << helper.getStrategy()->getApiKey() << std::endl;
+    // std::cout << helper.getStrategy()->getModel() << std::endl;
+    // std::cout << helper.getStrategy()->getApiKey() << std::endl;
 
     int userid = 1;
     std::string username = "tester";

@@ -4,13 +4,69 @@
 #include "sylar/log.h"
 #include "sylar/db/mysql.h"
 #include "sylar/config.h"
+#include "sylar/env.h"
 #include "mcp/mcp_stdio_client.h"
+#include "mcp/mcp_schema.h"
+#include "mcp/rag/tool_retriever.h"
 
 #include <chrono>
+#include <fstream>
 
 static Logger::ptr g_logger = SYLAR_LOG_NAME("system");
 // Optional MQ forwarding; disabled by default to avoid broker dependency during tests
 static ConfigVar<bool>::ptr g_mq_enable = Config::Lookup("mq.enable", false, "enable mq publish");
+static ConfigVar<int>::ptr g_rag_topk = Config::Lookup("rag.top_k", 1, "rag tool top-k for MCP prompt");
+static ConfigVar<bool>::ptr g_rag_enable = Config::Lookup("rag.enable", true, "enable rag tool rerank for MCP");
+
+// 读取 mcp_tools.json 为 schema 列表
+static bool LoadSchemasFromFile(const std::string &path, std::vector<MCPToolSchema> &out)
+{
+    std::ifstream ifs(path);
+    if (!ifs.is_open())
+    {
+        return false;
+    }
+    Json::Value root;
+    if (!(ifs >> root) || !root.isArray())
+    {
+        SYLAR_LOG_ERROR(g_logger) << "Invalid mcp_tools.json format";
+        return false;
+    }
+    for (const auto &item : root)
+    {
+        if (!item.isObject() || !item.isMember("name"))
+        {
+            continue;
+        }
+        MCPToolSchema s;
+        s.name = JsonUtil::GetString(item, "name", "");
+        s.description = JsonUtil::GetString(item, "desc", "");
+        if (item.isMember("params") && item["params"].isArray())
+        {
+            for (const auto &p : item["params"])
+            {
+                MCPParamSchema ps;
+                ps.name = JsonUtil::GetString(p, "name", "");
+                ps.type = JsonUtil::GetString(p, "type", "string");
+                ps.description = JsonUtil::GetString(p, "desc", "");
+                ps.required = p.isMember("required") ? p["required"].asBool() : true;
+                if (p.isMember("default"))
+                {
+                    ps.defaultValue = p["default"];
+                }
+                if (!ps.name.empty())
+                {
+                    s.params.push_back(ps);
+                }
+            }
+        }
+        if (!s.name.empty())
+        {
+            out.push_back(std::move(s));
+        }
+    }
+    return true;
+}
 
 AIHelper::AIHelper()
 {
@@ -74,8 +130,81 @@ std::string AIHelper::chat(int userid, const std::string &username, const std::s
         return err;
     }
 
-    // 1) 给模型的首次提问，包含工具列表的提示词
-    std::string tempUserQuestion = config.buildPrompt(userquestion);
+    // 1) RAG 选工具，生成定制工具列表（可选）
+    std::string toolListText = "";
+    if (g_rag_enable->getValue())
+    {
+        try
+        {
+            // 读取 mcp_tools.json 并构造 schema 列表
+            std::vector<MCPToolSchema> schemas;
+            std::string cfg_path = EnvMgr::GetInstance()->getConfigPath() + "/mcp_tools.json";
+            if (!LoadSchemasFromFile(cfg_path, schemas))
+            {
+                SYLAR_LOG_WARN(g_logger) << "rag: load mcp_tools.json failed, skip rag";
+            }
+            else
+            {
+                mcp::rag::RetrieverConfig rcfg;
+                rcfg.top_k = g_rag_topk->getValue();
+                rcfg.similarity_threshold = 0.0f;
+                rcfg.cache_config.max_size = 256;
+                rcfg.cache_config.ttl_seconds = 1800;
+                // 多模态向量模型，默认从环境变量取 key
+                rcfg.embedding_config.model = "qwen3-vl-embedding";
+                rcfg.embedding_config.api_url = "https://dashscope.aliyuncs.com/api/v1/services/embeddings/multimodal-embedding/multimodal-embedding";
+                rcfg.embedding_config.loadApiKeyFromEnv();
+
+                mcp::rag::ToolRetriever retr(rcfg);
+                if (retr.initialize())
+                {
+                    retr.indexSchemas(schemas);
+                    auto r = retr.retrieve(userquestion, rcfg.top_k);
+                    std::ostringstream oss;
+                    for (size_t i = 0; i < r.size(); ++i)
+                    {
+                        Json::Value schemaJson;
+                        if (!r[i].input_schema.empty())
+                        {
+                            JsonUtil::FromString(schemaJson, r[i].input_schema);
+                        }
+                        oss << r[i].name;
+                        if (schemaJson.isMember("properties"))
+                        {
+                            oss << "(";
+                            auto keys = schemaJson["properties"].getMemberNames();
+                            for (size_t k = 0; k < keys.size(); ++k)
+                            {
+                                oss << keys[k];
+                                if (k + 1 < keys.size())
+                                    oss << ", ";
+                            }
+                            oss << ")";
+                        }
+                        oss << " -> " << r[i].description;
+                        oss << " [score=" << r[i].relevance_score << "]\n";
+                    }
+                    toolListText = oss.str();
+                    SYLAR_LOG_INFO(g_logger) << "RAG tool list:\n"
+                                             << toolListText;
+                }
+            }
+        }
+        catch (const std::exception &e)
+        {
+            SYLAR_LOG_WARN(g_logger) << "rag failed: " << e.what();
+        }
+    }
+
+    std::string tempUserQuestion;
+    if (toolListText.empty())
+    {
+        tempUserQuestion = config.buildPrompt(userquestion);
+    }
+    else
+    {
+        tempUserQuestion = config.buildPromptWithToolList(userquestion, toolListText);
+    }
     SYLAR_LOG_INFO(g_logger) << "tempUserQuestion is " << tempUserQuestion;
     messages.push_back({tempUserQuestion, 0});
 
@@ -124,7 +253,7 @@ std::string AIHelper::chat(int userid, const std::string &username, const std::s
     try
     {
         // Allow more time for tools (e.g., external HTTP) to respond
-        toolResult = mcp.callTool(call.toolName, call.args, 20000);
+        toolResult = mcp.callTool(call.toolName, call.args, 25000);
         SYLAR_LOG_INFO(g_logger) << "Tool call success via MCP";
     }
     catch (const std::exception &e)

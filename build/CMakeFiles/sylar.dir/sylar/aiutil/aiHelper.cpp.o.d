@@ -1093,4 +1093,10 @@ CMakeFiles/sylar.dir/sylar/aiutil/aiHelper.cpp.o: \
  /usr/include/yaml-cpp/node/detail/impl.h \
  /usr/include/yaml-cpp/node/parse.h /usr/include/yaml-cpp/node/emit.h \
  /usr/include/c++/11/unordered_set \
- /usr/include/c++/11/bits/unordered_set.h
+ /usr/include/c++/11/bits/unordered_set.h /root/sylar/./sylar/env.h \
+ /root/sylar/sylar/aiutil/mcp/mcp_schema.h \
+ /root/sylar/sylar/aiutil/mcp/rag/tool_retriever.h \
+ /root/sylar/sylar/aiutil/mcp/rag/embedding_service.h \
+ /root/sylar/sylar/aiutil/mcp/rag/embedding_cache.h \
+ /usr/include/c++/11/mutex /usr/include/c++/11/bits/unique_lock.h \
+ /root/sylar/sylar/aiutil/mcp/rag/vector_index.h

@@ -75,6 +75,11 @@ set(LIB_SRC
     sylar/aiutil/aiSpeechProcessor.cpp
     sylar/aiutil/aiStrategy.cpp
     sylar/aiutil/aiToolRegistry.cpp
+    sylar/aiutil/mcp/rag/embedding_cache.cpp
+    sylar/aiutil/mcp/rag/embedding_service.cpp
+    sylar/aiutil/mcp/rag/vector_index.cpp
+    sylar/aiutil/mcp/rag/tool_retriever.cpp
+    sylar/aiutil/mcp/rag/tool_validator.cpp
     # chatServlets
     sylar/chatServlets/aiMenuServlet.cpp
     sylar/chatServlets/chatCreateAndSendServlet.cpp
@@ -93,6 +98,13 @@ set(LIB_SRC
     sylar/aiutil/mcp/mcp_stdio_client.cpp
     sylar/aiutil/mcp/mcp_stdio_server.cpp
     sylar/aiutil/mcp/mcp_tool_adapter.cpp
+
+    sylar/aiutil/mcp/rag/embedding_cache.cpp
+    sylar/aiutil/mcp/rag/embedding_service.cpp
+    sylar/aiutil/mcp/rag/tool_retriever.cpp
+    sylar/aiutil/mcp/rag/tool_validator.cpp
+    sylar/aiutil/mcp/rag/vector_index.cpp
+    
     )
 
 add_library(sylar SHARED ${LIB_SRC})
@@ -107,6 +119,7 @@ set(LIBS
     rabbitmq
     SimpleAmqpClient
     jsoncpp
+    curl
     ssl
     crypto
 )
@@ -136,6 +149,7 @@ if(BUILD_TEST)
     sylar_add_executable(test_daemon "tests/test_daemon.cc" sylar "${LIBS}")
     sylar_add_executable(ab_http_server "sample/ab_http_server.cc" sylar "${LIBS}")
     sylar_add_executable(test_mysql "tests/test_mysql.cc" sylar "${LIBS}")
+    sylar_add_executable(test_mcp_rag "tests/test_mcp_rag.cpp" sylar "${LIBS}")
     sylar_add_executable(aichat "sylar/main.cpp" sylar "${LIBS}")
     sylar_add_executable(mcp_tool_server "sylar/mcp_server_main/mcp_tool_server_main.cpp" sylar "${LIBS}")
     sylar_add_executable(mcp_tool_client_llm_test "sylar/tools/mcp_tool_client_llm_test.cpp" sylar "${LIBS}")

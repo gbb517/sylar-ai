@@ -445,6 +445,19 @@ test_mysql/fast:
 .PHONY : test_mysql/fast
 
 #=============================================================================
+# Target rules for targets named test_mcp_rag
+
+# Build rule for target.
+test_mcp_rag: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 test_mcp_rag
+.PHONY : test_mcp_rag
+
+# fast build rule for target.
+test_mcp_rag/fast:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_mcp_rag.dir/build.make CMakeFiles/test_mcp_rag.dir/build
+.PHONY : test_mcp_rag/fast
+
+#=============================================================================
 # Target rules for targets named aichat
 
 # Build rule for target.
@@ -831,6 +844,126 @@ sylar/aiutil/mcp/mcp_tool_adapter.s: sylar/aiutil/mcp/mcp_tool_adapter.cpp.s
 sylar/aiutil/mcp/mcp_tool_adapter.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/sylar.dir/build.make CMakeFiles/sylar.dir/sylar/aiutil/mcp/mcp_tool_adapter.cpp.s
 .PHONY : sylar/aiutil/mcp/mcp_tool_adapter.cpp.s
+
+sylar/aiutil/mcp/rag/embedding_cache.o: sylar/aiutil/mcp/rag/embedding_cache.cpp.o
+.PHONY : sylar/aiutil/mcp/rag/embedding_cache.o
+
+# target to build an object file
+sylar/aiutil/mcp/rag/embedding_cache.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/sylar.dir/build.make CMakeFiles/sylar.dir/sylar/aiutil/mcp/rag/embedding_cache.cpp.o
+.PHONY : sylar/aiutil/mcp/rag/embedding_cache.cpp.o
+
+sylar/aiutil/mcp/rag/embedding_cache.i: sylar/aiutil/mcp/rag/embedding_cache.cpp.i
+.PHONY : sylar/aiutil/mcp/rag/embedding_cache.i
+
+# target to preprocess a source file
+sylar/aiutil/mcp/rag/embedding_cache.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/sylar.dir/build.make CMakeFiles/sylar.dir/sylar/aiutil/mcp/rag/embedding_cache.cpp.i
+.PHONY : sylar/aiutil/mcp/rag/embedding_cache.cpp.i
+
+sylar/aiutil/mcp/rag/embedding_cache.s: sylar/aiutil/mcp/rag/embedding_cache.cpp.s
+.PHONY : sylar/aiutil/mcp/rag/embedding_cache.s
+
+# target to generate assembly for a file
+sylar/aiutil/mcp/rag/embedding_cache.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/sylar.dir/build.make CMakeFiles/sylar.dir/sylar/aiutil/mcp/rag/embedding_cache.cpp.s
+.PHONY : sylar/aiutil/mcp/rag/embedding_cache.cpp.s
+
+sylar/aiutil/mcp/rag/embedding_service.o: sylar/aiutil/mcp/rag/embedding_service.cpp.o
+.PHONY : sylar/aiutil/mcp/rag/embedding_service.o
+
+# target to build an object file
+sylar/aiutil/mcp/rag/embedding_service.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/sylar.dir/build.make CMakeFiles/sylar.dir/sylar/aiutil/mcp/rag/embedding_service.cpp.o
+.PHONY : sylar/aiutil/mcp/rag/embedding_service.cpp.o
+
+sylar/aiutil/mcp/rag/embedding_service.i: sylar/aiutil/mcp/rag/embedding_service.cpp.i
+.PHONY : sylar/aiutil/mcp/rag/embedding_service.i
+
+# target to preprocess a source file
+sylar/aiutil/mcp/rag/embedding_service.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/sylar.dir/build.make CMakeFiles/sylar.dir/sylar/aiutil/mcp/rag/embedding_service.cpp.i
+.PHONY : sylar/aiutil/mcp/rag/embedding_service.cpp.i
+
+sylar/aiutil/mcp/rag/embedding_service.s: sylar/aiutil/mcp/rag/embedding_service.cpp.s
+.PHONY : sylar/aiutil/mcp/rag/embedding_service.s
+
+# target to generate assembly for a file
+sylar/aiutil/mcp/rag/embedding_service.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/sylar.dir/build.make CMakeFiles/sylar.dir/sylar/aiutil/mcp/rag/embedding_service.cpp.s
+.PHONY : sylar/aiutil/mcp/rag/embedding_service.cpp.s
+
+sylar/aiutil/mcp/rag/tool_retriever.o: sylar/aiutil/mcp/rag/tool_retriever.cpp.o
+.PHONY : sylar/aiutil/mcp/rag/tool_retriever.o
+
+# target to build an object file
+sylar/aiutil/mcp/rag/tool_retriever.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/sylar.dir/build.make CMakeFiles/sylar.dir/sylar/aiutil/mcp/rag/tool_retriever.cpp.o
+.PHONY : sylar/aiutil/mcp/rag/tool_retriever.cpp.o
+
+sylar/aiutil/mcp/rag/tool_retriever.i: sylar/aiutil/mcp/rag/tool_retriever.cpp.i
+.PHONY : sylar/aiutil/mcp/rag/tool_retriever.i
+
+# target to preprocess a source file
+sylar/aiutil/mcp/rag/tool_retriever.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/sylar.dir/build.make CMakeFiles/sylar.dir/sylar/aiutil/mcp/rag/tool_retriever.cpp.i
+.PHONY : sylar/aiutil/mcp/rag/tool_retriever.cpp.i
+
+sylar/aiutil/mcp/rag/tool_retriever.s: sylar/aiutil/mcp/rag/tool_retriever.cpp.s
+.PHONY : sylar/aiutil/mcp/rag/tool_retriever.s
+
+# target to generate assembly for a file
+sylar/aiutil/mcp/rag/tool_retriever.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/sylar.dir/build.make CMakeFiles/sylar.dir/sylar/aiutil/mcp/rag/tool_retriever.cpp.s
+.PHONY : sylar/aiutil/mcp/rag/tool_retriever.cpp.s
+
+sylar/aiutil/mcp/rag/tool_validator.o: sylar/aiutil/mcp/rag/tool_validator.cpp.o
+.PHONY : sylar/aiutil/mcp/rag/tool_validator.o
+
+# target to build an object file
+sylar/aiutil/mcp/rag/tool_validator.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/sylar.dir/build.make CMakeFiles/sylar.dir/sylar/aiutil/mcp/rag/tool_validator.cpp.o
+.PHONY : sylar/aiutil/mcp/rag/tool_validator.cpp.o
+
+sylar/aiutil/mcp/rag/tool_validator.i: sylar/aiutil/mcp/rag/tool_validator.cpp.i
+.PHONY : sylar/aiutil/mcp/rag/tool_validator.i
+
+# target to preprocess a source file
+sylar/aiutil/mcp/rag/tool_validator.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/sylar.dir/build.make CMakeFiles/sylar.dir/sylar/aiutil/mcp/rag/tool_validator.cpp.i
+.PHONY : sylar/aiutil/mcp/rag/tool_validator.cpp.i
+
+sylar/aiutil/mcp/rag/tool_validator.s: sylar/aiutil/mcp/rag/tool_validator.cpp.s
+.PHONY : sylar/aiutil/mcp/rag/tool_validator.s
+
+# target to generate assembly for a file
+sylar/aiutil/mcp/rag/tool_validator.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/sylar.dir/build.make CMakeFiles/sylar.dir/sylar/aiutil/mcp/rag/tool_validator.cpp.s
+.PHONY : sylar/aiutil/mcp/rag/tool_validator.cpp.s
+
+sylar/aiutil/mcp/rag/vector_index.o: sylar/aiutil/mcp/rag/vector_index.cpp.o
+.PHONY : sylar/aiutil/mcp/rag/vector_index.o
+
+# target to build an object file
+sylar/aiutil/mcp/rag/vector_index.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/sylar.dir/build.make CMakeFiles/sylar.dir/sylar/aiutil/mcp/rag/vector_index.cpp.o
+.PHONY : sylar/aiutil/mcp/rag/vector_index.cpp.o
+
+sylar/aiutil/mcp/rag/vector_index.i: sylar/aiutil/mcp/rag/vector_index.cpp.i
+.PHONY : sylar/aiutil/mcp/rag/vector_index.i
+
+# target to preprocess a source file
+sylar/aiutil/mcp/rag/vector_index.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/sylar.dir/build.make CMakeFiles/sylar.dir/sylar/aiutil/mcp/rag/vector_index.cpp.i
+.PHONY : sylar/aiutil/mcp/rag/vector_index.cpp.i
+
+sylar/aiutil/mcp/rag/vector_index.s: sylar/aiutil/mcp/rag/vector_index.cpp.s
+.PHONY : sylar/aiutil/mcp/rag/vector_index.s
+
+# target to generate assembly for a file
+sylar/aiutil/mcp/rag/vector_index.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/sylar.dir/build.make CMakeFiles/sylar.dir/sylar/aiutil/mcp/rag/vector_index.cpp.s
+.PHONY : sylar/aiutil/mcp/rag/vector_index.cpp.s
 
 sylar/bytearray.o: sylar/bytearray.cpp.o
 .PHONY : sylar/bytearray.o
@@ -2272,6 +2405,30 @@ tests/test_log.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_log.dir/build.make CMakeFiles/test_log.dir/tests/test_log.cpp.s
 .PHONY : tests/test_log.cpp.s
 
+tests/test_mcp_rag.o: tests/test_mcp_rag.cpp.o
+.PHONY : tests/test_mcp_rag.o
+
+# target to build an object file
+tests/test_mcp_rag.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_mcp_rag.dir/build.make CMakeFiles/test_mcp_rag.dir/tests/test_mcp_rag.cpp.o
+.PHONY : tests/test_mcp_rag.cpp.o
+
+tests/test_mcp_rag.i: tests/test_mcp_rag.cpp.i
+.PHONY : tests/test_mcp_rag.i
+
+# target to preprocess a source file
+tests/test_mcp_rag.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_mcp_rag.dir/build.make CMakeFiles/test_mcp_rag.dir/tests/test_mcp_rag.cpp.i
+.PHONY : tests/test_mcp_rag.cpp.i
+
+tests/test_mcp_rag.s: tests/test_mcp_rag.cpp.s
+.PHONY : tests/test_mcp_rag.s
+
+# target to generate assembly for a file
+tests/test_mcp_rag.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_mcp_rag.dir/build.make CMakeFiles/test_mcp_rag.dir/tests/test_mcp_rag.cpp.s
+.PHONY : tests/test_mcp_rag.cpp.s
+
 tests/test_mysql.o: tests/test_mysql.cc.o
 .PHONY : tests/test_mysql.o
 
@@ -2516,6 +2673,7 @@ help:
 	@echo "... test_http_server"
 	@echo "... test_iomanager"
 	@echo "... test_log"
+	@echo "... test_mcp_rag"
 	@echo "... test_mysql"
 	@echo "... test_scheduler"
 	@echo "... test_socket_tcp_client"
@@ -2567,6 +2725,21 @@ help:
 	@echo "... sylar/aiutil/mcp/mcp_tool_adapter.o"
 	@echo "... sylar/aiutil/mcp/mcp_tool_adapter.i"
 	@echo "... sylar/aiutil/mcp/mcp_tool_adapter.s"
+	@echo "... sylar/aiutil/mcp/rag/embedding_cache.o"
+	@echo "... sylar/aiutil/mcp/rag/embedding_cache.i"
+	@echo "... sylar/aiutil/mcp/rag/embedding_cache.s"
+	@echo "... sylar/aiutil/mcp/rag/embedding_service.o"
+	@echo "... sylar/aiutil/mcp/rag/embedding_service.i"
+	@echo "... sylar/aiutil/mcp/rag/embedding_service.s"
+	@echo "... sylar/aiutil/mcp/rag/tool_retriever.o"
+	@echo "... sylar/aiutil/mcp/rag/tool_retriever.i"
+	@echo "... sylar/aiutil/mcp/rag/tool_retriever.s"
+	@echo "... sylar/aiutil/mcp/rag/tool_validator.o"
+	@echo "... sylar/aiutil/mcp/rag/tool_validator.i"
+	@echo "... sylar/aiutil/mcp/rag/tool_validator.s"
+	@echo "... sylar/aiutil/mcp/rag/vector_index.o"
+	@echo "... sylar/aiutil/mcp/rag/vector_index.i"
+	@echo "... sylar/aiutil/mcp/rag/vector_index.s"
 	@echo "... sylar/bytearray.o"
 	@echo "... sylar/bytearray.i"
 	@echo "... sylar/bytearray.s"
@@ -2747,6 +2920,9 @@ help:
 	@echo "... tests/test_log.o"
 	@echo "... tests/test_log.i"
 	@echo "... tests/test_log.s"
+	@echo "... tests/test_mcp_rag.o"
+	@echo "... tests/test_mcp_rag.i"
+	@echo "... tests/test_mcp_rag.s"
 	@echo "... tests/test_mysql.o"
 	@echo "... tests/test_mysql.i"
 	@echo "... tests/test_mysql.s"

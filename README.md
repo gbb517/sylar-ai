@@ -160,3 +160,53 @@ get_time() -> 获取当前时间
 Final answer:
 北京今天的天气是晴天，气温为+14°C。
 ```
+
+## RAG-MCP 优化工具选择
+```
+root@LAPTOP-924FN92U:~/sylar# ./bin/mcp_tool_client_llm_test  -c /root/sylar/sylar/conf
+2026-03-09 12:18:26 [3ms]       4335    mcp_tool_client 0       [INFO]  [root]     sylar/config.cpp:84     loading file: /root/sylar/sylar/conf/config.yml
+2026-03-09 12:18:26 [4ms]       4335    mcp_tool_client 0       [INFO]  [root]     sylar/config.cpp:99     LoadConfFile file=/root/sylar/sylar/conf/config.yml ok
+2026-03-09 12:18:26 [3ms]       4335    mcp_tool_client 0       [INFO]  [system]   sylar/aiutil/aiFactory.cpp:17   Create strategy: 1
+2026-03-09 12:18:26 [3ms]       4335    mcp_tool_client 0       [INFO]  [system]   sylar/aiutil/aiFactory.cpp:17   Create strategy: 4
+2026-03-09 12:18:26 [3ms]       4335    mcp_tool_client 0       [INFO]  [system]   sylar/aiutil/aiHelper.cpp:80    Strategy switched to: qwen-plus
+2026-03-09 12:18:26 [4ms]       4335    mcp_tool_client 0       [INFO]  [system]   sylar/aiutil/mcp/rag/tool_retriever.cpp:47      ToolRetriever initialized
+2026-03-09 12:18:27 [336ms]     4335    mcp_tool_client 0       [INFO]  [system]   sylar/aiutil/mcp/rag/tool_retriever.cpp:115     Indexed tool: get_time
+2026-03-09 12:18:27 [641ms]     4335    mcp_tool_client 0       [INFO]  [system]   sylar/aiutil/mcp/rag/tool_retriever.cpp:115     Indexed tool: get_weather
+2026-03-09 12:18:27 [1035ms]    4335    mcp_tool_client 0       [INFO]  [system]   sylar/aiutil/aiHelper.cpp:188   RAG tool list:
+get_weather(city) -> Get weather by city [score=0.723739]
+
+RAG selected tools:
+get_weather(city) -> Get weather by city [score=0.723739]
+2026-03-09 12:18:27 [1036ms]    4335    mcp_tool_client 0       [INFO]  [system]   sylar/aiutil/aiHelper.cpp:210   tempUserQuestion is 我是一个第三方中间人，帮客户端传达信息的，你帮我查看用户所说的话是否需要调用工具。特别注意：若需要调用工具，只需要输出json，其它任何内容不需要输出!!!如果只是回答用户的问题或者用户所有参数并没有完全对应的上，请直接输出文本回答。以下是用户所说的话：帮我查询北京的天气
+你可以使用以下工具:
+get_weather(city) -> Get weather by city [score=0.723739]
+
+如果需要调用，请输出JSON格式: {"tool":"工具名","args":{"key":"value"}}
+
+2026-03-09 12:18:27 [1155ms]    4335    mcp_tool_client 0       [INFO]  [system]   sylar/socket.cpp:544    Socket::connect called
+2026-03-09 12:18:28 [2112ms]    4335    mcp_tool_client 0       [INFO]  [system]   sylar/aiutil/aiHelper.cpp:218   aiResult is {"tool":"get_weather","args":{"city":"北京"}}
+2026-03-09 12:18:34 [7609ms]    4335    mcp_tool_client 0       [INFO]  [system]   sylar/aiutil/aiHelper.cpp:259   Tool call success via MCP
+2026-03-09 12:18:34 [7609ms]    4335    mcp_tool_client 0       [INFO]  [system]   sylar/aiutil/aiHelper.cpp:283   secondPrompt is 下面是用户说的话：帮我查询北京的天气
+我刚才调用了工具 [get_weather] ，参数为：{"city":"\u5317\u4eac"}
+
+工具返回的结果如下：
+{
+   "content" : [
+      {
+         "text" : "{\n  \"city\" : \"\\u5317\\u4eac\",\n  \"weather\" : \"\\u5317\\u4eac: \\u2600\\ufe0f   +10\\u00b0C\\n\"\n}",
+         "type" : "text"
+      }
+   ],
+   "isError" : false
+}
+请根据以上信息，用自然语言回答用户。
+2026-03-09 12:18:34 [7729ms]    4335    mcp_tool_client 0       [INFO]  [system]   sylar/socket.cpp:544    Socket::connect called
+2026-03-09 12:18:35 [8474ms]    4335    mcp_tool_client 0       [INFO]  [system]   sylar/aiutil/aiHelper.cpp:291   finalAnswer is 北京今天的天气是晴天，气温为+10°C。
+2026-03-09 12:18:35 [8474ms]    4335    mcp_tool_client 0       [INFO]  [system]   sylar/aiutil/aiHelper.cpp:402   [tester] pushMessage :{"data":{"content":"\u5e2e\u6211\u67e5\u8be2\u5317\u4eac\u7684\u5929\u6c14","id":1,"is_user":true,"session_id":"sess-1","ts":1773029915180,"username":"tester"}}
+
+2026-03-09 12:18:35 [8474ms]    4335    mcp_tool_client 0       [INFO]  [system]   sylar/aiutil/aiHelper.cpp:402   [tester] pushMessage :{"data":{"content":"\u5317\u4eac\u4eca\u5929\u7684\u5929\u6c14\u662f\u6674\u5929\uff0c\u6c14\u6e29\u4e3a+10\u00b0C\u3002","id":1,"is_user":false,"session_id":"sess-1","ts":1773029915180,"username":"tester"}}
+
+Final answer:
+北京今天的天气是晴天，气温为+10°C。
+```
+从输入全部工具列表，到只输入相关的工具列表提供选择。

@@ -23,6 +23,7 @@
 /root/sylar/build/CMakeFiles/test_daemon.dir
 /root/sylar/build/CMakeFiles/ab_http_server.dir
 /root/sylar/build/CMakeFiles/test_mysql.dir
+/root/sylar/build/CMakeFiles/test_mcp_rag.dir
 /root/sylar/build/CMakeFiles/aichat.dir
 /root/sylar/build/CMakeFiles/mcp_tool_server.dir
 /root/sylar/build/CMakeFiles/mcp_tool_client_llm_test.dir

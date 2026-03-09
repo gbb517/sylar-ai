@@ -93,6 +93,16 @@ CXX_FLAGS =  -std=c++20 -O0 -ggdb -Wall -Werror -rdynamic -fPIC -Wno-unused-func
 
 # Custom defines: CMakeFiles/sylar.dir/sylar/aiutil/aiToolRegistry.cpp.o_DEFINES = __FILE__="sylar/aiutil/aiToolRegistry.cpp"
 
+# Custom defines: CMakeFiles/sylar.dir/sylar/aiutil/mcp/rag/embedding_cache.cpp.o_DEFINES = __FILE__="sylar/aiutil/mcp/rag/embedding_cache.cpp";__FILE__="sylar/aiutil/mcp/rag/embedding_cache.cpp"
+
+# Custom defines: CMakeFiles/sylar.dir/sylar/aiutil/mcp/rag/embedding_service.cpp.o_DEFINES = __FILE__="sylar/aiutil/mcp/rag/embedding_service.cpp";__FILE__="sylar/aiutil/mcp/rag/embedding_service.cpp"
+
+# Custom defines: CMakeFiles/sylar.dir/sylar/aiutil/mcp/rag/vector_index.cpp.o_DEFINES = __FILE__="sylar/aiutil/mcp/rag/vector_index.cpp";__FILE__="sylar/aiutil/mcp/rag/vector_index.cpp"
+
+# Custom defines: CMakeFiles/sylar.dir/sylar/aiutil/mcp/rag/tool_retriever.cpp.o_DEFINES = __FILE__="sylar/aiutil/mcp/rag/tool_retriever.cpp";__FILE__="sylar/aiutil/mcp/rag/tool_retriever.cpp"
+
+# Custom defines: CMakeFiles/sylar.dir/sylar/aiutil/mcp/rag/tool_validator.cpp.o_DEFINES = __FILE__="sylar/aiutil/mcp/rag/tool_validator.cpp";__FILE__="sylar/aiutil/mcp/rag/tool_validator.cpp"
+
 # Custom defines: CMakeFiles/sylar.dir/sylar/chatServlets/aiMenuServlet.cpp.o_DEFINES = __FILE__="sylar/chatServlets/aiMenuServlet.cpp"
 
 # Custom defines: CMakeFiles/sylar.dir/sylar/chatServlets/chatCreateAndSendServlet.cpp.o_DEFINES = __FILE__="sylar/chatServlets/chatCreateAndSendServlet.cpp"
